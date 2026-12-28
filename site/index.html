@@ -226,6 +226,7 @@ table.boq{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
 </defs></svg>
 
 <style>
+.af{display:flex;gap:8px;overflow-x:auto;padding:0 0 .8rem;scrollbar-width:none}.af::-webkit-scrollbar{display:none}.af .btn{flex:none;min-height:36px;padding:.3rem .95rem;font-size:.85rem}.af .btn.on{background:var(--amber);border-color:var(--amber);color:#1a0f02}.lbody .abody{color:#e5dac9;overflow-wrap:anywhere}.lbody .abody img{aspect-ratio:auto;height:auto;border-radius:12px}.lbody .abody table{display:block;overflow-x:auto;max-width:100%}.lbody .abody h2,.lbody .abody h3{font-family:var(--f-display);font-weight:400}
 .stafflogin{position:fixed;z-index:90;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border-radius:999px;font:500 .82rem/1 var(--f-body);letter-spacing:.04em;color:var(--bone);text-decoration:none}
 .stafflogin:hover{background:var(--amber);color:#1a0f02}
 .stafflogin svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -409,12 +410,11 @@ build:{k:'Build',h:'Build with the village',p:'Plans, interiors, live projects, 
  ['interiors','Interiors','Room concepts using local materials.',()=>blk('interiors','Interiors','Room concepts using local materials.',car(ROOMS.map(r=>fig({i:r.i,t:r.n,s:'Concept'}))))],
  ['projects','Projects','What is being built now.',()=>blk('projects','Projects','What is being built now.','<div class="grid">'+PROJ.map(p=>'<article class="card pc"><div class="ph"><img src="'+p.i+'" alt="" loading="lazy"></div><div class="b"><span class="chip '+p.stc+'">'+p.st+'</span><h4>'+p.n+'</h4><p>'+p.d+'</p><div class="kv"><div><small>Where</small><b>'+p.loc+'</b></div><div><small>Budget</small><b>'+money(p.bud)+'</b></div><div><small>Done</small><b class="num" data-n="'+p.pct+'" data-s="%">'+p.pct+'%</b></div></div>'+bar_(p.pct)+'</div></article>').join('')+'</div>')],
  ['boq','Bill of Quantities','Sample costs for three builds.',()=>blk('boq','Bill of Quantities','Sample rates. Final prices come from the supplier quotes.','<div class="tabs" role="group" aria-label="Project">'+Object.keys(BOQ).map((n,i)=>'<button type="button" data-act="boq" data-n="'+n+'" aria-pressed="'+(i===0)+'">'+n+'</button>').join('')+'</div><div id="boqOut">'+boqTable('Village Rondavel')+'</div>')],
- ['suppliers','Supplier Database','Find thatch, timber, cement, solar and plumbing.',()=>blk('suppliers','Supplier Database','Sample listings. Request a quote to be put in touch.','<div class="tools"><input id="supQ" type="search" placeholder="Search suppliers" aria-label="Search suppliers"><div class="tabs" style="margin:0" role="group" aria-label="Category">'+['All','Thatch','Timber','Cement','Solar','Plumbing'].map((c,i)=>'<button type="button" data-act="cat" data-c="'+c+'" aria-pressed="'+(i===0)+'">'+c+'</button>').join('')+'</div></div><div class="grid" id="supOut">'+supCards('All')+'</div>')]
+ ['suppliers','Supplier Database','Find thatch, timber, cement, solar and plumbing.',()=>blk('suppliers','Supplier Database','Sample listings. Request a quote to be put in touch.','<div class="tools"><input id="supQ" type="search" placeholder="Search suppliers" aria-label="Search suppliers"><div class="tabs" style="margin:0" role="group" aria-label="Category">'+['All','Thatch','Timber','Cement','Solar','Plumbing'].map((c,i)=>'<button type="button" data-act="cat" data-c="'+c+'" aria-pressed="'+(i===0)+'">'+c+'</button>').join('')+'</div></div><div class="grid" id="supOut">'+supCards('All')+'</div>')],
+ ['articles','Articles','',()=>blk('articles','Articles','Stories, news and guides from Rural BnB Africa. Open one to read it and make a share card.','<div id="liveArts"><p class="fine">Loading articles…</p></div>','<a class="btn sm" href="/stories/">All stories</a>')]
 ]},
 invest:{k:'Invest',h:'Invest in the village',p:'Back village businesses that create jobs and pay a return.',blocks:[
- ['parts','Project articles','',()=>blk('parts','Project articles','Updates from the projects you can back.',car(ARTS.filter(a=>a.g==='Project').map(artCard)))],
  ['deals','Opportunities','',()=>blk('deals','Opportunities','Sample deals. Registering interest does not commit you to anything.',car(DEALS.map(d=>pcard(d,'<span class="chip am">Raising '+money(d.raise)+'</span><h4>'+d.n+'</h4><p>'+d.d+'</p><div class="kv"><div><small>Valuation</small><b>'+money(d.val)+'</b></div><div><small>Funded</small><b class="num" data-n="'+d.pct+'" data-s="%">'+d.pct+'%</b></div><div><small>Return</small><b>'+d.r+'</b></div></div>'+bar_(d.pct)+'<div class="pk" role="group" aria-label="Package">'+d.pk.map((v,i)=>'<button type="button" data-act="pk" aria-pressed="'+(i===0)+'" data-v="'+v+'">'+money(v)+'</button>').join('')+'</div><div class="row"><span class="fine">Choose a package</span><button class="btn pri sm" type="button" data-act="interest" data-n="'+d.n+'">Register interest</button></div>')))) ],
- ['articles','Articles','',()=>blk('articles','Articles','Short reads on building and investing.',car(ARTS.filter(a=>a.g!=='Project'&&a.g!=='Village').map(artCard)),'<a class="btn sm" href="/stories/">All stories</a>')],
  ['how','How to invest in the village','',()=>blk('how','How to invest in the village','Five steps from first look to first report.','<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))">'+STEPS.map((s,i)=>'<div class="card step"><b class="n">'+(i+1)+'</b><h4>'+s[0]+'</h4><p>'+s[1]+'</p></div>').join('')+'</div>')],
  ['ideas','Village business ideas','',()=>blk('ideas','Village business ideas','Small businesses that suit a village, with sample start-up costs.',car(IDEAS.map(d=>'<article class="card inf"><span class="chip">'+d.j+' jobs</span><h4>'+d.n+'</h4><p>'+d.d+'</p><div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>Start-up</small><b>'+d.c+'</b></div><div><small>Payback</small><b>'+d.pb+'</b></div></div></article>')))]
 ]},
@@ -427,12 +427,48 @@ stay:{k:'Stay',h:'Stay in the village',p:'Rooms, things to do, meals and stories
  ['listings','Listings','',()=>blk('listings','Listings','Ten rooms. Sample prices per night.',car(ROOMS.map(r=>pcard(r,'<h4>'+r.n+'</h4><p>Thatched roof, private bath and a view of the fire pit.</p><div class="row"><span><b>'+money(r.p)+'</b> <small>/ night</small></span><button class="btn pri sm" type="button" data-act="reserve" data-n="'+r.n+'">Reserve</button></div>'))))],
  ['acts','Activities','',()=>blk('acts','Activities','Things to do with the village.',car(ACTS.map(a=>pcard(a,'<span class="chip">'+a.t+'</span><h4>'+a.n+'</h4><p>'+a.d+'</p><div class="row"><span><b>'+money(a.p)+'</b> <small>/ person</small></span><button class="btn sm" type="button" data-act="reserve" data-n="'+a.n+'">Book</button></div>'))))],
  ['eat','Where to eat','',()=>blk('eat','Where to eat','Meals cooked with local food.','<div class="grid">'+MEALS.map(a=>pcard(a,'<span class="chip">'+a.t+'</span><h4>'+a.n+'</h4><p>'+a.d+'</p><div class="row"><span><b>'+money(a.p)+'</b> <small>/ person</small></span><button class="btn sm" type="button" data-act="reserve" data-n="'+a.n+'">Book a table</button></div>')).join('')+'</div>')],
- ['stories','Village Articles','',()=>blk('stories','Village Articles','Stories from Mapani.',car(ARTS.filter(a=>a.g==='Village').map(artCard)),'<a class="btn sm" href="/stories/">All stories</a>')]
 ]}
 };
 
 /* ---------- overlays and toast ---------- */
 let lastFocus=null;
+
+/* LIVE ARTICLES: real stories from the database, all under Build */
+const NEON='https://ep-holy-frost-bgku4gce.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1';
+const sbq=async p=>{const r=await fetch(NEON+p,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+const he=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fdate=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+const mimg=m=>m?(m.data_url||m.legacy_url||''):'';
+const ptext=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.replace(/\[[^\]]*\]/g,' ').replace(/\s+/g,' ').trim()};
+function cleanHtml(html){const doc=new DOMParser().parseFromString(html||'','text/html');
+ doc.querySelectorAll('script,style,object,embed,form,link,meta,base,iframe').forEach(n=>n.remove());
+ doc.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{const k=a.name.toLowerCase(),v=a.value.trim().toLowerCase();if(k.startsWith('on')||((k==='href'||k==='src')&&/^(javascript|data:text)/.test(v)))n.removeAttribute(a.name)});if(n.tagName==='A'){n.target='_blank';n.rel='noopener noreferrer'}});
+ return doc.body.innerHTML}
+const LIVE={};let LIVECAT='';
+function liveCard(a){return '<article class="card pc"><div class="ph">'+(a.img?'<img src="'+he(a.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="b"><span class="chip">'+he(a.cat||'Story')+'</span><h4>'+he(a.title)+'</h4><div class="meta"><span>'+he(fdate(a.date))+'</span></div><div class="row"><button class="btn sm" type="button" data-lr="'+a.id+'">Read</button></div></div></article>'}
+function paintLive(el){const all=Object.values(LIVE).sort((x,y)=>(y.date||'').localeCompare(x.date||''));const counts={};all.forEach(a=>a.cats.forEach(c=>counts[c]=(counts[c]||0)+1));
+ const names=Object.keys(counts).filter(n=>!/^uncategor/i.test(n)).sort((a,b)=>counts[b]-counts[a]).slice(0,9);
+ const list=all.filter(a=>!LIVECAT||a.cats.includes(LIVECAT));
+ el.innerHTML='<div class="af">'+['',...names].map(n=>'<button type="button" class="btn sm'+(n===LIVECAT?' on':'')+'" data-lc="'+he(n)+'">'+(n||'All')+'</button>').join('')+'</div>'+(list.length?car(list.map(liveCard)):'<p class="fine">No articles in this topic yet.</p>')}
+async function loadLive(el){el.dataset.s='loading';
+ try{const posts=await sbq('/posts?select=id,title,excerpt,published_at,featured_media&status=eq.published&body_html=neq.&order=published_at.desc.nullslast&limit=60');
+  if(!posts.length)throw new Error('none');
+  const ids=posts.map(p=>p.id).join(','),mids=[...new Set(posts.map(p=>p.featured_media).filter(Boolean))];
+  const [media,pt,tx]=await Promise.all([mids.length?sbq('/media?select=id,legacy_url,data_url&id=in.('+mids.join(',')+')'):[],sbq('/post_taxonomies?select=post_id,taxonomy_id&post_id=in.('+ids+')'),sbq('/taxonomies?select=id,name&kind=eq.category')]);
+  const M={};media.forEach(m=>M[m.id]=m);const T={};tx.forEach(t=>T[t.id]=t.name);
+  posts.forEach(p=>{const cats=pt.filter(x=>x.post_id===p.id).map(x=>T[x.taxonomy_id]).filter(Boolean);LIVE[p.id]={id:p.id,title:p.title,excerpt:p.excerpt,date:p.published_at,img:mimg(M[p.featured_media]),cats,cat:cats.find(c=>!/^uncategor/i.test(c))||cats[0]||'Story'}});
+  el.dataset.s='ready';paintLive(el)}
+ catch(e){el.dataset.s='fallback';el.innerHTML='<p class="fine">Live articles are not reachable right now. Showing sample articles.</p>'+car(ARTS.map(artCard))}}
+new MutationObserver(()=>{const el=document.getElementById('liveArts');if(el&&!el.dataset.s)loadLive(el)}).observe(content,{childList:true,subtree:true});
+async function readLive(id){const a=LIVE[id];overlay('<article class="modal glass"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><p class="fine">Opening…</p></article>');
+ try{const [p]=await sbq('/posts?select=title,body_html,published_at&id=eq.'+id);a.body=p.body_html;
+  overlay('<article class="modal glass lbody"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button>'+(a.img?'<img src="'+he(a.img)+'" alt="" onerror="this.remove()">':'')+'<span class="chip">'+he(a.cat)+' · '+he(fdate(a.date))+'</span><h2>'+he(p.title)+'</h2><div class="abody">'+cleanHtml(p.body_html)+'</div><div class="row"><button class="btn" type="button" data-sharelive="'+id+'">Create share card</button></div></article>')}
+ catch(e){overlay('<article class="modal glass"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><p>Sorry, this article could not be opened. Please try again.</p></article>')}}
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-lr]'))readLive(b.dataset.lr);
+ else if(b=t.closest('[data-lc]')){LIVECAT=b.dataset.lc;paintLive(document.getElementById('liveArts'))}
+ else if(b=t.closest('[data-sharelive]')){const a=LIVE[b.dataset.sharelive];RuralShare.open({title:a.title,text:a.excerpt?ptext(a.excerpt):ptext(a.body),image:a.img,label:a.cat,url:location.origin+'/stories/#'+a.id})}
+ else if(b=t.closest('[data-sharest]')){const r=art(b.dataset.sharest);RuralShare.open({title:r.t,text:r.b.join(' '),image:'/'+r.i,label:r.g,url:location.origin})}});
 function overlay(html,cls){
  closeOv();lastFocus=document.activeElement;
  const o=document.createElement('div');o.className='ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
@@ -534,7 +570,7 @@ content.addEventListener('click',e=>{
  if(a==='prev'||a==='next'){const tr=$('.track',b.closest('.car'));tr.scrollBy({left:(a==='next'?1:-1)*tr.clientWidth*.9,behavior:RM?'auto':'smooth'})}
  else if(a==='jump'){const el=$('#b-'+b.dataset.id);el&&el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
  else if(a==='zoom'){overlay('<div class="lbox"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><img src="'+b.dataset.src+'" alt="'+b.dataset.cap+'"><p class="fine">'+b.dataset.cap+'</p></div>')}
- else if(a==='read'){const r=art(b.dataset.id);overlay('<article class="modal glass"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><img src="'+r.i+'" alt=""><span class="chip">'+r.g+' · '+r.m+' read</span><h2>'+r.t+'</h2>'+r.b.map(p=>'<p>'+p+'</p>').join('')+'<p class="fine">Sample article for the demo.</p></article>')}
+ else if(a==='read'){const r=art(b.dataset.id);overlay('<article class="modal glass"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><img src="'+r.i+'" alt=""><span class="chip">'+r.g+' · '+r.m+' read</span><h2>'+r.t+'</h2>'+r.b.map(p=>'<p>'+p+'</p>').join('')+'<p class="fine">Sample article for the demo.</p><button class="btn" type="button" data-sharest="'+r.id+'">Create share card</button></article>')}
  else if(a==='pk'){$$('[data-act="pk"]',b.parentElement).forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
  else if(a==='interest'){const v=$('[data-act="pk"][aria-pressed="true"]',b.closest('.card'));toast('Interest noted for '+b.dataset.n+(v?' at '+money(+v.dataset.v):'')+'. Demo only, nothing was sent.')}
  else if(a==='give'){const v=$('[data-act="pk"][aria-pressed="true"]',b.closest('.card'));toast('Thank you. '+(v?money(+v.dataset.v)+' to ':'')+b.dataset.n+'. Demo only, no payment was taken.')}
@@ -555,5 +591,6 @@ $$('.door').forEach(b=>b.onclick=()=>closeIntro(b.dataset.go));
 if(SECT[location.hash.slice(1)]){const i=$('#intro');if(i){$('#introVid').pause();i.remove();root.classList.remove('locked');play($('#heroVid'))}route()}
 })();
 </script>
+<script src="/share-card.js"></script>
 
 </body></html>

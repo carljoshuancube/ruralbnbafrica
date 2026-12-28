@@ -43,7 +43,7 @@ h1{font:400 clamp(2.4rem,6vw,4.4rem)/1.02 var(--serif);margin:0 0 10px;text-wrap
 .art .in{padding:26px clamp(18px,5vw,48px) 44px}
 .art h2{font:400 clamp(1.8rem,4vw,2.6rem)/1.08 var(--serif);margin:6px 0 16px;text-wrap:balance}
 .x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,8,6,.7);font-size:1.3rem;line-height:1}
-.body{color:#e9dfd0;overflow-wrap:anywhere}.body img{max-width:100%;height:auto;border-radius:12px}.body iframe,.body video{max-width:100%}
+.sharebtn{margin-top:26px;min-height:46px;padding:.6rem 1.4rem;border-radius:99px;border:0;background:var(--amber);color:#1a0f02;font-weight:700}.body{color:#e9dfd0;overflow-wrap:anywhere}.body img{max-width:100%;height:auto;border-radius:12px}.body iframe,.body video{max-width:100%}
 .body h2,.body h3,.body h4{font-family:var(--serif);font-weight:400;line-height:1.15}
 .body table{display:block;overflow-x:auto;max-width:100%}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:.85rem}
@@ -67,7 +67,7 @@ const API='https://ep-holy-frost-bgku4gce.apirest.c-9.eu-central-1.aws.neon.tech
 const $=s=>document.querySelector(s),PAGE=24;
 let tok=null,cat='',term='',offset=0,total=0,busy=false,timer;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function jwt(){if(tok)return tok;try{const r=await fetch(AUTH+'/token/anonymous');if(r.ok){const j=await r.json();tok=j.token||j.access_token||j.jwt||null}}catch(e){}return tok}
+async function jwt(){return null}
 async function api(path,opt={}){const t=await jwt();const h={Accept:'application/json'};if(t)h.Authorization='Bearer '+t;Object.assign(h,opt.headers||{});
  let r=await fetch(API+path,{headers:h});if(r.status===401&&t){tok=null;const t2=await jwt();if(t2)h.Authorization='Bearer '+t2;r=await fetch(API+path,{headers:h})}
  if(!r.ok)throw new Error('Could not load ('+r.status+')');return opt.count?{rows:await r.json(),n:+(r.headers.get('content-range')||'/0').split('/')[1]||0}:r.json()}
@@ -94,9 +94,9 @@ async function load(reset){if(busy)return;busy=true;if(reset){offset=0;$('#grid'
  catch(e){$('#status').hidden=false;$('#status').textContent=e.message+'. Please refresh the page.'}
  busy=false}
 async function open(id){const r=$('#reader');r.hidden=false;document.body.classList.add('lock');$('#art').innerHTML='<div class="in"><p class="msg">Loading…</p></div><button class="x" aria-label="Close">×</button>';
- try{const [p]=await api('/posts?select=id,title,body_html,published_at,featured_media&id=eq.'+id);let m=null;if(p.featured_media)[m]=await api('/media?select=legacy_url,data_url,alt_text&id=eq.'+p.featured_media);
+ try{const [p]=await api('/posts?select=id,title,excerpt,body_html,published_at,featured_media&id=eq.'+id);let m=null;if(p.featured_media)[m]=await api('/media?select=legacy_url,data_url,alt_text&id=eq.'+p.featured_media);
   const tags=await api('/post_taxonomies?select=taxonomies(name,kind)&post_id=eq.'+id).catch(()=>[]);const cats=tags.map(t=>t.taxonomies).filter(t=>t&&t.kind==='category').map(t=>t.name).join(' · ');
-  $('#art').innerHTML=`<button class="x" aria-label="Close">×</button>${img(m)?`<img class="hero" src="${esc(img(m))}" alt="" onerror="this.remove()">`:''}<div class="in"><small style="color:var(--amber);letter-spacing:.08em;text-transform:uppercase;font-size:.72rem">${esc([fmt(p.published_at),cats].filter(Boolean).join(' · '))}</small><h2>${esc(p.title)}</h2><div class="body">${clean(p.body_html)}</div></div>`;r.scrollTop=0;history.replaceState(null,'','#'+id)}
+  $('#art').innerHTML=`<button class="x" aria-label="Close">×</button>${img(m)?`<img class="hero" src="${esc(img(m))}" alt="" onerror="this.remove()">`:''}<div class="in"><small style="color:var(--amber);letter-spacing:.08em;text-transform:uppercase;font-size:.72rem">${esc([fmt(p.published_at),cats].filter(Boolean).join(' · '))}</small><h2>${esc(p.title)}</h2><div class="body">${clean(p.body_html)}</div><button class="sharebtn" type="button" id="shareBtn">Create share card</button></div>`;$('#shareBtn').onclick=()=>RuralShare.open({title:p.title,text:text(p.excerpt||p.body_html),image:img(m),label:cats.split(' · ')[0]||'Story',url:location.origin+'/stories/#'+id});r.scrollTop=0;history.replaceState(null,'','#'+id)}
  catch(e){$('#art').innerHTML='<button class="x" aria-label="Close">×</button><div class="in"><p class="msg">'+esc(e.message)+'</p></div>'}}
 function close(){$('#reader').hidden=true;document.body.classList.remove('lock');history.replaceState(null,'',location.pathname)}
 $('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)};
@@ -108,4 +108,4 @@ $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dat
 (async()=>{try{const t=await api('/taxonomies?select=id,name&kind=eq.category&order=name');
  $('#chips').innerHTML='<button class="chip" data-c="" aria-pressed="true">All</button>'+t.filter(x=>!/^uncategor/i.test(x.name)).map(x=>`<button class="chip" data-c="${x.id}" aria-pressed="false">${esc(x.name)}</button>`).join('')}catch(e){}
  await load(true);const h=+location.hash.slice(1);if(h)open(h)})();
-</script></body></html>
+</script><script src="/share-card.js"></script></body></html>

@@ -1,4 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script src="/launch.js"></script>
 <title>Rural BnB</title>
 <meta name="claude:search" content="A cinematic village-living website opening on a cloud video intro, then a full-screen lodge video hero with a serif headline. A frosted glass bar at the bottom holds Build, Invest, Donate and Stay with a location pin in the middle. Dark warm palette with amber highlights. Similar to a rural homes and lodge booking platform.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -282,6 +283,7 @@ table.boq{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
   <button class="tile" type="button" data-t="stay" style="--c:#a8693b"><span class="chip-i"><svg class="ico"><use href="#i-stay"/></svg></span><span class="t-txt"><b>Stay</b><small>Rooms, activities, meals</small></span><span class="t-no">04</span></button>
 </div></nav>
 
+<script src="/auth.js"></script>
 <script>
 (function(){
 'use strict';
@@ -447,18 +449,18 @@ function cleanHtml(html){const doc=new DOMParser().parseFromString(html||'','tex
  doc.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{const k=a.name.toLowerCase(),v=a.value.trim().toLowerCase();if(k.startsWith('on')||((k==='href'||k==='src')&&/^(javascript|data:text)/.test(v)))n.removeAttribute(a.name)});if(n.tagName==='A'){n.target='_blank';n.rel='noopener noreferrer'}});
  return doc.body.innerHTML}
 const LIVE={};let LIVECAT='';
-function liveCard(a){return '<article class="card pc"><div class="ph">'+(a.img?'<img src="'+he(a.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="b"><span class="chip">'+he(a.cat||'Story')+'</span><h4>'+he(a.title)+'</h4><div class="meta"><span>'+(a.list?'':he(fdate(a.date)))+'</span></div><div class="row"><button class="btn sm" type="button" data-lr="'+a.id+'">Read</button></div></div></article>'}
+function liveCard(a){return '<article class="card pc"><div class="ph">'+(a.img?'<img src="'+he(a.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="b"><span class="chip">'+he(a.cat||'Story')+(a.free?' · Free':'')+'</span><h4>'+he(a.title)+'</h4><div class="meta"><span>'+(a.list?'':he(fdate(a.date)))+'</span></div><div class="row"><button class="btn sm" type="button" data-lr="'+a.id+'">Read</button></div></div></article>'}
 function paintLive(el){const all=Object.values(LIVE).filter(a=>!a.list).sort((x,y)=>(y.date||'').localeCompare(x.date||''));const counts={};all.forEach(a=>a.cats.forEach(c=>counts[c]=(counts[c]||0)+1));
  const names=Object.keys(counts).filter(n=>!/^uncategor/i.test(n)).sort((a,b)=>counts[b]-counts[a]).slice(0,9);
  const list=all.filter(a=>!LIVECAT||a.cats.includes(LIVECAT));
  el.innerHTML='<div class="af">'+['',...names].map(n=>'<button type="button" class="btn sm'+(n===LIVECAT?' on':'')+'" data-lc="'+he(n)+'">'+(n||'All')+'</button>').join('')+'</div>'+(list.length?car(list.map(liveCard)):'<p class="fine">No articles in this topic yet.</p>')}
 async function loadLive(el){el.dataset.s='loading';
- try{const posts=await sbq('/posts?select=id,title,excerpt,published_at,featured_media&status=eq.published&body_html=neq.&order=published_at.desc.nullslast&limit=60');
+ try{const posts=await sbq('/posts?select=id,title,excerpt,published_at,featured_media,is_free&status=eq.published&has_body=eq.true&order=published_at.desc.nullslast&limit=60');
   if(!posts.length)throw new Error('none');
   const ids=posts.map(p=>p.id).join(','),mids=[...new Set(posts.map(p=>p.featured_media).filter(Boolean))];
   const [media,pt,tx]=await Promise.all([mids.length?sbq('/media?select=id,legacy_url,data_url&id=in.('+mids.join(',')+')'):[],sbq('/post_taxonomies?select=post_id,taxonomy_id&post_id=in.('+ids+')'),sbq('/taxonomies?select=id,name&kind=eq.category')]);
   const M={};media.forEach(m=>M[m.id]=m);const T={};tx.forEach(t=>T[t.id]=t.name);
-  posts.forEach(p=>{const cats=pt.filter(x=>x.post_id===p.id).map(x=>T[x.taxonomy_id]).filter(Boolean);LIVE[p.id]={id:p.id,title:p.title,excerpt:p.excerpt,date:p.published_at,img:mimg(M[p.featured_media]),cats,cat:cats.find(c=>!/^uncategor/i.test(c))||cats[0]||'Story'}});
+  posts.forEach(p=>{const cats=pt.filter(x=>x.post_id===p.id).map(x=>T[x.taxonomy_id]).filter(Boolean);LIVE[p.id]={id:p.id,free:p.is_free,title:p.title,excerpt:p.excerpt,date:p.published_at,img:mimg(M[p.featured_media]),cats,cat:cats.find(c=>!/^uncategor/i.test(c))||cats[0]||'Story'}});
   el.dataset.s='ready';paintLive(el)}
  catch(e){el.dataset.s='fallback';el.innerHTML='<p class="fine">Live articles are not reachable right now. Showing sample articles.</p>'+car(ARTS.map(artCard))}}
 new MutationObserver(()=>{const el=document.getElementById('liveArts');if(el&&!el.dataset.s)loadLive(el)}).observe(content,{childList:true,subtree:true});
@@ -481,9 +483,10 @@ async function loadList(el){el.dataset.s='loading';
  catch(e){el.dataset.s='fallback';el.innerHTML='<p class="fine">Live listings are not reachable right now. Showing sample rooms.</p>'+car(ROOMS.map(r=>pcard(r,'<h4>'+r.n+'</h4>')))}}
 new MutationObserver(()=>{const el=document.getElementById('liveList');if(el&&!el.dataset.s)loadList(el)}).observe(content,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-llmore]');if(b){LLN+=24;paintList(document.getElementById('liveList'))}});
+const lockHtml=(rp)=>{const msg=rp.reason==='vip'?'Business plans are for the VIP Club.':'This article is for members.';return '<div class="lockbox" style="border:1px solid rgba(255,168,26,.6);border-radius:16px;padding:20px;margin:18px 0;display:grid;gap:12px;background:rgba(255,168,26,.07)"><b>'+msg+'</b><span style="color:#cbbfae">Start a free 7-day trial to read it. Articles marked Free are open to everyone.</span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/plans/" style="text-decoration:none">Start free 7-day trial</a>'+(rp.reason==='signin'?'<a class="btn ghost" href="/members/?next=plans" style="text-decoration:none">Sign in</a>':'')+'</span></div>'};
 async function readLive(id){const a=LIVE[id];overlay('<article class="modal glass"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><p class="fine">Opening…</p></article>');
- try{const [p]=await sbq('/posts?select=title,body_html,published_at&id=eq.'+id);a.body=p.body_html;
-  overlay('<article class="modal glass lbody"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button>'+(a.img?'<img src="'+he(a.img)+'" alt="" onerror="this.remove()">':'')+'<span class="chip">'+he(a.cat)+' · '+he(fdate(a.date))+'</span><h2>'+he(p.title)+'</h2><div class="abody">'+(p.body_html?cleanHtml(p.body_html):'<p>'+he(a.excerpt||'More details coming soon.')+'</p>')+'</div><div class="row"><button class="btn" type="button" data-sharelive="'+id+'">Create share card</button></div></article>')}
+ try{const rp=await RuralAuth.rpc('read_post',{p_id:id});const p={title:rp.title||a.title,body_html:rp.body_html};a.body=p.body_html||'';
+  overlay('<article class="modal glass lbody"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button>'+(a.img?'<img src="'+he(a.img)+'" alt="" onerror="this.remove()">':'')+'<span class="chip">'+he(a.cat)+' · '+he(fdate(a.date))+'</span><h2>'+he(p.title)+'</h2><div class="abody">'+(rp.locked?'<p>'+he(a.excerpt?ptext(a.excerpt):'')+'</p>'+lockHtml(rp):p.body_html?cleanHtml(p.body_html):'<p>'+he(a.excerpt||'More details coming soon.')+'</p>')+'</div><div class="row"><button class="btn" type="button" data-sharelive="'+id+'">Create share card</button></div></article>')}
  catch(e){overlay('<article class="modal glass"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><p>Sorry, this article could not be opened. Please try again.</p></article>')}}
 document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-lr]'))readLive(b.dataset.lr);

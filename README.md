@@ -5,7 +5,7 @@ PostgreSQL on Neon, project `ruralbnbafrica` (aws-eu-central-1).
 
 ## Layout
 
-- `db/migrations/` numbered SQL migrations. `001_core.sql` holds members, member categories, benefits, posts, taxonomies and media.
+- `db/migrations/` numbered SQL migrations. `001_core.sql` holds members, member categories, benefits, posts, taxonomies and media. `002_platform.sql` holds the four areas: Stay (listings, bookings), Build (projects, bill of quantities, suppliers, quote requests), Invest (deals, packages, investment interests, business ideas) and Donate (causes, donations). Money is stored in cents.
 - `scripts/migrate.py` applies pending migrations.
 - `scripts/import_wordpress.py` imports posts, categories/tags and media records from the old site's WordPress export.
 - `scripts/import_users.py` imports members from the old site's user CSV.

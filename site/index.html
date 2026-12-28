@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rural BnB Africa Stories</title>
+<meta name="description" content="News, guides and stories on rural development, tourism and village living from Rural BnB Africa.">
+<link rel="icon" href="media/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--ink:#0a0806;--panel:#16110d;--bone:#f6efe4;--mute:#b9ab99;--amber:#ffa81a;--line:rgba(255,255,255,.12);--serif:'Instrument Serif',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--bone);font:16px/1.6 var(--sans);overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:var(--amber)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+header{position:relative;min-height:340px;display:flex;align-items:flex-end;background:linear-gradient(0deg,var(--ink) 0,rgba(10,8,6,.55) 55%,rgba(10,8,6,.8) 100%),url(media/lodge.jpg) center/cover}
+header .wrap{padding-block:28px 34px;width:100%}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:46px}.brand img{height:54px;width:auto}.brand b{letter-spacing:.14em;font-size:.8rem}
+h1{font:400 clamp(2.4rem,6vw,4.4rem)/1.02 var(--serif);margin:0 0 10px;text-wrap:balance}h1 em{color:var(--amber)}
+.sub{color:#e6dccd;max-width:56ch;margin:0}
+.bar{position:sticky;top:0;z-index:5;background:rgba(10,8,6,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-block:12px}
+.bar .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 220px;min-width:0;background:var(--panel);color:var(--bone);border:1px solid var(--line);border-radius:99px;padding:10px 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;flex:3 1 420px;min-width:0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px 14px;font-size:.88rem;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1a0f02;font-weight:500}
+.count{color:var(--mute);font-size:.85rem;padding:18px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding-block:10px 24px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;min-width:0}
+.card:hover{border-color:rgba(255,168,26,.55)}
+.ph{aspect-ratio:16/10;background:#241a12 center/cover}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cb{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px}
+.cb small{color:var(--amber);letter-spacing:.08em;text-transform:uppercase;font-size:.7rem}
+.cb h3{font:400 1.35rem/1.15 var(--serif);margin:0;text-wrap:balance}
+.cb p{margin:0;color:var(--mute);font-size:.92rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{display:block;margin:6px auto 60px;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:12px 28px}
+.more:hover{background:var(--amber);color:#1a0f02;border-color:var(--amber)}
+.msg{padding:60px 0;text-align:center;color:var(--mute)}
+#reader{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 40px max(10px,env(safe-area-inset-left))}
+#reader[hidden]{display:none}
+.art{max-width:760px;margin:20px auto;background:#14100c;border:1px solid var(--line);border-radius:22px;overflow:hidden;position:relative}
+.art .hero{width:100%;max-height:360px;object-fit:cover;display:block}
+.art .in{padding:26px clamp(18px,5vw,48px) 44px}
+.art h2{font:400 clamp(1.8rem,4vw,2.6rem)/1.08 var(--serif);margin:6px 0 16px;text-wrap:balance}
+.x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,8,6,.7);font-size:1.3rem;line-height:1}
+.body{color:#e9dfd0;overflow-wrap:anywhere}.body img{max-width:100%;height:auto;border-radius:12px}.body iframe,.body video{max-width:100%}
+.body h2,.body h3,.body h4{font-family:var(--serif);font-weight:400;line-height:1.15}
+.body table{display:block;overflow-x:auto;max-width:100%}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="wrap">
+ <div class="brand"><img src="media/logo.png" alt="Rural BnB Africa"><b>RURAL BNB AFRICA</b></div>
+ <h1>Stories from the <em>village</em></h1>
+ <p class="sub">News, guides and ideas on rural development, tourism and living well in Africa's villages.</p>
+</div></header>
+<div class="bar"><div class="wrap">
+ <input id="q" class="search" type="search" placeholder="Search stories" aria-label="Search stories">
+ <div class="chips" id="chips" role="group" aria-label="Topics"></div>
+</div></div>
+<main class="wrap"><div class="count" id="count" aria-live="polite"></div><div class="grid" id="grid"></div><div id="status" class="msg">Loading stories…</div><button class="more" id="more" hidden>Show more</button></main>
+<footer><div class="wrap">© Rural BnB Africa · <a href="https://claude.ai/artifact/Xe5e6YCTjBS5o2zhWFz2gc">Back to the main site</a></div></footer>
+<div id="reader" hidden role="dialog" aria-modal="true" aria-label="Story"><article class="art" id="art"></article></div>
+<script>
+const AUTH='https://ep-holy-frost-bgku4gce.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth';
+const API='https://ep-holy-frost-bgku4gce.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1';
+const $=s=>document.querySelector(s),PAGE=24;
+let tok=null,cat='',term='',offset=0,total=0,busy=false,timer;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function jwt(){if(tok)return tok;try{const r=await fetch(AUTH+'/token/anonymous');if(r.ok){const j=await r.json();tok=j.token||j.access_token||j.jwt||null}}catch(e){}return tok}
+async function api(path,opt={}){const t=await jwt();const h={Accept:'application/json'};if(t)h.Authorization='Bearer '+t;Object.assign(h,opt.headers||{});
+ let r=await fetch(API+path,{headers:h});if(r.status===401&&t){tok=null;const t2=await jwt();if(t2)h.Authorization='Bearer '+t2;r=await fetch(API+path,{headers:h})}
+ if(!r.ok)throw new Error('Could not load ('+r.status+')');return opt.count?{rows:await r.json(),n:+(r.headers.get('content-range')||'/0').split('/')[1]||0}:r.json()}
+const img=m=>m?(m.data_url||m.legacy_url||''):'';
+const fmt=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+const text=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.replace(/\s+/g,' ').trim()};
+function clean(html){const doc=new DOMParser().parseFromString(html||'','text/html');
+ doc.querySelectorAll('script,style,object,embed,form,link,meta,base').forEach(n=>n.remove());
+ doc.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{const k=a.name.toLowerCase(),v=a.value.trim().toLowerCase();if(k.startsWith('on')||((k==='href'||k==='src'||k==='xlink:href')&&/^(javascript|data:text)/.test(v)))n.removeAttribute(a.name)});if(n.tagName==='A'){n.target='_blank';n.rel='noopener noreferrer'}});
+ return doc.body.innerHTML}
+const base='/posts?select=id,slug,title,excerpt,published_at,featured_media&status=eq.published&body_html=neq.&order=published_at.desc.nullslast';
+async function load(reset){if(busy)return;busy=true;if(reset){offset=0;$('#grid').innerHTML='';$('#more').hidden=true}
+ $('#status').hidden=false;$('#status').textContent='Loading stories…';
+ try{let q=base+'&limit='+PAGE+'&offset='+offset;
+  if(term)q+='&or=(title.ilike.*'+encodeURIComponent(term.replace(/[*,()]/g,' '))+'*,excerpt.ilike.*'+encodeURIComponent(term.replace(/[*,()]/g,' '))+'*)';
+  if(cat){const ids=await api('/post_taxonomies?select=post_id&taxonomy_id=eq.'+cat+'&limit=1000');q+='&id=in.('+(ids.map(x=>x.post_id).join(',')||0)+')'}
+  const {rows,n}=await api(q,{count:true,headers:{Prefer:'count=exact'}});total=n;
+  const mids=[...new Set(rows.map(r=>r.featured_media).filter(Boolean))];
+  const media={};if(mids.length)(await api('/media?select=id,legacy_url,data_url,alt_text&id=in.('+mids.join(',')+')')).forEach(m=>media[m.id]=m);
+  $('#grid').insertAdjacentHTML('beforeend',rows.map(r=>{const m=media[r.featured_media],s=img(m);return `<button class="card" data-id="${r.id}"><div class="ph">${s?`<img loading="lazy" src="${esc(s)}" alt="${esc(m.alt_text||'')}" onerror="this.remove()">`:''}</div><div class="cb"><small>${esc(fmt(r.published_at))}</small><h3>${esc(r.title)}</h3><p>${esc(r.excerpt?text(r.excerpt):'')}</p></div></button>`}).join(''));
+  offset+=rows.length;$('#count').textContent=total?total+' stories':'';window._last=rows.length;
+  $('#status').hidden=!!offset;if(!offset)$('#status').textContent='No stories match that search.';
+  $('#more').hidden=total?offset>=total:rows.length<PAGE}
+ catch(e){$('#status').hidden=false;$('#status').textContent=e.message+'. Please refresh the page.'}
+ busy=false}
+async function open(id){const r=$('#reader');r.hidden=false;document.body.classList.add('lock');$('#art').innerHTML='<div class="in"><p class="msg">Loading…</p></div><button class="x" aria-label="Close">×</button>';
+ try{const [p]=await api('/posts?select=id,title,body_html,published_at,featured_media&id=eq.'+id);let m=null;if(p.featured_media)[m]=await api('/media?select=legacy_url,data_url,alt_text&id=eq.'+p.featured_media);
+  const tags=await api('/post_taxonomies?select=taxonomies(name,kind)&post_id=eq.'+id).catch(()=>[]);const cats=tags.map(t=>t.taxonomies).filter(t=>t&&t.kind==='category').map(t=>t.name).join(' · ');
+  $('#art').innerHTML=`<button class="x" aria-label="Close">×</button>${img(m)?`<img class="hero" src="${esc(img(m))}" alt="" onerror="this.remove()">`:''}<div class="in"><small style="color:var(--amber);letter-spacing:.08em;text-transform:uppercase;font-size:.72rem">${esc([fmt(p.published_at),cats].filter(Boolean).join(' · '))}</small><h2>${esc(p.title)}</h2><div class="body">${clean(p.body_html)}</div></div>`;r.scrollTop=0;history.replaceState(null,'','#'+id)}
+ catch(e){$('#art').innerHTML='<button class="x" aria-label="Close">×</button><div class="in"><p class="msg">'+esc(e.message)+'</p></div>'}}
+function close(){$('#reader').hidden=true;document.body.classList.remove('lock');history.replaceState(null,'',location.pathname)}
+$('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)};
+$('#reader').onclick=e=>{if(e.target.id==='reader'||e.target.closest('.x'))close()};
+document.onkeydown=e=>{if(e.key==='Escape'&&!$('#reader').hidden)close()};
+$('#more').onclick=()=>load(false);
+$('#q').oninput=e=>{clearTimeout(timer);timer=setTimeout(()=>{term=e.target.value.trim();load(true)},350)};
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));load(true)};
+(async()=>{try{const t=await api('/taxonomies?select=id,name&kind=eq.category&order=name');
+ $('#chips').innerHTML='<button class="chip" data-c="" aria-pressed="true">All</button>'+t.filter(x=>!/^uncategor/i.test(x.name)).map(x=>`<button class="chip" data-c="${x.id}" aria-pressed="false">${esc(x.name)}</button>`).join('')}catch(e){}
+ await load(true);const h=+location.hash.slice(1);if(h)open(h)})();
+</script></body></html>

@@ -1,0 +1,8 @@
+# Member data and raw exports never go in this (public) repo
+data/private/
+*.csv
+*.xml
+.env
+.env.*
+!.env.example
+__pycache__/

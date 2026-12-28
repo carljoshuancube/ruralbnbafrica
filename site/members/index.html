@@ -38,12 +38,13 @@ async function route(){await getJwt();if(!JWT){form();$('#err').textContent='Sig
  const r=await fetch(API+'/rpc/my_member',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+JWT},body:'{}'});
  if(!r.ok){form();$('#err').textContent='Could not load your account ('+r.status+').';return}
  const m=await r.json();if(!m){form();$('#err').textContent='No account found.';return}
+ if(new URLSearchParams(location.search).get('next')==='downloads'){location.replace('/downloads/');return}
  if(m.admin){location.replace('/backstage/');return}
  area(m)}
 function area(m){const cats=(m.categories||[]),nm=m.name||m.email;
  box.innerHTML='<img class="lg" src="/media/logo.png" alt="Rural BnB"><h1>Welcome, '+esc(nm)+'</h1>'+(m.status?'':'<p>We could not find a membership for this email yet. Sign in with the email you joined with.</p>')+
  '<div class="kv"><span>Status</span><b>'+esc(m.status||'Not found')+'</b><span>Tokens</span><b>'+esc(m.tokens==null?'0':m.tokens)+'</b></div>'+(cats.length?'<div class="chips">'+cats.map(c=>'<span class="chip">'+esc(c)+'</span>').join('')+'</div>':'')+
- '<div class="row"><a class="btn" href="/">Open the site</a><a class="btn ghost" href="/stories/">Read stories</a><button class="btn ghost" id="out" type="button">Sign out</button></div>';
+ '<div class="row"><a class="btn" href="/downloads/">Downloads</a><a class="btn ghost" href="/">Open the site</a><a class="btn ghost" href="/stories/">Read stories</a><button class="btn ghost" id="out" type="button">Sign out</button></div>';
  $('#out').onclick=async()=>{try{await authFetch('/sign-out',{method:'POST',body:'{}'})}catch(e){}try{sessionStorage.removeItem('bt')}catch(e){}BEARER=null;JWT=null;mode='in';form()}}
 (async()=>{try{const r=await authFetch('/get-session');if(r.ok){const j=await r.json().catch(()=>null);if(j&&j.user){await route();return}}}catch(e){}form()})();
 </script></body></html>

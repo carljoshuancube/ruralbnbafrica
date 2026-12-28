@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Downloads | Rural BnB Africa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--ink:#0a0806;--panel:#16110d;--bone:#f6efe4;--mute:#b9ab99;--amber:#ffa81a;--brown:#6b3f1d;--line:rgba(255,255,255,.12);--serif:'Instrument Serif',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--ink);color:var(--bone);font:16px/1.5 var(--sans);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:20px}
+.lg{height:40px;width:auto}nav{display:flex;gap:8px;flex-wrap:wrap}
+a{color:var(--amber)}h1{font:400 clamp(2.4rem,7vw,4.2rem)/1 var(--serif);margin:10px 0 8px}.lead{color:var(--mute);max-width:56ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.book{display:grid;gap:14px;min-width:0}
+.cover{aspect-ratio:3/4;border-radius:6px 14px 14px 6px;padding:22px 20px 20px 26px;display:grid;align-content:space-between;position:relative;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.9),inset 8px 0 0 rgba(0,0,0,.28);background:linear-gradient(155deg,var(--c1),var(--c2))}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 100% 0,rgba(255,255,255,.18),transparent 60%);pointer-events:none}
+.cover small{font:700 .68rem var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.cover b{font:400 clamp(1.7rem,4vw,2.3rem)/1.02 var(--serif);overflow-wrap:anywhere;text-wrap:balance}
+.cover i{font:500 .85rem var(--sans);font-style:normal;opacity:.9}
+.info{display:grid;gap:8px}.t{font:500 1.05rem/1.2 var(--sans)}.m{color:var(--mute);font-size:.85rem}
+.btn{min-height:46px;border-radius:99px;border:0;background:var(--amber);color:#1a0f02;font:700 .95rem var(--sans);padding:0 20px;cursor:pointer;display:inline-grid;place-items:center;text-decoration:none}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--bone)}.btn[disabled]{opacity:.55;cursor:default}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.done{color:var(--mute);font-size:.9rem;display:flex;align-items:center;gap:8px;min-height:46px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.note{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:20px;max-width:520px;display:grid;gap:12px}
+.err{color:#ff9d8a;min-height:1.2em;font-size:.9rem}
+.stamp{position:absolute;top:14px;right:14px;z-index:1;background:rgba(0,0,0,.55);border-radius:99px;padding:3px 10px;font:700 .7rem var(--sans);letter-spacing:.08em;text-transform:uppercase}
+</style></head><body><div class="wrap">
+<header><img class="lg" src="/media/logo.png" alt="Rural BnB Africa"><nav><a class="btn ghost" href="/">Site</a><a class="btn ghost" href="/members/">Members</a></nav></header>
+<h1>Downloads</h1><p class="lead">Books by Carl Joshua Ncube, free for registered members. Each member can download each book one time.</p>
+<main id="main"><p class="m">Loading…</p></main></div>
+<script>
+const AUTH='https://ep-holy-frost-bgku4gce.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth';
+const API='https://ep-holy-frost-bgku4gce.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1';
+const $=s=>document.querySelector(s),main=$('#main');
+let BEARER=null,JWT=null,BOOKS=[],GOT=new Set(),ARM=null;try{BEARER=sessionStorage.getItem('bt')}catch(e){}
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PAL=[['#8a4b12','#2b1405'],['#1f5a3a','#08190f'],['#7a2a1d','#250b07'],['#2d4a6b','#0c1722'],['#6b5a1d','#221b06'],['#5a2d6b','#1a0b22'],['#a8561a','#38190a'],['#1d5f66','#08202a']];
+const size=b=>b>=1e8?(b/1e6).toFixed(0)+' MB':b>=1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+async function authFetch(path,opt={}){const h=Object.assign({'Content-Type':'application/json'},opt.headers||{});if(BEARER)h.Authorization='Bearer '+BEARER;
+ const r=await fetch(AUTH+path,Object.assign({credentials:'include'},opt,{headers:h}));const nt=r.headers.get('set-auth-token');if(nt){BEARER=nt;try{sessionStorage.setItem('bt',nt)}catch(e){}}return r}
+async function getJwt(){const r=await authFetch('/token');if(!r.ok)return null;const j=await r.json();JWT=j.token||j.jwt||null;return JWT}
+const api=(p,o={})=>fetch(API+p,Object.assign({headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:'Bearer '+JWT}},o));
+function gate(msg){main.innerHTML='<div class="note"><b>'+esc(msg)+'</b><p class="m" style="margin:0">Sign in with your member email to see and download the books.</p><a class="btn" href="/members/?next=downloads">Sign in</a></div>'}
+function draw(){main.innerHTML='<div class="grid">'+BOOKS.map((b,i)=>{const p=PAL[i%PAL.length],got=GOT.has(b.id),armed=ARM===b.id;
+ return '<article class="book"><div class="cover" style="--c1:'+p[0]+';--c2:'+p[1]+'">'+(got?'<span class="stamp">Downloaded</span>':'')+'<small>Carl Joshua Ncube</small><b>'+esc(b.title)+'</b><i>'+esc(b.subtitle||'')+'</i></div><div class="info"><div class="t">'+esc(b.title)+(b.subtitle?' <span class="m">· '+esc(b.subtitle)+'</span>':'')+'</div><div class="m">PDF · '+size(b.bytes)+'</div>'+
+ (got?'<div class="done">You have downloaded this book.</div>':armed?'<div class="row"><button class="btn" data-go="'+esc(b.id)+'">Yes, download now</button><button class="btn ghost" data-no>Not yet</button></div><div class="m">You can download this book once.</div>':'<button class="btn" data-ask="'+esc(b.id)+'">Download</button>')+'<div class="err" id="e-'+esc(b.id)+'" role="alert"></div></div></article>'}).join('')+'</div>'}
+main.addEventListener('click',async e=>{const ask=e.target.closest('[data-ask]'),no=e.target.closest('[data-no]'),go=e.target.closest('[data-go]');
+ if(ask){ARM=ask.dataset.ask;draw();return}if(no){ARM=null;draw();return}
+ if(go){const id=go.dataset.go;go.disabled=true;go.textContent='Preparing…';
+  try{await getJwt();const r=await api('/rpc/claim_download',{method:'POST',body:JSON.stringify({p_book:id})});
+   if(!r.ok){let m='Could not start the download.';try{const j=await r.json();m=(j.message||m).replace(/^.*?:\s*/,'')}catch(x){}ARM=null;GOT=m.includes('already')?GOT.add(id)||GOT:GOT;draw();const el=document.getElementById('e-'+id);if(el)el.textContent=m;return}
+   const drive=(await r.json());GOT.add(id);ARM=null;draw();
+   const el=document.getElementById('e-'+id);if(el){el.style.color='var(--mute)';el.innerHTML='Starting your download. If nothing happens, <a href="https://drive.google.com/uc?export=download&id='+encodeURIComponent(drive)+'" target="_blank" rel="noopener">use this link</a>. Keep this page open until it finishes.'}
+   location.href='https://drive.google.com/uc?export=download&id='+encodeURIComponent(drive)}
+  catch(x){ARM=null;draw();const el=document.getElementById('e-'+id);if(el)el.textContent='Could not reach the server. Try again.'}}});
+(async()=>{try{const s=await authFetch('/get-session');const j=s.ok?await s.json().catch(()=>null):null;if(!j||!j.user){gate('Downloads are for signed-in members.');return}
+ await getJwt();if(!JWT){gate('Please sign in again.');return}
+ const [b,d]=await Promise.all([api('/books?select=id,title,subtitle,bytes&order=sort_order'),api('/rpc/my_downloads',{method:'POST',body:'{}'})]);
+ if(!b.ok){gate('Please sign in again.');return}BOOKS=await b.json();if(d.ok)GOT=new Set(await d.json());draw()}
+ catch(e){main.innerHTML='<p class="m">Could not load the books. Refresh to try again.</p>'}})();
+</script></body></html>

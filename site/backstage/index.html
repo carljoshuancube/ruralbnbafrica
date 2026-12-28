@@ -97,9 +97,9 @@ async function start(claim){try{await getJwt();if(!JWT){$('#lerr').textContent='
  $('#login').style.display='none';$('#app').style.display='grid';$('#who').textContent=$('#em').value||'Admin';nav();show()}catch(e){$('#lerr').textContent=e.message}}
 $('#go').onclick=()=>sign('in');$('#mk').onclick=()=>sign('up');
 $('#out').onclick=async()=>{await authFetch('/sign-out',{method:'POST',body:'{}'});sessionStorage.clear();location.reload()};
-const TABS=[['dashboard','Dashboard'],['members','Members'],['articles','Articles'],['images','Images'],['categories','Member categories']];
+const TABS=[['dashboard','Dashboard'],['members','Members'],['articles','Articles'],['listings','Listings'],['images','Images'],['categories','Member categories']];
 function nav(){$('#nav').innerHTML=TABS.map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-k="${k}">${l}</button>`).join('');document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.k;sel=null;nav();show()})}
-const show=()=>({dashboard:dash,members:members,articles:articles,images:images,categories:cats}[tab])().catch(e=>{$('#edit').innerHTML='<p class="err">'+esc(e.message)+'</p>'});
+const show=()=>({dashboard:dash,members:members,articles:()=>articles(),listings:()=>articles('L'),images:images,categories:cats}[tab])().catch(e=>{$('#edit').innerHTML='<p class="err">'+esc(e.message)+'</p>'});
 function toolbar(ph,add){return `<div class="tools"><input id="srch" placeholder="${ph}" style="flex:1;min-width:120px">${add?`<button class="btn" id="add">+ Add</button>`:''}</div>`}
 
 /* DASHBOARD */
@@ -173,24 +173,27 @@ async function member(id){const m=cache.members.find(x=>x.id===id);const [u,allc
  $('#tadd').onclick=async()=>{const a=parseInt($('#tamt').value,10);if(!a){toast('Enter a number of tokens, like 50 or -20');return}if(m.tokens+a<0){toast('That would take the balance below zero');return}try{await api('/token_ledger',{method:'POST',body:JSON.stringify({user_id:id,amount:a,reason:$('#trs').value||'Admin adjustment',source:'admin'})});cache.members=null;toast('Tokens updated');await members();member(id)}catch(e){toast(e.message)}}}
 function openMember(id){tab='members';sel=id;nav();show()}
 /* ARTICLES */
-async function articles(){if(!cache.posts)cache.posts=await q('posts','select=id,title,slug,status,published_at,featured_media,updated_at&order=updated_at.desc&limit=1000');
- $('#list').innerHTML=toolbar('Search articles',true)+'<div id="rows"></div>';const draw=()=>{const s=$('#srch').value.toLowerCase();$('#rows').innerHTML=cache.posts.filter(p=>!s||(p.title||'').toLowerCase().includes(s)).slice(0,300).map(p=>`<div class="row ${sel===p.id?'on':''}" data-id="${p.id}"><div><div class="t">${esc(p.title||'(untitled)')}</div><div class="s">${(p.published_at||p.updated_at||'').slice(0,10)}</div></div><span style="flex:1"></span><span class="pill ${p.status}">${p.status}</span></div>`).join('');document.querySelectorAll('#rows .row').forEach(r=>r.onclick=()=>{sel=r.dataset.id;draw();article(sel)})};
- $('#srch').oninput=draw;$('#add').onclick=()=>{sel='new';article('new')};draw();if(sel)article(sel);else $('#edit').innerHTML='<p class="mut">Choose an article, or press + Add to write a new one.</p>'}
+let LMODE=false;
+async function articles(mode){LMODE=mode==='L';if(!cache.posts)cache.posts=await q('posts','select=id,title,slug,status,published_at,featured_media,updated_at&order=updated_at.desc&limit=1000');
+ if(!cache.lid){const t=(await q('taxonomies','select=id&kind=eq.category&name=eq.Listings'))[0];cache.ltax=t?t.id:null;cache.lid=new Set(t?(await q('post_taxonomies','select=post_id&taxonomy_id=eq.'+t.id+'&limit=2000')).map(x=>x.post_id):[])}
+ const W=LMODE?'listing':'article';
+ $('#list').innerHTML=toolbar('Search '+W+'s',true)+'<div id="rows"></div>';const draw=()=>{const s=$('#srch').value.toLowerCase();$('#rows').innerHTML=cache.posts.filter(p=>cache.lid.has(p.id)===LMODE&&(!s||(p.title||'').toLowerCase().includes(s))).slice(0,300).map(p=>`<div class="row ${sel===p.id?'on':''}" data-id="${p.id}"><div><div class="t">${esc(p.title||'(untitled)')}</div><div class="s">${(p.published_at||p.updated_at||'').slice(0,10)}</div></div><span style="flex:1"></span><span class="pill ${p.status}">${p.status}</span></div>`).join('');document.querySelectorAll('#rows .row').forEach(r=>r.onclick=()=>{sel=r.dataset.id;draw();article(sel)})};
+ $('#srch').oninput=draw;$('#add').onclick=()=>{sel='new';article('new')};draw();if(sel)article(sel);else $('#edit').innerHTML='<p class="mut">Choose a '+W+', or press + Add to write a new one.</p>'}
 const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 async function article(id){const isNew=id==='new';let p={title:'',slug:'',excerpt:'',body_html:'',status:'draft',featured_media:null};
  const [tx,media]=await Promise.all([q('taxonomies','select=id,kind,name&order=kind,name'),q('media','select=id,title,data_url,legacy_url&order=uploaded_at.desc&limit=700')]);let have=new Set();
  if(!isNew){p=(await q('posts','id=eq.'+id))[0];have=new Set((await q('post_taxonomies','select=taxonomy_id&post_id=eq.'+id)).map(x=>x.taxonomy_id))}
- $('#edit').innerHTML=`<h1>${isNew?'New article':esc(p.title)}</h1><label>Title</label><input id="pt" value="${esc(p.title)}"><label>Web address ending</label><input id="ps" value="${esc(p.slug)}"><label>Short summary</label><textarea id="pe" style="min-height:70px">${esc(p.excerpt)}</textarea>
+ $('#edit').innerHTML=`<h1>${isNew?(LMODE?'New listing':'New article'):esc(p.title)}</h1><label>Title</label><input id="pt" value="${esc(p.title)}"><label>Web address ending</label><input id="ps" value="${esc(p.slug)}"><label>Short summary</label><textarea id="pe" style="min-height:70px">${esc(p.excerpt)}</textarea>
  <label>Article text (HTML allowed)</label><textarea id="pb" style="min-height:300px">${esc(p.body_html)}</textarea>
  <label>Main image</label><select id="pm"><option value="">No image</option>${media.map(m=>`<option value="${m.id}" ${p.featured_media===m.id?'selected':''}>${esc(m.title||m.id.slice(0,8))}</option>`).join('')}</select><div class="mut" style="font-size:12px">Upload pictures first in the Images tab, then pick one here.</div>
- <label>Topics</label><div class="chips">${tx.map(t=>`<label><input type="checkbox" class="tc" value="${t.id}" ${have.has(t.id)?'checked':''}>${esc(t.name)}</label>`).join('')}</div>
+ <label>Topics</label><div class="chips">${tx.map(t=>`<label><input type="checkbox" class="tc" value="${t.id}" ${(have.has(t.id)||(isNew&&LMODE&&t.id===cache.ltax))?'checked':''}>${esc(t.name)}</label>`).join('')}</div>
  <label>Status</label><select id="pst">${['draft','published','archived'].map(s=>`<option ${p.status===s?'selected':''}>${s}</option>`).join('')}</select>
- <div style="margin-top:16px;display:flex;gap:8px"><button class="btn" id="psave">Save article</button>${isNew?'':'<button class="btn bad" id="pdel">Delete</button>'}</div>`;
+ <div style="margin-top:16px;display:flex;gap:8px"><button class="btn" id="psave">Save ${LMODE?'listing':'article'}</button>${isNew?'':'<button class="btn bad" id="pdel">Delete</button>'}</div>`;
  $('#psave').onclick=async()=>{const title=$('#pt').value.trim();if(!title){toast('Give the article a title');return}const st=$('#pst').value;const row={title,slug:$('#ps').value.trim()||slugify(title),excerpt:$('#pe').value,body_html:$('#pb').value,status:st,featured_media:$('#pm').value||null,updated_at:new Date().toISOString()};if(st==='published'&&!p.published_at)row.published_at=new Date().toISOString();
   try{let pid=id;if(isNew)pid=(await api('/posts',{method:'POST',body:JSON.stringify(row)}))[0].id;else await api('/posts?id=eq.'+id,{method:'PATCH',body:JSON.stringify(row)});
    await api('/post_taxonomies?post_id=eq.'+pid,{method:'DELETE'});const ids=[...document.querySelectorAll('.tc:checked')].map(c=>+c.value);if(ids.length)await api('/post_taxonomies',{method:'POST',body:JSON.stringify(ids.map(t=>({post_id:pid,taxonomy_id:t})))});
-   cache.posts=null;sel=pid;toast('Article saved');await articles()}catch(e){toast(e.message)}};
- if(!isNew)$('#pdel').onclick=async()=>{if(!$('#pdel').dataset.s){$('#pdel').dataset.s=1;$('#pdel').textContent='Press again to delete';return}try{await api('/posts?id=eq.'+id,{method:'DELETE'});cache.posts=null;sel=null;toast('Deleted');articles()}catch(e){toast(e.message)}}}
+   cache.posts=null;cache.lid=null;sel=pid;toast((LMODE?'Listing':'Article')+' saved');await articles(LMODE?'L':undefined)}catch(e){toast(e.message)}};
+ if(!isNew)$('#pdel').onclick=async()=>{if(!$('#pdel').dataset.s){$('#pdel').dataset.s=1;$('#pdel').textContent='Press again to delete';return}try{await api('/posts?id=eq.'+id,{method:'DELETE'});cache.posts=null;cache.lid=null;sel=null;toast('Deleted');articles(LMODE?'L':undefined)}catch(e){toast(e.message)}}}
 /* IMAGES */
 function shrink(file){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=URL.createObjectURL(file)})}
 async function images(){if(!cache.media)cache.media=await q('media','select=id,title,alt_text,data_url,legacy_url,uploaded_at&order=uploaded_at.desc&limit=200');

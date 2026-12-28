@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rural BnB Backstage</title>
+<style>
+:root{--bg:#0d0b09;--panel:#171310;--line:#2c241d;--fg:#f4efe8;--mut:#a39787;--or:#e8782a;--br:#8a5a35;--ok:#5fb37a;--bad:#e5584d;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;background:#0f0c0a;border:1px solid var(--line);border-radius:6px;padding:9px 10px}
+textarea{min-height:120px;resize:vertical}label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 4px}
+.btn{background:var(--or);color:#140d07;border:0;border-radius:6px;padding:9px 14px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}.btn.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.btn:disabled{opacity:.5}
+#login{max-width:380px;margin:12vh auto;padding:24px}h1{font-size:22px;margin:0 0 4px}.mut{color:var(--mut)}.err{color:var(--bad);min-height:20px;margin-top:8px}
+#app{display:none;height:100vh;grid-template-rows:auto 1fr}
+.top{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.top b{color:var(--or)}.top nav{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.tab{background:transparent;border:0;padding:8px 12px;border-radius:6px;color:var(--mut);cursor:pointer}.tab.on{background:#241c15;color:var(--fg)}
+.cols{display:grid;grid-template-columns:minmax(260px,340px) 1fr;min-height:0}
+.list{border-right:1px solid var(--line);overflow:auto;display:flex;flex-direction:column;min-height:0}
+.tools{padding:10px;display:flex;gap:8px;position:sticky;top:0;background:var(--bg);flex-wrap:wrap}
+.row{padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:10px;align-items:center}
+.row:hover,.row.on{background:#1d1712}.row .t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .s{font-size:12px;color:var(--mut)}
+.row>div{min-width:0}.row img{width:44px;height:44px;object-fit:cover;border-radius:6px;background:#241c15}
+.edit{overflow:auto;padding:18px 22px 60px;min-width:0}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.pill.approved,.pill.published{color:var(--ok);border-color:var(--ok)}.pill.suspended{color:var(--bad);border-color:var(--bad)}.pill.pending_review,.pill.draft{color:var(--or);border-color:var(--or)}
+.big{font-size:34px;font-weight:700;color:var(--or)}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{display:flex;gap:6px;align-items:center;margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.chips input{width:auto}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:12px}
+.card{border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:var(--panel)}.card.on{border-color:var(--or)}.card img{width:100%;height:110px;object-fit:cover;display:block;background:#241c15}.card div{padding:6px 8px;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--or);color:#140d07;padding:10px 16px;border-radius:8px;display:none;font-weight:600}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.list{max-height:42vh;border-right:0;border-bottom:1px solid var(--line)}#app{height:auto;min-height:100vh}}
+</style></head><body>
+<div id="login"><h1>Rural BnB <span style="color:var(--or)">Backstage</span></h1><div class="mut">Sign in to manage members, articles and images.</div>
+<label>Email</label><input id="em" type="email" autocomplete="username"><label>Password</label><input id="pw" type="password" autocomplete="current-password">
+<div style="display:flex;gap:8px;margin-top:16px"><button class="btn" id="go">Sign in</button><button class="btn ghost" id="mk">First time? Create the admin account</button></div>
+<div class="err" id="lerr"></div><div class="mut" style="font-size:12px;margin-top:10px">The first account created becomes the admin. After that, new accounts cannot change anything unless an admin adds them.</div></div>
+<div id="app"><div class="top"><b>Backstage</b><nav id="nav"></nav><span class="mut" id="who"></span><button class="btn ghost" id="out">Sign out</button></div><div class="cols"><div class="list" id="list"></div><div class="edit" id="edit"></div></div></div>
+<div id="toast"></div>
+<script>
+const AUTH='https://ep-holy-frost-bgku4gce.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth';
+const API='https://ep-holy-frost-bgku4gce.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1';
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let JWT=null,BEARER=sessionStorage.getItem('bt')||null,ME=null,tab='members',sel=null,cache={};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',2600)}
+async function authFetch(path,opt={}){const h=Object.assign({'Content-Type':'application/json'},opt.headers||{});if(BEARER)h.Authorization='Bearer '+BEARER;
+ const r=await fetch(AUTH+path,Object.assign({credentials:'include'},opt,{headers:h}));const nt=r.headers.get('set-auth-token');if(nt){BEARER=nt;try{sessionStorage.setItem('bt',nt)}catch(e){}}return r}
+async function getJwt(){const r=await authFetch('/token');if(!r.ok)return null;const j=await r.json();JWT=j.token||j.jwt||null;return JWT}
+async function api(path,opt={}){if(!JWT&&!await getJwt())throw new Error('Please sign in again.');
+ let r=await fetch(API+path,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+JWT,'Content-Type':'application/json',Prefer:'return=representation'},opt.headers||{})}));
+ if(r.status===401){await getJwt();r=await fetch(API+path,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+JWT,'Content-Type':'application/json',Prefer:'return=representation'},opt.headers||{})}))}
+ if(!r.ok){let m=await r.text();try{m=JSON.parse(m).message||m}catch(e){}throw new Error(m)}const t=await r.text();return t?JSON.parse(t):null}
+const q=(t,qs='')=>api('/'+t+(qs?'?'+qs:''));
+async function sign(kind){$('#lerr').textContent='';const email=$('#em').value.trim(),password=$('#pw').value;if(!email||password.length<8){$('#lerr').textContent='Enter your email and a password of at least 8 characters.';return}
+ const r=await authFetch(kind==='up'?'/sign-up/email':'/sign-in/email',{method:'POST',body:JSON.stringify({email,password,name:email.split('@')[0]})});
+ if(!r.ok){let m='Could not sign in.';try{m=(await r.json()).message||m}catch(e){}$('#lerr').textContent=m+' If Safari blocks sign-in, use Chrome or turn off "Prevent Cross-Site Tracking".';return}
+ await start(kind==='up')}
+async function start(claim){try{await getJwt();if(!JWT){$('#lerr').textContent='Signed in, but no access token came back. If Safari blocks it, use Chrome.';return}
+ if(claim)await api('/rpc/claim_admin',{method:'POST',body:'{}'});
+ const a=await q('admins','select=user_id');if(!a.length){$('#lerr').textContent='This account is not an admin yet. Ask an existing admin to add it.';return}
+ $('#login').style.display='none';$('#app').style.display='grid';$('#who').textContent=$('#em').value||'Admin';nav();show()}catch(e){$('#lerr').textContent=e.message}}
+$('#go').onclick=()=>sign('in');$('#mk').onclick=()=>sign('up');
+$('#out').onclick=async()=>{await authFetch('/sign-out',{method:'POST',body:'{}'});sessionStorage.clear();location.reload()};
+const TABS=[['members','Members'],['articles','Articles'],['images','Images'],['categories','Member categories']];
+function nav(){$('#nav').innerHTML=TABS.map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-k="${k}">${l}</button>`).join('');document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.k;sel=null;nav();show()})}
+const show=()=>({members:members,articles:articles,images:images,categories:cats}[tab])().catch(e=>{$('#edit').innerHTML='<p class="err">'+esc(e.message)+'</p>'});
+function toolbar(ph,add){return `<div class="tools"><input id="srch" placeholder="${ph}" style="flex:1;min-width:120px">${add?`<button class="btn" id="add">+ Add</button>`:''}</div>`}
+/* MEMBERS */
+let MS='';async function members(){
+ if(!cache.members)cache.members=await q('member_accounts','select=id,name,email,status,categories,tokens,registered_at,last_login_at&order=registered_at.desc&limit=1000');
+ const stat=`<select id="st" style="margin:0 10px 8px;width:calc(100% - 20px)"><option value="">All statuses (${cache.members.length})</option>${['approved','pending_review','suspended'].map(s=>`<option value="${s}">${s.replace('_',' ')} (${cache.members.filter(m=>m.status===s).length})</option>`).join('')}</select>`;
+ $('#list').innerHTML=toolbar('Search name or email')+stat+'<div id="rows"></div>';
+ const draw=()=>{const s=$('#srch').value.toLowerCase(),st=$('#st').value;$('#rows').innerHTML=cache.members.filter(m=>(!st||m.status===st)&&(!s||((m.name||'')+m.email).toLowerCase().includes(s))).slice(0,300).map(m=>`<div class="row ${sel===m.id?'on':''}" data-id="${m.id}"><div><div class="t">${esc(m.name||m.email)}</div><div class="s">${esc(m.email)}</div></div><span style="flex:1"></span><span class="pill ${m.status}">${m.status.replace('_',' ')}</span></div>`).join('');document.querySelectorAll('#rows .row').forEach(r=>r.onclick=()=>{sel=r.dataset.id;draw();member(sel)})};
+ $('#srch').oninput=draw;$('#st').onchange=draw;draw();if(sel)member(sel);else $('#edit').innerHTML='<p class="mut">Choose a member to see their account, categories and tokens.</p>'}
+async function member(id){const m=cache.members.find(x=>x.id===id);const [allc,mine,led]=await Promise.all([q('member_categories','select=id,name,slug&order=id'),q('user_categories','select=category_id&user_id=eq.'+id),q('token_ledger','select=amount,reason,source,created_at&user_id=eq.'+id+'&order=created_at.desc&limit=30')]);
+ const have=new Set(mine.map(x=>x.category_id));
+ $('#edit').innerHTML=`<h1>${esc(m.name||m.email)}</h1><div class="mut">${esc(m.email)} · joined ${(m.registered_at||'').slice(0,10)}${m.last_login_at?' · last seen '+m.last_login_at.slice(0,10):''}</div>
+ <label>Status</label><select id="mst">${['approved','pending_review','suspended'].map(s=>`<option ${m.status===s?'selected':''} value="${s}">${s.replace('_',' ')}</option>`).join('')}</select>
+ <label>Categories</label><div class="chips">${allc.map(c=>`<label><input type="checkbox" class="cc" value="${c.id}" ${have.has(c.id)?'checked':''}>${esc(c.name)}</label>`).join('')}</div>
+ <div style="margin-top:14px"><button class="btn" id="msave">Save member</button></div>
+ <label>Tokens</label><div class="big" id="tk">${m.tokens}</div>
+ <div style="display:grid;grid-template-columns:110px 1fr auto;gap:8px;margin-top:8px"><input id="tamt" type="number" placeholder="+50 or -20"><input id="trs" placeholder="Reason (for the record)"><button class="btn" id="tadd">Apply</button></div>
+ <label>Token history</label><table>${led.length?led.map(l=>`<tr><td>${l.created_at.slice(0,10)}</td><td>${l.amount>0?'+':''}${l.amount}</td><td>${esc(l.reason||'')}</td></tr>`).join(''):'<tr><td class="mut">No token activity yet.</td></tr>'}</table>`;
+ $('#msave').onclick=async()=>{try{await api('/users?id=eq.'+id,{method:'PATCH',body:JSON.stringify({status:$('#mst').value})});await api('/user_categories?user_id=eq.'+id,{method:'DELETE'});const ids=[...document.querySelectorAll('.cc:checked')].map(c=>+c.value);if(ids.length)await api('/user_categories',{method:'POST',body:JSON.stringify(ids.map(c=>({user_id:id,category_id:c})))});cache.members=null;toast('Member saved');await members();member(id)}catch(e){toast(e.message)}};
+ $('#tadd').onclick=async()=>{const a=parseInt($('#tamt').value,10);if(!a){toast('Enter a number of tokens, like 50 or -20');return}if(m.tokens+a<0){toast('That would take the balance below zero');return}try{await api('/token_ledger',{method:'POST',body:JSON.stringify({user_id:id,amount:a,reason:$('#trs').value||'Admin adjustment',source:'admin'})});cache.members=null;toast('Tokens updated');await members();member(id)}catch(e){toast(e.message)}}}
+/* ARTICLES */
+async function articles(){if(!cache.posts)cache.posts=await q('posts','select=id,title,slug,status,published_at,featured_media,updated_at&order=updated_at.desc&limit=1000');
+ $('#list').innerHTML=toolbar('Search articles',true)+'<div id="rows"></div>';const draw=()=>{const s=$('#srch').value.toLowerCase();$('#rows').innerHTML=cache.posts.filter(p=>!s||(p.title||'').toLowerCase().includes(s)).slice(0,300).map(p=>`<div class="row ${sel===p.id?'on':''}" data-id="${p.id}"><div><div class="t">${esc(p.title||'(untitled)')}</div><div class="s">${(p.published_at||p.updated_at||'').slice(0,10)}</div></div><span style="flex:1"></span><span class="pill ${p.status}">${p.status}</span></div>`).join('');document.querySelectorAll('#rows .row').forEach(r=>r.onclick=()=>{sel=r.dataset.id;draw();article(sel)})};
+ $('#srch').oninput=draw;$('#add').onclick=()=>{sel='new';article('new')};draw();if(sel)article(sel);else $('#edit').innerHTML='<p class="mut">Choose an article, or press + Add to write a new one.</p>'}
+const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+async function article(id){const isNew=id==='new';let p={title:'',slug:'',excerpt:'',body_html:'',status:'draft',featured_media:null};
+ const [tx,media]=await Promise.all([q('taxonomies','select=id,kind,name&order=kind,name'),q('media','select=id,title,data_url,legacy_url&order=uploaded_at.desc&limit=700')]);let have=new Set();
+ if(!isNew){p=(await q('posts','id=eq.'+id))[0];have=new Set((await q('post_taxonomies','select=taxonomy_id&post_id=eq.'+id)).map(x=>x.taxonomy_id))}
+ $('#edit').innerHTML=`<h1>${isNew?'New article':esc(p.title)}</h1><label>Title</label><input id="pt" value="${esc(p.title)}"><label>Web address ending</label><input id="ps" value="${esc(p.slug)}"><label>Short summary</label><textarea id="pe" style="min-height:70px">${esc(p.excerpt)}</textarea>
+ <label>Article text (HTML allowed)</label><textarea id="pb" style="min-height:300px">${esc(p.body_html)}</textarea>
+ <label>Main image</label><select id="pm"><option value="">No image</option>${media.map(m=>`<option value="${m.id}" ${p.featured_media===m.id?'selected':''}>${esc(m.title||m.id.slice(0,8))}</option>`).join('')}</select><div class="mut" style="font-size:12px">Upload pictures first in the Images tab, then pick one here.</div>
+ <label>Topics</label><div class="chips">${tx.map(t=>`<label><input type="checkbox" class="tc" value="${t.id}" ${have.has(t.id)?'checked':''}>${esc(t.name)}</label>`).join('')}</div>
+ <label>Status</label><select id="pst">${['draft','published','archived'].map(s=>`<option ${p.status===s?'selected':''}>${s}</option>`).join('')}</select>
+ <div style="margin-top:16px;display:flex;gap:8px"><button class="btn" id="psave">Save article</button>${isNew?'':'<button class="btn bad" id="pdel">Delete</button>'}</div>`;
+ $('#psave').onclick=async()=>{const title=$('#pt').value.trim();if(!title){toast('Give the article a title');return}const st=$('#pst').value;const row={title,slug:$('#ps').value.trim()||slugify(title),excerpt:$('#pe').value,body_html:$('#pb').value,status:st,featured_media:$('#pm').value||null,updated_at:new Date().toISOString()};if(st==='published'&&!p.published_at)row.published_at=new Date().toISOString();
+  try{let pid=id;if(isNew)pid=(await api('/posts',{method:'POST',body:JSON.stringify(row)}))[0].id;else await api('/posts?id=eq.'+id,{method:'PATCH',body:JSON.stringify(row)});
+   await api('/post_taxonomies?post_id=eq.'+pid,{method:'DELETE'});const ids=[...document.querySelectorAll('.tc:checked')].map(c=>+c.value);if(ids.length)await api('/post_taxonomies',{method:'POST',body:JSON.stringify(ids.map(t=>({post_id:pid,taxonomy_id:t})))});
+   cache.posts=null;sel=pid;toast('Article saved');await articles()}catch(e){toast(e.message)}};
+ if(!isNew)$('#pdel').onclick=async()=>{if(!$('#pdel').dataset.s){$('#pdel').dataset.s=1;$('#pdel').textContent='Press again to delete';return}try{await api('/posts?id=eq.'+id,{method:'DELETE'});cache.posts=null;sel=null;toast('Deleted');articles()}catch(e){toast(e.message)}}}
+/* IMAGES */
+function shrink(file){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=URL.createObjectURL(file)})}
+async function images(){if(!cache.media)cache.media=await q('media','select=id,title,alt_text,data_url,legacy_url,uploaded_at&order=uploaded_at.desc&limit=200');
+ $('#list').innerHTML=`<div class="tools"><label class="btn" style="margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:#140d07">+ Upload pictures<input id="up" type="file" accept="image/*" multiple hidden></label></div><div class="mut" style="padding:0 12px 8px;font-size:12px">${cache.media.length} pictures. Old-site pictures show here once they arrive.</div><div class="grid" id="grid"></div>`;
+ $('#grid').innerHTML=cache.media.map(m=>`<div class="card ${sel===m.id?'on':''}" data-id="${m.id}"><img loading="lazy" src="${esc(m.data_url||m.legacy_url||'')}" alt=""><div>${esc(m.title||'Untitled')}</div></div>`).join('');
+ document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{sel=c.dataset.id;images();});
+ $('#up').onchange=async e=>{let n=0;for(const f of e.target.files){try{const d=await shrink(f);await api('/media',{method:'POST',body:JSON.stringify({title:f.name.replace(/\.[^.]+$/,''),mime_type:'image/jpeg',data_url:d})});n++}catch(x){toast(x.message)}}cache.media=null;toast(n+' picture(s) added');images()};
+ const m=cache.media.find(x=>x.id===sel);if(!m){$('#edit').innerHTML='<p class="mut">Upload pictures, or choose one to rename it or add a description.</p>';return}
+ $('#edit').innerHTML=`<img src="${esc(m.data_url||m.legacy_url||'')}" style="max-width:100%;max-height:320px;border-radius:8px"><label>Name</label><input id="mt" value="${esc(m.title)}"><label>Description for screen readers</label><input id="ma" value="${esc(m.alt_text)}"><div style="margin-top:14px;display:flex;gap:8px"><button class="btn" id="msv">Save</button><button class="btn bad" id="mdl">Delete</button></div>`;
+ $('#msv').onclick=async()=>{try{await api('/media?id=eq.'+m.id,{method:'PATCH',body:JSON.stringify({title:$('#mt').value,alt_text:$('#ma').value})});cache.media=null;toast('Saved');images()}catch(e){toast(e.message)}};
+ $('#mdl').onclick=async()=>{if(!$('#mdl').dataset.s){$('#mdl').dataset.s=1;$('#mdl').textContent='Press again to delete';return}try{await api('/media?id=eq.'+m.id,{method:'DELETE'});cache.media=null;sel=null;toast('Deleted');images()}catch(e){toast(e.message)}}}
+/* CATEGORIES */
+async function cats(){const [c,b,cb]=await Promise.all([q('member_categories','select=id,name,slug,legacy_role&order=id'),q('benefits','select=id,name&order=id'),q('category_benefits','select=category_id,benefit_id')]);const cnt=await q('user_categories','select=category_id');
+ $('#list').innerHTML='<div class="tools"><b>Member categories</b></div>';
+ $('#edit').innerHTML=`<h1>Categories and benefits</h1><p class="mut">For now every category gets every benefit. Tick or untick to change that.</p>`+c.map(x=>`<h3>${esc(x.name)} <span class="mut" style="font-size:13px">· ${cnt.filter(u=>u.category_id===x.id).length} members</span></h3><div class="chips">${b.map(y=>`<label><input type="checkbox" class="bc" data-c="${x.id}" data-b="${y.id}" ${cb.some(z=>z.category_id===x.id&&z.benefit_id===y.id)?'checked':''}>${esc(y.name)}</label>`).join('')}</div>`).join('');
+ document.querySelectorAll('.bc').forEach(i=>i.onchange=async()=>{try{if(i.checked)await api('/category_benefits',{method:'POST',body:JSON.stringify({category_id:+i.dataset.c,benefit_id:+i.dataset.b}),headers:{Prefer:'resolution=ignore-duplicates'}});else await api(`/category_benefits?category_id=eq.${i.dataset.c}&benefit_id=eq.${i.dataset.b}`,{method:'DELETE'});toast('Saved')}catch(e){toast(e.message);i.checked=!i.checked}})}
+(async()=>{try{const r=await authFetch('/get-session');if(r.ok){const j=await r.json().catch(()=>null);if(j&&j.user){$('#em').value=j.user.email||'';await start(false)}}}catch(e){}})();
+</script></body></html>

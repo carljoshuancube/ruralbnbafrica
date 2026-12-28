@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rural BnB Africa Stories</title>
+<title>Archives 2026 | Rural BnB Africa</title>
 <meta name="description" content="News, guides and stories on rural development, tourism and village living from Rural BnB Africa.">
 <link rel="icon" href="../media/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap">
@@ -46,17 +46,38 @@ h1{font:400 clamp(2.4rem,6vw,4.4rem)/1.02 var(--serif);margin:0 0 10px;text-wrap
 .sharebtn{margin-top:26px;min-height:46px;padding:.6rem 1.4rem;border-radius:99px;border:0;background:var(--amber);color:#1a0f02;font-weight:700}.body{color:#e9dfd0;overflow-wrap:anywhere}.body img{max-width:100%;height:auto;border-radius:12px}.body iframe,.body video{max-width:100%}
 .body h2,.body h3,.body h4{font-family:var(--serif);font-weight:400;line-height:1.15}
 .body table{display:block;overflow-x:auto;max-width:100%}
+
+.views{display:flex;gap:4px;flex:none;border:1px solid var(--line);border-radius:99px;padding:3px}
+.views button{border:0;background:transparent;color:var(--mute);border-radius:99px;padding:6px 13px;font-size:.84rem;min-height:36px}
+.views button[aria-pressed=true]{background:var(--bone);color:#1a0f02;font-weight:700}
+.mh{display:none;grid-column:1/-1;font:400 1.7rem/1 var(--serif);padding:22px 0 4px;border-bottom:1px solid var(--line);color:var(--bone)}
+.mh:first-child{padding-top:6px}
+.grid.mag{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.grid.mag .card:first-of-type{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch}
+.grid.mag .card:first-of-type .ph{aspect-ratio:auto;min-height:320px}
+.grid.mag .card:first-of-type .cb{justify-content:center;padding:28px}
+.grid.mag .card:first-of-type h3{font-size:clamp(1.8rem,3.4vw,2.7rem)}
+.grid.mag .card:first-of-type p{-webkit-line-clamp:5;font-size:1rem}
+.grid.list,.grid.tl{grid-template-columns:1fr;gap:10px}
+.grid.list .card,.grid.tl .card{flex-direction:row;align-items:stretch;border-radius:14px}
+.grid.list .ph,.grid.tl .ph{aspect-ratio:auto;width:clamp(96px,22vw,200px);flex:none}
+.grid.list .cb,.grid.tl .cb{justify-content:center;padding:12px 16px}
+.grid.list .cb h3,.grid.tl .cb h3{font-size:1.2rem}
+.grid.list .cb p,.grid.tl .cb p{-webkit-line-clamp:2}
+.grid.tl .mh{display:block}
+@media (max-width:640px){.grid.mag .card:first-of-type{grid-template-columns:1fr}.grid.mag .card:first-of-type .ph{min-height:200px}.views{order:3;width:100%;justify-content:space-between}.views button{flex:1}}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:.85rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header><div class="wrap">
  <div class="brand"><img src="../media/logo.png" alt="Rural BnB Africa"><b>RURAL BNB AFRICA</b></div>
- <h1>Stories from the <em>village</em></h1>
- <p class="sub">News, guides and ideas on rural development, tourism and living well in Africa's villages.</p>
+ <h1>Archives <em>2026</em></h1>
+ <p class="sub">Every story, guide and news item from Rural BnB Africa, in one place. Pick the layout that suits you.</p>
 </div></header>
 <div class="bar"><div class="wrap">
- <input id="q" class="search" type="search" placeholder="Search stories" aria-label="Search stories">
+ <input id="q" class="search" type="search" placeholder="Search the archive" aria-label="Search the archive">
  <div class="chips" id="chips" role="group" aria-label="Topics"></div>
+ <div class="views" id="views" role="group" aria-label="Layout"><button data-v="grid" aria-pressed="true">Grid</button><button data-v="mag" aria-pressed="false">Magazine</button><button data-v="list" aria-pressed="false">List</button><button data-v="tl" aria-pressed="false">Timeline</button></div>
 </div></div>
 <main class="wrap"><div class="count" id="count" aria-live="polite"></div><div class="grid" id="grid"></div><div id="status" class="msg">Loading stories…</div><button class="more" id="more" hidden>Show more</button></main>
 <footer><div class="wrap">© Rural BnB Africa · <a href="/">Back to the main site</a></div></footer>
@@ -65,7 +86,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);fo
 const AUTH='https://ep-holy-frost-bgku4gce.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth';
 const API='https://ep-holy-frost-bgku4gce.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1';
 const $=s=>document.querySelector(s),PAGE=24;
-let tok=null,cat='',term='',offset=0,total=0,busy=false,timer;
+let lastM='',tok=null,cat='',term='',offset=0,total=0,busy=false,timer;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function jwt(){if(tok)return tok;try{const r=await fetch(AUTH+'/token/anonymous');if(r.ok){const j=await r.json();tok=j.token||j.access_token||j.jwt||null}}catch(e){}return tok}
 async function api(path,opt={}){const t=await jwt();const h={Accept:'application/json'};if(t)h.Authorization='Bearer '+t;Object.assign(h,opt.headers||{});
@@ -79,7 +100,7 @@ function clean(html){const doc=new DOMParser().parseFromString(html||'','text/ht
  doc.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{const k=a.name.toLowerCase(),v=a.value.trim().toLowerCase();if(k.startsWith('on')||((k==='href'||k==='src'||k==='xlink:href')&&/^(javascript|data:text)/.test(v)))n.removeAttribute(a.name)});if(n.tagName==='A'){n.target='_blank';n.rel='noopener noreferrer'}});
  return doc.body.innerHTML}
 const base='/posts?select=id,slug,title,excerpt,published_at,featured_media&status=eq.published&body_html=neq.&order=published_at.desc.nullslast';
-async function load(reset){if(busy)return;busy=true;if(reset){offset=0;$('#grid').innerHTML='';$('#more').hidden=true}
+async function load(reset){if(busy)return;busy=true;if(reset){offset=0;lastM='';$('#grid').innerHTML='';$('#more').hidden=true}
  $('#status').hidden=false;$('#status').textContent='Loading stories…';
  try{let q=base+'&limit='+PAGE+'&offset='+offset;
   if(term)q+='&or=(title.ilike.*'+encodeURIComponent(term.replace(/[*,()]/g,' '))+'*,excerpt.ilike.*'+encodeURIComponent(term.replace(/[*,()]/g,' '))+'*)';
@@ -87,7 +108,7 @@ async function load(reset){if(busy)return;busy=true;if(reset){offset=0;$('#grid'
   const {rows,n}=await api(q,{count:true,headers:{Prefer:'count=exact'}});total=n;
   const mids=[...new Set(rows.map(r=>r.featured_media).filter(Boolean))];
   const media={};if(mids.length)(await api('/media?select=id,legacy_url,data_url,alt_text&id=in.('+mids.join(',')+')')).forEach(m=>media[m.id]=m);
-  $('#grid').insertAdjacentHTML('beforeend',rows.map(r=>{const m=media[r.featured_media],s=img(m);return `<button class="card" data-id="${r.id}"><div class="ph">${s?`<img loading="lazy" src="${esc(s)}" alt="${esc(m.alt_text||'')}" onerror="this.remove()">`:''}</div><div class="cb"><small>${esc(fmt(r.published_at))}</small><h3>${esc(r.title)}</h3><p>${esc(r.excerpt?text(r.excerpt):'')}</p></div></button>`}).join(''));
+  $('#grid').insertAdjacentHTML('beforeend',rows.map(r=>{const m=media[r.featured_media],s=img(m);const mk=r.published_at?new Date(r.published_at).toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'Undated';let hd='';if(mk!==lastM){lastM=mk;hd=`<div class="mh">${esc(mk)}</div>`}return hd+`<button class="card" data-id="${r.id}"><div class="ph">${s?`<img loading="lazy" src="${esc(s)}" alt="${esc(m.alt_text||'')}" onerror="this.remove()">`:''}</div><div class="cb"><small>${esc(fmt(r.published_at))}</small><h3>${esc(r.title)}</h3><p>${esc(r.excerpt?text(r.excerpt):'')}</p></div></button>`}).join(''));
   offset+=rows.length;$('#count').textContent=total?total+' stories':'';window._last=rows.length;
   $('#status').hidden=!!offset;if(!offset)$('#status').textContent='No stories match that search.';
   $('#more').hidden=total?offset>=total:rows.length<PAGE}
@@ -103,6 +124,9 @@ $('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)
 $('#reader').onclick=e=>{if(e.target.id==='reader'||e.target.closest('.x'))close()};
 document.onkeydown=e=>{if(e.key==='Escape'&&!$('#reader').hidden)close()};
 $('#more').onclick=()=>load(false);
+function setView(v){$('#grid').className='grid'+(v==='grid'?'':' '+v);document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('arch-view',v)}catch(e){}}
+$('#views').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
+try{const v=localStorage.getItem('arch-view');if(v&&document.querySelector('#views [data-v="'+v+'"]'))setView(v)}catch(e){}
 $('#q').oninput=e=>{clearTimeout(timer);timer=setTimeout(()=>{term=e.target.value.trim();load(true)},350)};
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));load(true)};
 (async()=>{try{const t=await api('/taxonomies?select=id,name&kind=eq.category&order=name');

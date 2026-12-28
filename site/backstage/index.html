@@ -71,13 +71,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;p
 <label>Email</label><input id="em" type="email" autocomplete="username"><label>Password</label><input id="pw" type="password" autocomplete="current-password">
 <div style="display:flex;gap:8px;margin-top:16px"><button class="btn" id="go">Sign in</button><button class="btn ghost" id="mk">First time? Create the admin account</button></div>
 <div class="err" id="lerr"></div><div class="mut" style="font-size:12px;margin-top:10px">The first account created becomes the admin. After that, new accounts cannot change anything unless an admin adds them.</div></div>
-<div id="app"><div class="top"><b>Backstage</b><nav id="nav"></nav><span class="mut" id="who"></span><button class="btn ghost" id="out">Sign out</button></div><div class="cols"><div class="list" id="list"></div><div class="edit" id="edit"></div></div></div>
+<div id="app"><div class="top"><b>Backstage</b><nav id="nav"></nav><a class="btn ghost" href="/" id="site" style="text-decoration:none;display:inline-grid;place-items:center">&larr; Website</a><span class="mut" id="who"></span><button class="btn ghost" id="out">Sign out</button></div><div class="cols"><div class="list" id="list"></div><div class="edit" id="edit"></div></div></div>
 <div id="toast"></div>
 <script>
 const AUTH='https://ep-holy-frost-bgku4gce.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth';
 const API='https://ep-holy-frost-bgku4gce.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1';
 const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let JWT=null,BEARER=sessionStorage.getItem('bt')||null,ME=null,tab='dashboard',sel=null,cache={};
+let JWT=null,BEARER=sessionStorage.getItem('bt')||null,ME=null,tab='me',sel=null,cache={};
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',2600)}
 async function authFetch(path,opt={}){const h=Object.assign({'Content-Type':'application/json'},opt.headers||{});if(BEARER)h.Authorization='Bearer '+BEARER;
  const r=await fetch(AUTH+path,Object.assign({credentials:'include'},opt,{headers:h}));const nt=r.headers.get('set-auth-token');if(nt){BEARER=nt;try{sessionStorage.setItem('bt',nt)}catch(e){}}return r}
@@ -97,9 +97,9 @@ async function start(claim){try{await getJwt();if(!JWT){$('#lerr').textContent='
  $('#login').style.display='none';$('#app').style.display='grid';$('#who').textContent=$('#em').value||'Admin';nav();show()}catch(e){$('#lerr').textContent=e.message}}
 $('#go').onclick=()=>sign('in');$('#mk').onclick=()=>sign('up');
 $('#out').onclick=async()=>{await authFetch('/sign-out',{method:'POST',body:'{}'});sessionStorage.clear();location.reload()};
-const TABS=[['dashboard','Dashboard'],['members','Members'],['articles','Articles'],['listings','Listings'],['images','Images'],['categories','Member categories']];
+const TABS=[['me','My dashboard'],['dashboard','Dashboard'],['members','Members'],['articles','Articles'],['listings','Listings'],['images','Images'],['categories','Member categories']];
 function nav(){$('#nav').innerHTML=TABS.map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-k="${k}">${l}</button>`).join('');document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.k;sel=null;nav();show()})}
-const show=()=>({dashboard:dash,members:members,articles:()=>articles(),listings:()=>articles('L'),images:images,categories:cats}[tab])().catch(e=>{$('#edit').innerHTML='<p class="err">'+esc(e.message)+'</p>'});
+const show=()=>({me:myDash,dashboard:dash,members:members,articles:()=>articles(),listings:()=>articles('L'),images:images,categories:cats}[tab])().catch(e=>{$('#edit').innerHTML='<p class="err">'+esc(e.message)+'</p>'});
 function toolbar(ph,add){return `<div class="tools"><input id="srch" placeholder="${ph}" style="flex:1;min-width:120px">${add?`<button class="btn" id="add">+ Add</button>`:''}</div>`}
 
 /* DASHBOARD */
@@ -113,6 +113,22 @@ async function dash(){if(!cache.members)cache.members=await q('member_accounts',
  $('#edit').innerHTML=`<h1>Dashboard</h1><div class="mut">${ms.length} members · ${ms.filter(m=>m.status==='pending_review').length} waiting for review · ${ms.reduce((a,m)=>a+m.tokens,0).toLocaleString()} tokens in circulation</div>
  <div class="tiles">${TIERS.map(([k,nm])=>`<div class="tile" data-n="${nm}"><span class="mut">${nm}</span><b>${n(nm)}</b><span class="mut" style="font-size:12px">View members</span></div>`).join('')}<div class="tile" data-n="__none"><span class="mut">No category</span><b>${ms.filter(m=>!m.categories).length}</b><span class="mut" style="font-size:12px">View members</span></div></div>`;
  document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{MC=t.dataset.n;tab='members';sel=null;nav();show()})}
+
+/* MY DASHBOARD: the admin's own member dashboard plus admin items */
+async function myDash(){
+ if(!cache.members)cache.members=await q('member_accounts','select=id,name,email,status,categories,tokens,registered_at,last_login_at&order=registered_at.desc&limit=1000');
+ if(!ME){try{const r=await authFetch('/get-session');const j=await r.json();ME=(j&&j.user&&j.user.email)||''}catch(e){ME=''}}
+ const mine=cache.members.find(x=>(x.email||'').toLowerCase()===(ME||'').toLowerCase());
+ $('#list').innerHTML='<div class="tools"><b>Admin items</b></div><div id="adm" style="padding:0 10px"></div>';
+ const ms=cache.members,posts=await q('posts','select=id,status&limit=2000'),pend=ms.filter(m=>m.status==='pending_review').length,drafts=posts.filter(p=>p.status==='draft').length,pub=posts.filter(p=>p.status==='published').length;
+ const items=[['Members waiting for review',pend,'members','pending_review'],['Draft articles and listings',drafts,'articles'],['Published posts',pub,'articles'],['Members',ms.length,'members'],['Tokens in circulation',ms.reduce((a,m)=>a+m.tokens,0).toLocaleString(),'members'],['Images','','images'],['Member categories','','categories']];
+ $('#adm').innerHTML=items.map(([l,v,t,st],i)=>`<div class="row" data-i="${i}" style="cursor:pointer"><div><div class="t">${l}</div></div><span style="flex:1"></span><b>${v}</b></div>`).join('')+'<div class="row" id="gosite" style="cursor:pointer"><div><div class="t">Open the website</div></div></div><div class="row" id="godl" style="cursor:pointer"><div><div class="t">Open Downloads</div></div></div>';
+ document.querySelectorAll('#adm [data-i]').forEach(r=>r.onclick=()=>{const it=items[+r.dataset.i];tab=it[2];sel=null;nav();show()});$('#gosite').onclick=()=>location.href='/';$('#godl').onclick=()=>location.href='/downloads/';
+ if(!mine){$('#edit').innerHTML='<p class="mut">No member record matches '+esc(ME||'this login')+'. Add one in Members with this email to see your own dashboard here.</p>';return}
+ await member(mine.id);
+ const lab=document.querySelector('#top .mut');if(lab)lab.textContent='Rural BnB Africa · Admin dashboard';
+ const adm=`<div class="up" style="margin:12px 0"><h3>Admin access</h3><div class="tiles" style="margin:8px 0 0">${items.slice(0,5).map(([l,v,t],i)=>`<div class="tile" data-ai="${i}"><span class="mut">${l}</span><b>${v}</b></div>`).join('')}</div></div>`;
+ const av=document.querySelector('#top .avs');if(av){av.insertAdjacentHTML('beforebegin',adm);document.querySelectorAll('#top [data-ai]').forEach(t=>t.onclick=()=>{const it=items[+t.dataset.ai];tab=it[2];sel=null;nav();show()})}}
 /* MEMBERS */
 let MS='';async function members(){
  if(!cache.members)cache.members=await q('member_accounts','select=id,name,email,status,categories,tokens,registered_at,last_login_at&order=registered_at.desc&limit=1000');

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Members | Rural BnB Africa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--ink:#0a0806;--panel:#16110d;--bone:#f6efe4;--mute:#b9ab99;--amber:#ffa81a;--line:rgba(255,255,255,.12);--serif:'Instrument Serif',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--ink);color:var(--bone);font:16px/1.5 var(--sans);min-height:100vh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.box{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:14px}
+.lg{height:44px;width:auto;justify-self:start}h1{font:400 2.2rem/1.05 var(--serif);margin:0}p{margin:0;color:var(--mute)}
+label{display:grid;gap:6px;font-size:.9rem;color:var(--mute)}input{min-height:46px;border-radius:12px;border:1px solid var(--line);background:#0e0b08;color:var(--bone);padding:0 14px;font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.btn{min-height:46px;border-radius:99px;border:0;background:var(--amber);color:#1a0f02;font-weight:700;padding:0 20px;cursor:pointer;text-align:center;display:inline-grid;place-items:center;text-decoration:none}
+.ghost{background:none;border:1px solid var(--line);color:var(--bone)}.err{color:#ff9d8a;min-height:1.2em;font-size:.9rem}
+.sw{background:none;border:0;color:var(--amber);cursor:pointer;padding:0;font:inherit;text-decoration:underline}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px 16px;border-top:1px solid var(--line);padding-top:14px}.kv b{text-align:right;font-weight:500}.kv span{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--amber);color:var(--amber);border-radius:99px;padding:2px 12px;font-size:.85rem}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+</style></head><body>
+<main class="box" id="box"><p>Loading…</p></main>
+<script>
+const AUTH='https://ep-holy-frost-bgku4gce.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth';
+const API='https://ep-holy-frost-bgku4gce.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1';
+const $=s=>document.querySelector(s),box=$('#box');
+let BEARER=null,JWT=null,mode='in';try{BEARER=sessionStorage.getItem('bt')}catch(e){}
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function authFetch(path,opt={}){const h=Object.assign({'Content-Type':'application/json'},opt.headers||{});if(BEARER)h.Authorization='Bearer '+BEARER;
+ const r=await fetch(AUTH+path,Object.assign({credentials:'include'},opt,{headers:h}));const nt=r.headers.get('set-auth-token');if(nt){BEARER=nt;try{sessionStorage.setItem('bt',nt)}catch(e){}}return r}
+async function getJwt(){const r=await authFetch('/token');if(!r.ok)return null;const j=await r.json();JWT=j.token||j.jwt||null;return JWT}
+function form(){box.innerHTML='<img class="lg" src="/media/logo.png" alt="Rural BnB"><h1>'+(mode==='in'?'Members':'Join as a member')+'</h1><p>'+(mode==='in'?'Sign in. We will take you to the right place.':'Create your login. Use the email you joined with.')+'</p><label>Email<input id="em" type="email" autocomplete="email" inputmode="email"></label><label>Password<input id="pw" type="password" autocomplete="'+(mode==='in'?'current-password':'new-password')+'" minlength="8"></label><div class="err" id="err" role="alert"></div><button class="btn" id="go" type="button">'+(mode==='in'?'Sign in':'Create login')+'</button><p>'+(mode==='in'?'First time? <button class="sw" id="sw" type="button">Create your login</button>':'Already have a login? <button class="sw" id="sw" type="button">Sign in</button>')+'</p><a href="/" class="sw">Back to the site</a>';
+ $('#go').onclick=sign;$('#pw').onkeydown=e=>{if(e.key==='Enter')sign()};$('#sw').onclick=()=>{mode=mode==='in'?'up':'in';form()}}
+async function sign(){const err=$('#err');err.textContent='';const email=$('#em').value.trim(),password=$('#pw').value;
+ if(!email||password.length<8){err.textContent='Enter your email and a password of at least 8 characters.';return}
+ $('#go').disabled=true;
+ try{const r=await authFetch(mode==='up'?'/sign-up/email':'/sign-in/email',{method:'POST',body:JSON.stringify({email,password,name:email.split('@')[0]})});
+  if(!r.ok){let m='Could not sign in.';try{m=(await r.json()).message||m}catch(e){}err.textContent=m;$('#go').disabled=false;return}
+  await route()}catch(e){err.textContent='Could not reach the server. Check your connection and try again.';$('#go').disabled=false}}
+async function route(){await getJwt();if(!JWT){form();$('#err').textContent='Signed in, but no access token came back. If Safari blocks it, use Chrome.';return}
+ const r=await fetch(API+'/rpc/my_member',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+JWT},body:'{}'});
+ if(!r.ok){form();$('#err').textContent='Could not load your account ('+r.status+').';return}
+ const m=await r.json();if(!m){form();$('#err').textContent='No account found.';return}
+ if(m.admin){location.replace('/backstage/');return}
+ area(m)}
+function area(m){const cats=(m.categories||[]),nm=m.name||m.email;
+ box.innerHTML='<img class="lg" src="/media/logo.png" alt="Rural BnB"><h1>Welcome, '+esc(nm)+'</h1>'+(m.status?'':'<p>We could not find a membership for this email yet. Sign in with the email you joined with.</p>')+
+ '<div class="kv"><span>Status</span><b>'+esc(m.status||'Not found')+'</b><span>Tokens</span><b>'+esc(m.tokens==null?'0':m.tokens)+'</b></div>'+(cats.length?'<div class="chips">'+cats.map(c=>'<span class="chip">'+esc(c)+'</span>').join('')+'</div>':'')+
+ '<div class="row"><a class="btn" href="/">Open the site</a><a class="btn ghost" href="/stories/">Read stories</a><button class="btn ghost" id="out" type="button">Sign out</button></div>';
+ $('#out').onclick=async()=>{try{await authFetch('/sign-out',{method:'POST',body:'{}'})}catch(e){}try{sessionStorage.removeItem('bt')}catch(e){}BEARER=null;JWT=null;mode='in';form()}}
+(async()=>{try{const r=await authFetch('/get-session');if(r.ok){const j=await r.json().catch(()=>null);if(j&&j.user){await route();return}}}catch(e){}form()})();
+</script></body></html>

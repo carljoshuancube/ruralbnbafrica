@@ -47,7 +47,7 @@ h1{font:400 clamp(2.4rem,6vw,4.4rem)/1.02 var(--serif);margin:0 0 10px;text-wrap
 .body h2,.body h3,.body h4{font-family:var(--serif);font-weight:400;line-height:1.15}
 .body table{display:block;overflow-x:auto;max-width:100%}
 
-.views{display:flex;gap:4px;flex:none;border:1px solid var(--line);border-radius:99px;padding:3px}
+.views{max-width:100%;overflow-x:auto;scrollbar-width:none}.views::-webkit-scrollbar{display:none}.views button{flex:none}.views{display:flex;gap:4px;flex:none;border:1px solid var(--line);border-radius:99px;padding:3px}
 .views button{border:0;background:transparent;color:var(--mute);border-radius:99px;padding:6px 13px;font-size:.84rem;min-height:36px}
 .views button[aria-pressed=true]{background:var(--bone);color:#1a0f02;font-weight:700}
 .mh{display:none;grid-column:1/-1;font:400 1.7rem/1 var(--serif);padding:22px 0 4px;border-bottom:1px solid var(--line);color:var(--bone)}
@@ -66,6 +66,35 @@ h1{font:400 clamp(2.4rem,6vw,4.4rem)/1.02 var(--serif);margin:0 0 10px;text-wrap
 .grid.list .cb p,.grid.tl .cb p{-webkit-line-clamp:2}
 .grid.tl .mh{display:block}
 @media (max-width:640px){.grid.mag .card:first-of-type{grid-template-columns:1fr}.grid.mag .card:first-of-type .ph{min-height:200px}.views{order:3;width:100%;justify-content:space-between}.views button{flex:1}}
+
+.cnav{display:none;justify-content:flex-end;gap:8px;padding:10px 0 0}body[data-v=car] .cnav{display:flex}
+.cnav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;font-size:1.4rem;line-height:1}
+.cnav button:hover{background:var(--amber);color:#1a0f02;border-color:var(--amber)}
+.grid.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:18px;scrollbar-width:thin}
+.grid.car .card{flex:0 0 min(80vw,340px);scroll-snap-align:start}
+.grid.car .mh{display:none}
+.grid.stack{display:block;padding-bottom:60px}
+.grid.stack .card{position:sticky;top:calc(76px + var(--k,0)*16px);flex-direction:row;min-height:260px;margin-bottom:26px;box-shadow:0 -10px 30px -14px rgba(0,0,0,.9);background:var(--panel)}
+.grid.stack .ph{aspect-ratio:auto;flex:0 0 46%}
+.grid.stack .cb{justify-content:center;padding:24px}
+.grid.stack .cb h3{font-size:clamp(1.4rem,3vw,2rem)}
+.grid.stack .mh{display:none}
+@media (max-width:640px){.grid.stack .card{flex-direction:column;min-height:0}.grid.stack .ph{flex:none;aspect-ratio:16/9}}
+.grid.rev{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.grid.rev .card{position:relative;aspect-ratio:3/4;border-radius:20px;opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease,border-color .2s}
+.grid.rev .card.in{opacity:1;transform:none}
+.grid.rev .ph{position:absolute;inset:0;aspect-ratio:auto}
+.grid.rev .cb{position:absolute;inset:auto 0 0 0;padding:70px 18px 18px;background:linear-gradient(0deg,rgba(10,8,6,.96) 30%,rgba(10,8,6,0));transition:padding .35s}
+.grid.rev .cb p{max-height:0;opacity:0;transition:max-height .45s ease,opacity .35s}
+.grid.rev .card:hover .cb p,.grid.rev .card:focus-visible .cb p{max-height:9em;opacity:1}
+.grid.rev .card:hover .cb{padding-top:140px}
+@media (hover:none){.grid.rev .cb p{max-height:4.2em;opacity:1}}
+.grid.rev .mh{display:none}
+@media (prefers-reduced-motion:reduce){.grid.rev .card{opacity:1;transform:none;transition:none}}
+.grid.mos{display:block;column-width:260px;column-gap:16px}
+.grid.mos .card{break-inside:avoid;margin-bottom:16px;display:flex;width:100%}
+.grid.mos .card:nth-of-type(3n+1) .ph{aspect-ratio:4/5}.grid.mos .card:nth-of-type(3n+2) .ph{aspect-ratio:1/1}.grid.mos .card:nth-of-type(3n) .ph{aspect-ratio:16/10}
+.grid.mos .mh{display:none}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:.85rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
@@ -77,9 +106,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);fo
 <div class="bar"><div class="wrap">
  <input id="q" class="search" type="search" placeholder="Search the archive" aria-label="Search the archive">
  <div class="chips" id="chips" role="group" aria-label="Topics"></div>
- <div class="views" id="views" role="group" aria-label="Layout"><button data-v="grid" aria-pressed="true">Grid</button><button data-v="mag" aria-pressed="false">Magazine</button><button data-v="list" aria-pressed="false">List</button><button data-v="tl" aria-pressed="false">Timeline</button></div>
+ <div class="views" id="views" role="group" aria-label="Layout"><button data-v="grid" aria-pressed="true">Grid</button><button data-v="mag" aria-pressed="false">Magazine</button><button data-v="list" aria-pressed="false">List</button><button data-v="tl" aria-pressed="false">Timeline</button><button data-v="car" aria-pressed="false">Carousel</button><button data-v="stack" aria-pressed="false">Stack</button><button data-v="rev" aria-pressed="false">Reveal</button><button data-v="mos" aria-pressed="false">Mosaic</button></div>
 </div></div>
-<main class="wrap"><div class="count" id="count" aria-live="polite"></div><div class="grid" id="grid"></div><div id="status" class="msg">Loading stories…</div><button class="more" id="more" hidden>Show more</button></main>
+<main class="wrap"><div class="count" id="count" aria-live="polite"></div><div class="cnav" id="cnav"><button type="button" data-d="-1" aria-label="Previous">&lsaquo;</button><button type="button" data-d="1" aria-label="Next">&rsaquo;</button></div><div class="grid" id="grid"></div><div id="status" class="msg">Loading stories…</div><button class="more" id="more" hidden>Show more</button></main>
 <footer><div class="wrap">© Rural BnB Africa · <a href="/">Back to the main site</a></div></footer>
 <div id="reader" hidden role="dialog" aria-modal="true" aria-label="Story"><article class="art" id="art"></article></div>
 <script>
@@ -109,7 +138,7 @@ async function load(reset){if(busy)return;busy=true;if(reset){offset=0;lastM='';
   const mids=[...new Set(rows.map(r=>r.featured_media).filter(Boolean))];
   const media={};if(mids.length)(await api('/media?select=id,legacy_url,data_url,alt_text&id=in.('+mids.join(',')+')')).forEach(m=>media[m.id]=m);
   $('#grid').insertAdjacentHTML('beforeend',rows.map(r=>{const m=media[r.featured_media],s=img(m);const mk=r.published_at?new Date(r.published_at).toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'Undated';let hd='';if(mk!==lastM){lastM=mk;hd=`<div class="mh">${esc(mk)}</div>`}return hd+`<button class="card" data-id="${r.id}"><div class="ph">${s?`<img loading="lazy" src="${esc(s)}" alt="${esc(m.alt_text||'')}" onerror="this.remove()">`:''}</div><div class="cb"><small>${esc(fmt(r.published_at))}</small><h3>${esc(r.title)}</h3><p>${esc(r.excerpt?text(r.excerpt):'')}</p></div></button>`}).join(''));
-  offset+=rows.length;$('#count').textContent=total?total+' stories':'';window._last=rows.length;
+  post();offset+=rows.length;$('#count').textContent=total?total+' stories':'';window._last=rows.length;
   $('#status').hidden=!!offset;if(!offset)$('#status').textContent='No stories match that search.';
   $('#more').hidden=total?offset>=total:rows.length<PAGE}
  catch(e){$('#status').hidden=false;$('#status').textContent=e.message+'. Please refresh the page.'}
@@ -124,7 +153,12 @@ $('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)
 $('#reader').onclick=e=>{if(e.target.id==='reader'||e.target.closest('.x'))close()};
 document.onkeydown=e=>{if(e.key==='Escape'&&!$('#reader').hidden)close()};
 $('#more').onclick=()=>load(false);
-function setView(v){$('#grid').className='grid'+(v==='grid'?'':' '+v);document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('arch-view',v)}catch(e){}}
+let io=null;
+function post(){const v=document.body.dataset.v;const cs=[...document.querySelectorAll('#grid .card')];
+ cs.forEach((c,i)=>c.style.setProperty('--k',i%6));
+ if(v==='rev'){if(!io)io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});cs.forEach(c=>{if(!c.classList.contains('in'))io.observe(c)})}else cs.forEach(c=>c.classList.add('in'))}
+$('#cnav').onclick=e=>{const b=e.target.closest('button');if(b){const g=$('#grid');g.scrollBy({left:+b.dataset.d*g.clientWidth*.8,behavior:'smooth'})}};
+function setView(v){document.body.dataset.v=v;$('#grid').className='grid'+(v==='grid'?'':' '+v);post();document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('arch-view',v)}catch(e){}}
 $('#views').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
 try{const v=localStorage.getItem('arch-view');if(v&&document.querySelector('#views [data-v="'+v+'"]'))setView(v)}catch(e){}
 $('#q').oninput=e=>{clearTimeout(timer);timer=setTimeout(()=>{term=e.target.value.trim();load(true)},350)};

@@ -94,9 +94,9 @@ async function sign(kind){$('#lerr').textContent='';const email=$('#em').value.t
 async function start(claim){try{await getJwt();if(!JWT){$('#lerr').textContent='Signed in, but no access token came back. If Safari blocks it, use Chrome.';return}
  if(claim)await api('/rpc/claim_admin',{method:'POST',body:'{}'});
  const a=await q('admins','select=user_id');if(!a.length){$('#lerr').textContent='This account is not an admin yet. Ask an existing admin to add it.';return}
- $('#login').style.display='none';$('#app').style.display='grid';$('#who').textContent=$('#em').value||'Admin';nav();show()}catch(e){$('#lerr').textContent=e.message}}
+ $('#login').style.display='none';$('#app').style.display='grid';try{localStorage.setItem('rb-admin','1')}catch(e){}$('#who').textContent=$('#em').value||'Admin';nav();show()}catch(e){$('#lerr').textContent=e.message}}
 $('#go').onclick=()=>sign('in');$('#mk').onclick=()=>sign('up');
-$('#out').onclick=async()=>{await authFetch('/sign-out',{method:'POST',body:'{}'});sessionStorage.clear();location.reload()};
+$('#out').onclick=async()=>{try{localStorage.removeItem('rb-admin')}catch(e){}await authFetch('/sign-out',{method:'POST',body:'{}'});sessionStorage.clear();location.reload()};
 const TABS=[['me','My dashboard'],['dashboard','Dashboard'],['members','Members'],['articles','Articles'],['listings','Listings'],['subs','Subscriptions'],['images','Images'],['categories','Member categories']];
 function nav(){$('#nav').innerHTML=TABS.map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-k="${k}">${l}</button>`).join('');document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.k;sel=null;nav();show()})}
 const show=()=>({subs:subs,me:myDash,dashboard:dash,members:members,articles:()=>articles(),listings:()=>articles('L'),images:images,categories:cats}[tab])().catch(e=>{$('#edit').innerHTML='<p class="err">'+esc(e.message)+'</p>'});

@@ -33,7 +33,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;p
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:12px 0 18px}.tile{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel);cursor:pointer}.tile.on{border-color:var(--or)}.tile b{display:block;font-size:30px;color:var(--or)}
 .mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
 .mc{aspect-ratio:1.586;border-radius:16px;padding:16px 18px;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 8px 22px #0007;color:#fff7ee}
-.mc .lg{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px;letter-spacing:.04em}.mc .lg svg{width:26px;height:26px}
+.mc .lg{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px;letter-spacing:.04em}.mc .lg svg{width:26px;height:26px}.lgi{height:30px;width:auto}
 .mc .chip{position:absolute;right:18px;top:16px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid currentColor}
 .mc .emv{width:42px;height:32px;border-radius:6px;background:linear-gradient(135deg,#f4d58d,#c9953c 55%,#f0cf86);position:relative;margin-top:6px}.mc .emv:before,.mc .emv:after{content:"";position:absolute;left:0;right:0;height:1px;background:#8a5a3588}.mc .emv:before{top:10px}.mc .emv:after{top:21px}
 .mc .nm{font-size:19px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mc .sub{font-size:11px;opacity:.8;display:flex;justify-content:space-between;gap:8px}
@@ -103,7 +103,7 @@ const show=()=>({dashboard:dash,members:members,articles:articles,images:images,
 function toolbar(ph,add){return `<div class="tools"><input id="srch" placeholder="${ph}" style="flex:1;min-width:120px">${add?`<button class="btn" id="add">+ Add</button>`:''}</div>`}
 
 /* DASHBOARD */
-const LOGO='<svg viewBox="0 0 32 32"><path d="M16 2C10 2 5.5 6.6 5.5 12.3 5.5 20 16 30 16 30s10.5-10 10.5-17.7C26.5 6.6 22 2 16 2z" fill="#e8782a"/><path d="M9.5 14.5 16 8.5l6.5 6v5.5h-13z" fill="#140d07"/><path d="M8.5 15 16 7.5l7.5 7.5" fill="none" stroke="#f4efe8" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const LOGO='<img src="media/logo.png" alt="" class="lgi">';
 const TIERS=[['book-club','Book club'],['token-member','Token member'],['member','Member'],['trial','Trial member']];
 const tierOf=c=>{const l=(c||'').toLowerCase();return (TIERS.find(([k,n])=>l.includes(n.toLowerCase()))||['trial'])[0]};
 let MC='',MSTAT='';

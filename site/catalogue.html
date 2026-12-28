@@ -1,0 +1,590 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.xl{position:relative;display:flex;flex-direction:column;align-items:center;width:clamp(34px,6vw,72px);padding:.5rem 0;color:var(--muted);transition:color .4s;text-decoration:none}
+.xl img{width:30px;height:30px;object-fit:contain;filter:grayscale(1) brightness(1.6);opacity:.75;transition:filter .4s,opacity .4s}
+.xl svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5}
+.xl .lb{position:absolute;top:calc(100% - .55rem);left:50%;transform:translate(-50%,6px);white-space:nowrap;opacity:0;color:var(--ink);transition:opacity .35s,transform .45s;pointer-events:none}
+.xl:hover,.xl:focus-visible{color:var(--accent)}.xl:hover img,.xl:focus-visible img{filter:none;opacity:1}
+.xl:hover .lb,.xl:focus-visible .lb{opacity:1;transform:translate(-50%,0)}
+@media (max-width:520px){.nav{gap:.1rem}.ni{width:34px}}
+</style></head><body>
+<title>Rural BnB Plan Catalogue</title>
+<meta name="claude:search" content="A dark drafting-table catalogue of rural lodge floor plans, renders and sketches, part of the Rural BnB site. Visitors pick a section from a bottom icon bar, page through protected previews and see a price table for ebook, subscription and consultancy. Similar to an architectural plan book or house plan gallery.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Concept: an empty black drafting table. Only a row of icons sits at the bottom. Point at one and its words rise into the dark while the drawing is traced line by line, then filled in. Nothing scrolls; everything draws in and draws out. */
+:root{
+  --bg:#0a0908;
+  --ink:#f3f1ec;
+  --muted:rgba(243,241,236,.62);
+  --line:rgba(243,241,236,.2);
+  --accent:#e0661a;
+  --warm:#f6c48b;
+  --font:"Inter Tight","Helvetica Neue",Arial,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.77,0,.18,1);
+  --out:cubic-bezier(.2,.7,.2,1);
+  --nh:92px;
+  --gl:max(20px,env(safe-area-inset-left,0px));
+  --gr:max(20px,env(safe-area-inset-right,0px));
+  --sb:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);touch-action:pan-x pan-y}
+body{font:500 1rem/1.5 var(--font);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--bg)}
+img{-webkit-user-drag:none;user-drag:none;display:block}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+h2,h3{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mono{font:400 .68rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+svg{display:block}
+svg *{vector-effect:non-scaling-stroke}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(var(--nh) + var(--sb));padding-bottom:var(--sb);display:flex;justify-content:center;align-items:center;gap:clamp(.2rem,2.2vw,2.4rem);padding-inline:var(--gl) var(--gr)}
+.nav::before{content:"";position:absolute;left:var(--gl);right:var(--gr);top:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:50% 50%;transition:transform 1.6s var(--ease)}
+.loaded .nav::before{transform:scaleX(1)}
+.ni{position:relative;display:flex;flex-direction:column;align-items:center;gap:.5rem;width:clamp(40px,8.4vw,92px);padding:.5rem 0;color:var(--muted);transition:color .4s}
+.ni svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ni svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--ease);transition-delay:calc(var(--k,0) * 90ms + 300ms)}
+.loaded .ni svg *{stroke-dashoffset:0}
+.ni .lb{position:absolute;top:calc(100% - .55rem);left:50%;transform:translate(-50%,6px);white-space:nowrap;opacity:0;color:var(--ink);transition:opacity .35s,transform .45s var(--out);pointer-events:none}
+.ni::after{content:"";position:absolute;top:-1px;left:22%;right:22%;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .6s var(--ease)}
+.ni:hover,.ni.on{color:var(--ink)}
+.ni.on{color:var(--accent)}
+.ni:hover svg *{transition-delay:0s;animation:redraw .9s var(--ease)}
+.ni.on::after{transform:scaleX(1)}
+.ni:hover .lb,.ni.on .lb{opacity:1;transform:translate(-50%,0)}
+@keyframes redraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (max-width:700px){.ni .lb{display:none}:root{--nh:76px}.ni svg{width:26px;height:26px}}
+
+/* stage */
+.stage{position:fixed;left:0;right:0;top:0;bottom:calc(var(--nh) + var(--sb));overflow:hidden;z-index:1}
+.scene{position:absolute;inset:0;margin-inline:auto;max-width:1560px;padding:clamp(24px,6vh,64px) var(--gr) clamp(8px,2vh,24px) var(--gl);display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);gap:clamp(20px,4vw,72px);align-content:center;align-items:center}
+.copy{min-width:0;display:flex;flex-direction:column;gap:1.1rem}
+.no{color:var(--accent);display:block}
+.copy h2{font-size:clamp(2.5rem,5.6vw,5.4rem);line-height:.92;letter-spacing:-.05em;font-weight:800}
+.ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.ln>span{display:block;transform:translateY(110%);transition:transform 1s var(--ease);transition-delay:calc(var(--d,0) * 90ms + 120ms)}
+.in .ln>span{transform:none}
+.out .ln>span{transform:translateY(-110%);transition:transform .55s var(--ease);transition-delay:calc(var(--d,0) * 40ms)}
+.desc{margin:0;font-size:clamp(1rem,1.55vw,1.32rem);line-height:1.32;font-weight:700;letter-spacing:-.015em;max-width:30ch;color:rgba(243,241,236,.92)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block;transform:translateY(115%);transition:transform .8s var(--ease);transition-delay:calc(var(--i,0) * 34ms + 520ms)}
+.in .w>span{transform:none}
+.out .w>span{transform:translateY(-115%);transition:transform .5s var(--ease);transition-delay:calc(var(--i,0) * 8ms)}
+.cap{min-height:5.6rem;border-top:1px solid var(--line);padding-top:.9rem;margin-top:.3rem;position:relative}
+.cap .t{display:block;font-weight:700;font-size:1.04rem;letter-spacing:-.02em;margin-top:.35rem}
+.cap p{margin:.35rem 0 0;color:var(--muted);font-weight:500;font-size:.9rem;line-height:1.4;max-width:46ch}
+.in-up{animation:up .7s var(--out) both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+
+.art{min-width:0;display:flex;flex-direction:column;gap:1rem;align-items:flex-start}
+.box{position:relative;width:min(100%,calc((100dvh - var(--nh) - 220px) * 1.7778));aspect-ratio:16/9;cursor:pointer}
+.frame{position:absolute;inset:0;opacity:1;transition:opacity .6s}
+.frame.gone{opacity:0}
+.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0);pointer-events:none}
+.p .fill{filter:grayscale(1) invert(1) contrast(1.12) brightness(1.05)}
+.skw{position:absolute;inset:0;color:var(--ink);pointer-events:none}
+.r .skw{color:var(--warm)}
+.sk{width:100%;height:100%}
+.sk path{stroke-dasharray:1;stroke-dashoffset:1}
+.go .sk path{animation:dr var(--du,.7s) ease-out forwards;animation-delay:calc(var(--i,0) * var(--step,.004s) + 120ms)}
+@keyframes dr{to{stroke-dashoffset:0}}
+.go .fill{animation:scan 1.5s var(--ease) 1.25s forwards}
+@keyframes scan{to{clip-path:inset(0)}}
+.go .skw{animation:skf 1.1s ease 2.6s forwards}
+@keyframes skf{to{opacity:.1}}
+.p.go .skw{animation-name:skf0}
+@keyframes skf0{to{opacity:0}}
+.wm{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='160'%3E%3Ctext x='24' y='96' transform='rotate(-24 130 80)' font-family='sans-serif' font-size='15' font-weight='700' letter-spacing='3' fill='%23ffffff' fill-opacity='.4' stroke='%23000' stroke-opacity='.2' stroke-width='.6'%3ERURAL BNB · PREVIEW%3C/text%3E%3C/svg%3E")}
+.shield{position:absolute;inset:0;z-index:4}
+.tk{position:absolute;width:16px;height:16px;border:0 solid var(--ink);opacity:0;transition:opacity .6s,transform .9s var(--out);z-index:5;pointer-events:none}
+.tk.a{left:-9px;top:-9px;border-width:1px 0 0 1px;transform:translate(8px,8px)}
+.tk.b{right:-9px;top:-9px;border-width:1px 1px 0 0;transform:translate(-8px,8px)}
+.tk.c{left:-9px;bottom:-9px;border-width:0 0 1px 1px;transform:translate(8px,-8px)}
+.tk.d{right:-9px;bottom:-9px;border-width:0 1px 1px 0;transform:translate(-8px,-8px)}
+.in .tk{opacity:.8;transform:none;transition-delay:.3s}
+.out .tk{opacity:0}
+
+.more{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;min-height:40px;width:100%}
+.lay{display:flex;align-items:center;gap:.55rem;color:var(--muted)}
+.lay svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.lay b{font:600 .95rem/1 var(--font);color:var(--ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:.3rem;flex-wrap:wrap}
+.mi{position:relative;width:38px;height:32px;display:grid;place-items:center;color:rgba(243,241,236,.4);transition:color .3s,transform .4s var(--out)}
+.mi svg{width:26px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.mi svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s var(--ease);transition-delay:calc(var(--k,0) * 80ms + 1.1s)}
+.in .mi svg *{stroke-dashoffset:0}
+.mi:hover{color:var(--ink);transform:translateY(-2px)}
+.mi.on{color:var(--accent)}
+.mi::after{content:"";position:absolute;left:20%;right:20%;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .5s var(--ease)}
+.mi.on::after{transform:scaleX(1)}
+.pn{display:flex;gap:.3rem;margin-left:auto}
+.sq{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .3s,color .3s}
+.sq:hover{background:var(--ink);color:var(--bg)}
+.sq svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* prices scene */
+.tiers{width:min(100%,780px)}
+.trow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1.5rem;align-items:center;padding:1.15rem 0 1.25rem}
+.trow::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.3s var(--ease);transition-delay:calc(var(--k,0) * 160ms + 300ms);opacity:.6}
+.trow:last-child::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);opacity:.6;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.3s var(--ease) .9s}
+.in .trow::before,.in .trow:last-child::after{transform:scaleX(1)}
+.trow>*{opacity:0;transform:translateY(14px);transition:opacity .8s var(--out),transform .8s var(--out);transition-delay:calc(var(--k,0) * 160ms + 700ms)}
+.in .trow>*{opacity:1;transform:none}
+.out .trow>*{opacity:0;transition-delay:0s;transition-duration:.4s}
+.trow h3{font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:700;letter-spacing:-.03em}
+.trow p{margin:.15rem 0 0;color:var(--muted);font-size:.9rem;max-width:44ch}
+.trow .amt{font-size:clamp(2.2rem,4.4vw,3.8rem);font-weight:800;letter-spacing:-.05em;line-height:1;grid-row:1;grid-column:2;font-variant-numeric:tabular-nums}
+.wal{grid-column:2;display:inline-flex;align-items:center;gap:.6rem;justify-content:flex-end;border:1px solid rgba(243,241,236,.5);border-radius:999px;padding:.5rem .95rem;font-weight:600;font-size:.84rem;text-decoration:none;min-height:38px;transition:background .3s,color .3s}
+.wal:hover{background:var(--ink);color:var(--bg)}
+.wal svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* viewer */
+.pv{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) var(--gr) var(--sb) var(--gl);opacity:0;transition:opacity .5s}
+.pv.shown{opacity:1}
+.pv-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding-block:1rem}
+.pv-bar h3{font-size:1.25rem;font-weight:700;letter-spacing:-.03em;margin-top:.4rem}
+.pv .mono{color:var(--muted)}
+.pv-btns{display:flex;gap:.5rem;flex:none}
+.pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:999px;padding:.5rem .95rem;min-height:40px;font-size:.84rem;font-weight:600;transition:background .3s,color .3s}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.pill svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.pv-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.pv-fig{position:relative;margin:0;aspect-ratio:16/9;width:min(100%,calc((100dvh - 170px) * 1.7778));background:#000}
+.pv-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pv-fig.p img{filter:grayscale(1) invert(1) contrast(1.12) brightness(1.05)}
+.pv-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.9rem 1rem}
+
+/* price popup */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top,0px)) var(--gr) max(14px,var(--sb)) var(--gl);overflow:auto;animation:fade .35s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:relative;width:min(880px,100%);max-height:100%;overflow:auto;background:#12100e;border:1px solid var(--line);border-radius:6px;padding:clamp(1.3rem,3.5vw,2.3rem);outline:0;animation:up .5s var(--out)}
+.sheet .mono{color:var(--accent)}
+.sheet h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:.98;letter-spacing:-.05em;margin:.7rem 0 .6rem}
+.sheet .lead{margin:0 0 1.4rem;color:var(--muted);max-width:56ch;font-weight:500}
+.x{position:absolute;top:1rem;right:1rem;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+.x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.tl{border-top:1px solid var(--line)}
+.tl .trow{border-bottom:1px solid var(--line)}
+.tl .trow::before,.tl .trow::after{display:none}
+.tl .trow>*{opacity:1;transform:none}
+.wa{margin:1.3rem 0 .3rem;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;color:var(--muted);font-size:.9rem}
+.num-p{font:500 .92rem/1 var(--mono);color:var(--ink);-webkit-user-select:text;user-select:text;padding:.45rem .65rem;border:1px dashed var(--muted);border-radius:4px}
+.ghost{border:1px solid var(--line);border-radius:999px;padding:.5rem .9rem;min-height:38px;font-size:.86rem}
+.fine{margin:.9rem 0 0;font-size:.78rem;color:var(--muted);max-width:75ch}
+
+@media (max-width:860px){
+  .scene{grid-template-columns:minmax(0,1fr);gap:.9rem;padding-top:clamp(14px,3vh,28px);align-content:start}
+  .art{order:-1}
+  .box{width:100%}
+  .copy{gap:.7rem}
+  .copy h2{font-size:clamp(2.1rem,10vw,3.2rem)}
+  .desc{font-size:.98rem;max-width:none}
+  .cap{min-height:0}
+  .cap p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .trow{grid-template-columns:minmax(0,1fr) auto}
+  .trow p{grid-column:1/-1;order:3}
+  .wal{grid-column:1/-1;justify-self:start;order:4}
+  .trow .amt{grid-column:2}
+}
+@media (max-height:640px) and (max-width:860px){.desc{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .ni svg *,.mi svg *,.sk path{stroke-dashoffset:0!important;animation:none!important;transition:none!important}
+  .fill{clip-path:none!important;animation:none!important}
+  .ln>span,.w>span{transform:none!important;transition:none!important}
+}
+@media print{
+  body>*{display:none!important}
+  body::after{content:"Rural BnB plans are protected. Visit the pricing options to get the full plans.";display:block;padding:2rem;color:#fff}
+}
+</style>
+
+<main class="stage" id="stage" aria-live="polite"></main>
+<nav class="nav" id="nav" aria-label="Sections"></nav>
+
+<div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="Full screen preview">
+  <div class="pv-bar">
+    <div><p class="mono" id="pvCat"></p><h3 id="pvTitle"></h3></div>
+    <div class="pv-btns">
+      <button class="pill" id="pvZoom" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Zoom in</button>
+      <button class="pill" id="pvClose" type="button" aria-label="Close preview">Close<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+  </div>
+  <div class="pv-stage" id="pvStage"><figure class="pv-fig" id="pvFig"><img id="pvImg" alt="" draggable="false"><div class="wm"></div><div class="shield"></div></figure></div>
+  <div class="pv-foot"><p class="mono" id="pvCount"></p>
+    <div class="pn"><button class="sq" id="pvPrev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sq" id="pvNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+</div>
+
+<div class="modal" id="price" hidden role="dialog" aria-modal="true" aria-labelledby="priceTitle">
+  <div class="sheet" id="sheet" tabindex="-1">
+    <button class="x" id="priceClose" type="button" aria-label="Close prices"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <p class="mono" id="priceWhy">Prices</p>
+    <h2 id="priceTitle">Get the full plans</h2>
+    <p class="lead">Full-size drawings, copies and downloads come with the options below. Pick one and the button opens a WhatsApp chat with Rural BnB.</p>
+    <div class="tl" id="tiers"></div>
+    <div class="wa"><span>WhatsApp business</span><span class="num-p" id="waNum">+263 77 428 0811</span><button class="ghost" id="copyNum" type="button">Copy number</button></div>
+    <p class="fine">Concept plans only. A certified architect or structural engineer must prepare site-specific blueprints before construction.</p>
+  </div>
+</div>
+
+<script>
+(() => {
+const WA = '263774280811';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* icons: every shape is drawn line by line */
+const ICONS = {
+  renders:'<path d="M4 20l1.2-4.4L16.6 4.2a1.6 1.6 0 0 1 2.2 0l1 1a1.6 1.6 0 0 1 0 2.2L8.4 18.8z"/><path d="M14.6 6.2l3.2 3.2"/><path d="M4 20h6"/>',
+  clusters:'<circle cx="8" cy="9" r="3.6"/><circle cx="16.4" cy="9" r="3.6"/><circle cx="12.2" cy="16" r="3.6"/>',
+  huts:'<path d="M2.8 11.4L12 4l9.2 7.4"/><path d="M5 10.2V19h14v-8.8"/><path d="M10 19v-4.2h4V19"/>',
+  bedrooms:'<path d="M3 19V6"/><path d="M3 15h18v4"/><path d="M21 15v-2.4A2.6 2.6 0 0 0 18.4 10H11v5"/><circle cx="7" cy="11.6" r="1.7"/>',
+  multi:'<path d="M12 3L4 20.5h16z"/><path d="M7.9 14h8.2"/><path d="M10 8.6h4"/>',
+  kitchens:'<path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M2.6 10H5M19 10h2.4"/><path d="M9 6.4c0-1.2 1-1.4 1-2.6M14 6.4c0-1.2 1-1.4 1-2.6"/>',
+  outdoors:'<path d="M12 3c1 4.2 5.2 5.4 5.2 10.2a5.2 5.2 0 0 1-10.4 0c0-2 1-3.2 2.2-4.2 0 2 .9 3 2 3 .2-3-1-5 1-9z"/>',
+  prices:'<path d="M3 12.4V4h8.4L21 13.6 13.6 21z"/><circle cx="7.6" cy="8.6" r="1.4"/>'
+};
+const FRAME = '<rect x="2.5" y="4" width="21" height="16" rx="1"/><path d="M2.5 16.5l6-6 4.4 4.4 3.2-3.2 7.4 7.4"/>';
+const LAYERS = '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/>';
+const ARR = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+const SECS = [
+  { id:'renders', short:'Renders & sketches', h:['Renders','& sketches'], lead:'Finished lodges, pools and fire pits, beside the pencil and ink studies and the solar layout behind the walls.',
+    items:[
+      { n:114, kind:'r', title:'Thatched lodge and pool at sunset', meta:'Page 114 · Render', cap:'A round thatched lounge opening onto a lap pool, with elephants at the waterhole.' },
+      { n:122, kind:'r', title:'Three-pod lodge with pool terrace', meta:'Page 122 · Render', cap:'Conical thatch pods open onto a fire-pit lounge and plunge pool; a canopy-bed bedroom sits inside.' },
+      { n:17, kind:'r', title:'Round-hut cluster and fire pit', meta:'Page 17 · Render', cap:'Arched-door huts with lanterns, a stone fire circle and a ring of cabins seen from above.' },
+      { n:143, kind:'p', title:'Glass hut pencil sketch', meta:'Page 143 · Concept sketch', cap:'A thatched round hut with glass walls, a bed inside and two lounge chairs out front.' },
+      { n:45, kind:'p', title:'Curved canopy lodge sketch', meta:'Page 45 · Concept sketch', cap:'A wave-shaped roof over a glass drum with planters and a sweeping balcony.' },
+      { n:139, kind:'p', title:'Solar and inverter room', meta:'Page 139 · Systems sketch', cap:'Hybrid inverters, a lithium battery stack, charge controller, cable trays and conduit routing.' } ] },
+  { id:'clusters', short:'Clusters & lodges', h:['Clusters','& lodges'], lead:'Round huts gathered around a shared heart: a lobby, a fire, a dining room and a bar.',
+    items:[
+      { n:23, kind:'p', title:'Serengeti Dome cluster', meta:'Page 23 · 25 m cluster', cap:'Six animal-themed bedrooms around a lobby, fine dining room and African bar.' },
+      { n:24, kind:'p', title:'Three-pod atrium hut', meta:'Page 24 · 13 m diameter', cap:'Kitchenette, master ensuite and dining nook share a skylit atrium lounge.' },
+      { n:34, kind:'p', title:'Open-plan oval lodge', meta:'Page 34 · 10.5 m wide', cap:'Curved sofas, a central stone fireplace, a round dining table, a bar and a kitchen in one oval room.' } ] },
+  { id:'huts', short:'Compact huts', h:['Compact','round huts'], lead:'5 to 6 m circles that fit a bed, a bathroom and a kitchenette under one thatched roof.',
+    items:[
+      { n:18, kind:'p', title:'Open-plan hut with ensuite', meta:'Page 18 · 5 m diameter', cap:'Lounge and kitchenette, a double bed and a rectangular ensuite.' },
+      { n:12, kind:'p', title:'Rooms within the circle', meta:'Page 12 · 5 m diameter', cap:'Kitchenette and ensuite cubes set on a bi-axial grid.' },
+      { n:16, kind:'p', title:'Stepped wet zone', meta:'Page 16 · 5 m diameter', cap:'A central shower and toilet core with a raised ensuite plinth.' },
+      { n:14, kind:'p', title:'270° wet wall studio', meta:'Page 14 · Studio', cap:'Shower, toilet and sink run along the wall, leaving a minimalist sleeping nook.' },
+      { n:10, kind:'p', title:'Zen Den raised plinth', meta:'Page 10 · 6 m diameter', cap:'A 50 cm central plinth for living, dining and sleeping, ringed by a lower walkway.' },
+      { n:79, kind:'p', title:'Mezzanine hut section', meta:'Page 79 · 5 m diameter', cap:'A cutaway with a timber mezzanine bed, ladder access, 300 mm stone walls and a conical thatch roof.' } ] },
+  { id:'bedrooms', short:'Bedrooms & bunks', h:['Bedrooms','& bunks'], lead:'Studios, family huts and bunk rooms from 4.5 m to 12 m, with a render of the finished twin room.',
+    items:[
+      { n:61, kind:'r', title:'Twin bedroom opening to the savanna', meta:'Page 61 · Render', cap:'Two single beds under radial timber rafters, with folding glass doors onto the deck.' },
+      { n:68, kind:'p', title:'Circular studio hut', meta:'Page 68 · 12 m diameter', cap:'Queen bed on a raised platform, kitchenette zone, wood stove and deck doors.' },
+      { n:66, kind:'p', title:'Bunk hut with ensuite', meta:'Page 66 · 12 m diameter', cap:'Four bunks, shared lockers, a study table and a savanna deck.' },
+      { n:64, kind:'p', title:'Kids bunk hut', meta:'Page 64 · 8 m diameter', cap:'Twin-over-twin bunks, toy shelving and a private deck.' },
+      { n:78, kind:'p', title:'Murphy bed studio', meta:'Page 78 · 4.5 m diameter', cap:'A fold-down bed and desk with an exploded view of the loft and service core.' },
+      { n:77, kind:'p', title:'Wedge bunk hut', meta:'Page 77 · 5 m diameter', cap:'Three wedge bunk units inside 300 mm stone walls, with an isometric cutaway.' } ] },
+  { id:'multi', short:'A-frames & multi-storey', h:['A-frames &','multi-storey'], lead:'Lofts, mezzanines and glass drums under folded or conical thatch, with the renders to match.',
+    items:[
+      { n:46, kind:'r', title:'Baobab glass lodge', meta:'Page 46 · Render', cap:'A two-storey round glass lodge built around a living baobab trunk, with a spiral stair and a bedroom above.' },
+      { n:51, kind:'r', title:'Star-thatch pavilion', meta:'Page 51 · Render', cap:'Folded thatch blades rise over a glass-walled entrance.' },
+      { n:53, kind:'p', title:'Star-thatch house and site plan', meta:'Page 53 · Render + plan', cap:'The thatched roof beside a sketched cutaway with floor plans, infinity pool, cascade and stairs.' },
+      { n:54, kind:'p', title:'Four-bedroom mezzanine house', meta:'Page 54 · 4 bedrooms', cap:'Four ensuite bedrooms around a central living area, with a mezzanine library above.' },
+      { n:50, kind:'p', title:'A-frame loft cabin', meta:'Page 50 · 6 × 9 m', cap:'Kitchen, living and bathroom below, a loft bedroom above, plus an exploded 3D view.' } ] },
+  { id:'kitchens', short:'Round kitchens', h:['Round','kitchens'], lead:'Kitchens curved to fit a circle, in brick, mud brick, stone and matte black.',
+    items:[
+      { n:87, kind:'p', title:'Brick kitchen with central hob', meta:'Page 87 · Round kitchen', cap:'Exposed red brick walls, a zinc-topped island and an overhead pot rack.' },
+      { n:93, kind:'p', title:'Mud-brick kitchen with clay oven', meta:'Page 93 · Round kitchen', cap:'Hardwood counters, river stone flooring and a copper sink in the island.' },
+      { n:94, kind:'p', title:'Stone kitchen with walk-in pantry', meta:'Page 94 · 5.5 m diameter', cap:'Curved range, L-shape counters and radial pantry shelves.' },
+      { n:91, kind:'p', title:'Matte-black curved kitchen', meta:'Page 91 · Round kitchen', cap:'Curved cabinetry, a marble waterfall island with induction hob and a sliding door to the safari terrace.' },
+      { n:142, kind:'p', title:'Kitchen and nook, plan and exploded view', meta:'Page 142 · 6.8 m diameter', cap:'A top-down plan and exploded isometric with stone counters and a grade-level nook table.' } ] },
+  { id:'outdoors', short:'Bathrooms & outdoors', h:['Bathrooms','& outdoors'], lead:'Copper tubs, radial showers, a lapa beside the pool and a sunken fire circle under the stars.',
+    items:[
+      { n:110, kind:'r', title:'Stone-tub bathroom with savanna view', meta:'Page 110 · Render', cap:'A carved stone bath, walk-in shower and backlit round mirror behind floor-to-ceiling glass.' },
+      { n:120, kind:'r', title:'Starlit pool and sunken fire pit', meta:'Page 120 · Render', cap:'A thatched lapa, a sunken fire circle and an infinity pool under the Milky Way.' },
+      { n:104, kind:'p', title:'Copper tub bathroom', meta:'Page 104 · 6 m diameter', cap:'Hammered copper tub on river pebbles, twin vanities and flagstone flooring.' },
+      { n:95, kind:'p', title:'Radial shower bathroom', meta:'Page 95 · 4 m diameter', cap:'A central radial shower, spa tub, curved vanity and toilet inside 300 mm stone walls.' },
+      { n:113, kind:'p', title:'Lapa, boma fire pit and pool', meta:'Page 113 · Outdoor', cap:'A thatch pavilion, sunken boma fire pit and an infinity-edge pool on an ipe deck.' } ] },
+  { id:'prices', short:'Prices', h:['Get the','full plans'], lead:'Full-size drawings, copies and downloads come with each option. Pick one and WhatsApp opens with your choice.', items:[] }
+];
+SECS.forEach((s, k) => { s.no = String(k + 1).padStart(2, '0'); s.items.forEach((i, j) => { i.sec = s; i.j = j; }); });
+
+const TIERS = [
+  { name:'eBook', amt:50, desc:'The Floor Plan Ideas book: every concept plan, section and render in one file.', cta:'Order the eBook' },
+  { name:'Web subscription', amt:100, desc:'Membership access to new floor plan releases, case studies and interactive ideas.', cta:'Subscribe on WhatsApp' },
+  { name:'Consultancy', amt:300, desc:'Rural BnB Africa services from concept to construction, with advice on running your finished project.', cta:'Book on WhatsApp' }
+];
+let lastPlan = null;
+const waLink = t => {
+  const ref = lastPlan ? ` I was looking at "${lastPlan.title}" (${lastPlan.meta.split(' · ')[0].toLowerCase()}).` : '';
+  return `https://wa.me/${WA}?text=${encodeURIComponent(`Hello Rural BnB, I would like the ${t.name} ($${t.amt}).${ref}`)}`;
+};
+const tierRows = () => TIERS.map((t, k) => `<div class="trow" style="--k:${k}"><div><h3>${t.name}</h3><p>${t.desc}</p></div><span class="amt">$${t.amt}</span><a class="wal" href="${waLink(t)}" target="_blank" rel="noopener noreferrer">${t.cta}${ARR}</a></div>`).join('');
+
+const lines = a => a.map((t, k) => `<span class="ln"><span style="--d:${k}">${t}</span></span>`).join('');
+const words = t => t.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
+
+/* ---------- nav ---------- */
+const nav = $('#nav');
+nav.innerHTML = SECS.map((s, k) => `<button class="ni" type="button" data-id="${s.id}" style="--k:${k}" aria-label="${s.short}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[s.id]}</svg><span class="lb mono">${s.short}</span></button>`).join('');
+$$('.ni svg *').forEach(el => el.setAttribute('pathLength', '1'));
+/* links back into the Rural BnB site */
+nav.insertAdjacentHTML('afterbegin', '<a class="xl" href="index.html#plans" aria-label="Back to Rural BnB"><img src="media/logo.png" alt=""><span class="lb mono">Rural BnB</span></a>');
+nav.insertAdjacentHTML('beforeend', '<a class="xl" href="studio.html#board" aria-label="Rondavel Studio drawing board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="7"/></svg><span class="lb mono">Rondavel Studio</span></a>');
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('loaded')));
+
+/* ---------- sketches ---------- */
+const skCache = {};
+function sketch(n) {
+  return skCache[n] || (skCache[n] = fetch(`img/s-${n}.svg`).then(r => r.ok ? r.text() : '').catch(() => ''));
+}
+
+/* ---------- scene ---------- */
+const stage = $('#stage');
+const pv = $('#pv'), fig = $('#pvFig'), pimg = $('#pvImg'), price = $('#price');
+let active = null, pinned = false, scene = null;
+
+function mkFrame(it) {
+  const f = document.createElement('div');
+  f.className = 'frame ' + it.kind;
+  f.innerHTML = `<img class="fill" src="img/p-${it.n}.jpg" alt="" draggable="false" decoding="async"><div class="skw"></div><div class="wm"></div><div class="shield"></div>`;
+  sketch(it.n).then(svg => { $('.skw', f).innerHTML = svg; requestAnimationFrame(() => f.classList.add('go')); });
+  return f;
+}
+function capHTML(it) { return `<span class="mono in-up">${it.meta}</span><span class="t in-up" style="animation-delay:.08s">${it.title}</span><p class="in-up" style="animation-delay:.16s">${it.cap}</p>`; }
+
+function show(sc, k, user) {
+  const s = sc._sec, n = s.items.length;
+  k = (k + n) % n;
+  sc._k = k;
+  const it = s.items[k];
+  if (user) lastPlan = it;
+  const box = $('.box', sc);
+  $$('.frame', box).forEach(f => { f.classList.add('gone'); setTimeout(() => f.remove(), 700); });
+  box.prepend(mkFrame(it));
+  $('.cap', sc).innerHTML = capHTML(it);
+  $('.lay b', sc).textContent = `${String(k + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+  $$('.mi', sc).forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-current', j === k ? 'true' : 'false'); });
+}
+
+function build(s) {
+  const sc = document.createElement('section');
+  sc.className = 'scene'; sc._sec = s; sc._k = 0;
+  const n = s.items.length;
+  const copy = `<div class="copy"><span class="no mono">${s.no} / ${String(SECS.length).padStart(2, '0')}</span><h2>${lines(s.h)}</h2><p class="desc">${words(s.lead)}</p>${n ? '<div class="cap"></div>' : ''}</div>`;
+  let art;
+  if (s.id === 'prices') {
+    art = `<div class="art"><div class="tiers">${tierRows()}</div></div>`;
+  } else {
+    art = `<div class="art"><div class="box"><span class="tk a"></span><span class="tk b"></span><span class="tk c"></span><span class="tk d"></span></div>
+      <div class="more"><span class="lay"><svg viewBox="0 0 24 24">${LAYERS}</svg><b></b></span>
+      <div class="dots">${s.items.map((_, j) => `<button class="mi" type="button" data-j="${j}" style="--k:${j}" aria-label="Image ${j + 1} of ${n}"><svg viewBox="0 0 26 22">${FRAME}</svg></button>`).join('')}</div>
+      <div class="pn"><button class="sq" type="button" data-s="-1" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="sq" type="button" data-s="1" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>`;
+  }
+  sc.innerHTML = copy + art;
+  $$('.mi svg *', sc).forEach(el => el.setAttribute('pathLength', '1'));
+  if (n) show(sc, 0, false);
+  return sc;
+}
+
+function activate(id, pin) {
+  if (active === id) { if (pin) pinned = true; return; }
+  const s = SECS.find(x => x.id === id);
+  const old = scene;
+  if (old) { old.classList.remove('in'); old.classList.add('out'); setTimeout(() => old.remove(), 750); }
+  scene = build(s);
+  stage.appendChild(scene);
+  requestAnimationFrame(() => requestAnimationFrame(() => scene.classList.add('in')));
+  active = id; pinned = !!pin;
+  $$('.ni').forEach(b => { const on = b.dataset.id === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+}
+function closeScene() {
+  if (!active) return;
+  const old = scene; scene = null; active = null; pinned = false;
+  old.classList.remove('in'); old.classList.add('out'); setTimeout(() => old.remove(), 750);
+  $$('.ni').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+}
+
+/* hover (mouse) opens, click pins, tap toggles */
+let hoverT = 0, lastType = 'mouse', closeT = 0;
+nav.addEventListener('pointerdown', e => { lastType = e.pointerType; });
+nav.addEventListener('pointerover', e => {
+  if (e.pointerType !== 'mouse') return;
+  const b = e.target.closest('.ni'); if (!b) return;
+  clearTimeout(hoverT); hoverT = setTimeout(() => activate(b.dataset.id, false), 70);
+});
+nav.addEventListener('pointerout', e => { if (e.target.closest('.ni')) clearTimeout(hoverT); });
+nav.addEventListener('click', e => {
+  const b = e.target.closest('.ni'); if (!b) return;
+  const id = b.dataset.id;
+  if (lastType !== 'mouse') { if (active === id) closeScene(); else activate(id, true); return; }
+  if (active === id && pinned) closeScene(); else activate(id, true);
+});
+nav.addEventListener('keydown', e => {
+  const items = $$('.ni'), i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowRight' && i > -1) { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  if (e.key === 'ArrowLeft' && i > -1) { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+});
+nav.addEventListener('focusin', e => { const b = e.target.closest('.ni'); if (b && e.target.matches(':focus-visible')) activate(b.dataset.id, true); });
+
+/* an unpinned scene fades away when the pointer rests in the empty dark */
+document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || !active || pinned) return;
+  const live = e.target.closest && e.target.closest('.nav, .scene .copy, .scene .art');
+  if (live) { clearTimeout(closeT); closeT = 0; }
+  else if (!closeT) closeT = setTimeout(() => { closeT = 0; if (!pinned && pv.hidden && price.hidden) closeScene(); }, 900);
+}, { passive: true });
+
+/* inside a scene */
+stage.addEventListener('click', e => {
+  const sc = e.target.closest('.scene');
+  if (!sc || sc !== scene) { if (scene && !e.target.closest('.scene')) closeScene(); return; }
+  const mi = e.target.closest('.mi'), st = e.target.closest('[data-s]');
+  if (mi) { show(sc, +mi.dataset.j, true); return; }
+  if (st) { show(sc, sc._k + (+st.dataset.s), true); return; }
+  if (e.target.closest('.box')) { lastPlan = sc._sec.items[sc._k]; openPv(sc._sec, sc._k, $('.frame:not(.gone)', sc)); return; }
+  if (!e.target.closest('.copy, .art')) closeScene();
+});
+document.addEventListener('keydown', e => {
+  if (!scene || !pv.hidden || !price.hidden || !scene._sec.items.length) return;
+  if (e.key === 'ArrowRight') show(scene, scene._k + 1, true);
+  if (e.key === 'ArrowLeft') show(scene, scene._k - 1, true);
+});
+setInterval(() => {
+  if (reduce || !scene || !scene._sec.items.length || !pv.hidden || !price.hidden) return;
+  if ($('.art:hover', scene)) return;
+  show(scene, scene._k + 1, false);
+}, 6800);
+
+/* ---------- viewer ---------- */
+let vs = null, vk = 0, origin = null;
+function showPv(dir = 0) {
+  const it = vs.items[vk]; lastPlan = it;
+  pimg.src = `img/p-${it.n}.jpg`; pimg.alt = it.title;
+  fig.className = 'pv-fig ' + it.kind;
+  $('#pvCat').textContent = `${vs.short} — ${it.meta.split(' · ')[0]}`;
+  $('#pvTitle').textContent = it.title;
+  $('#pvCount').textContent = `${String(vk + 1).padStart(2, '0')} / ${String(vs.items.length).padStart(2, '0')} · ${it.meta}`;
+  if (dir && !reduce) fig.animate([{ opacity: 0, transform: `translateX(${dir * 40}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+}
+function flip(from, to, dur, fwd) {
+  if (!from || reduce) return;
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  if (!a.width || !b.width) return;
+  const k = [{ transformOrigin: '0 0', transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})` }, { transformOrigin: '0 0', transform: 'none' }];
+  return to.animate(fwd ? k : k.reverse(), { duration: dur, easing: 'cubic-bezier(.77,0,.18,1)', fill: 'both' });
+}
+function openPv(s, k, from) {
+  vs = s; vk = k; origin = from; showPv();
+  pv.hidden = false;
+  requestAnimationFrame(() => { pv.classList.add('shown'); flip(origin, fig, 700, true); });
+  try { const r = pv.requestFullscreen && pv.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (_) {}
+  $('#pvClose').focus();
+}
+function closePv() {
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (_) {}
+  const target = scene && scene._sec === vs ? $('.frame:not(.gone)', scene) : null;
+  const ok = target && target.getBoundingClientRect().width > 0 && scene._k === vk;
+  pv.classList.remove('shown');
+  if (ok) flip(target, fig, 560, false);
+  setTimeout(() => { pv.hidden = true; fig.getAnimations().forEach(a => a.cancel()); }, ok ? 580 : 480);
+  if (scene && scene._sec === vs && scene._k !== vk) show(scene, vk, true);
+}
+function stepPv(d) { vk = (vk + d + vs.items.length) % vs.items.length; showPv(d); }
+$('#pvClose').onclick = closePv;
+$('#pvPrev').onclick = () => stepPv(-1);
+$('#pvNext').onclick = () => stepPv(1);
+$('#pvZoom').onclick = () => ask('zoom');
+fig.addEventListener('dblclick', e => { e.preventDefault(); ask('zoom'); });
+let swx = null;
+$('#pvStage').addEventListener('pointerdown', e => { swx = e.clientX; });
+$('#pvStage').addEventListener('pointerup', e => { if (swx == null) return; const dx = e.clientX - swx; swx = null; if (Math.abs(dx) > 70) stepPv(dx < 0 ? 1 : -1); });
+
+/* ---------- pricing popup ---------- */
+const WHY = {
+  header: 'Prices',
+  screenshot: 'Screenshots are part of the paid options',
+  copy: 'Copying is turned off',
+  rightclick: 'Saving images is turned off',
+  zoom: 'Zoom and full size are part of the paid options',
+  print: 'Printing is turned off'
+};
+let returnFocus = null;
+function openPrice(why) {
+  returnFocus = document.activeElement;
+  $('#priceWhy').textContent = WHY[why] || WHY.header;
+  $('#tiers').innerHTML = tierRows();
+  price.hidden = false;
+  $('#sheet').focus();
+}
+function closePrice() {
+  price.hidden = true;
+  if (returnFocus && returnFocus.focus && document.contains(returnFocus)) returnFocus.focus();
+}
+function ask(why) { if (!price.hidden) return; openPrice(why); }
+$('#priceClose').onclick = closePrice;
+price.addEventListener('click', e => { if (e.target === price) closePrice(); });
+$('#copyNum').onclick = async () => {
+  const b = $('#copyNum');
+  try { await navigator.clipboard.writeText('+263774280811'); b.textContent = 'Copied'; }
+  catch (_) { const r = document.createRange(); r.selectNodeContents($('#waNum')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Number selected'; }
+  setTimeout(() => b.textContent = 'Copy number', 1800);
+};
+
+/* ---------- protection: any copy, save, screenshot or zoom attempt opens prices ---------- */
+const inArt = t => t && t.closest && t.closest('.frame, .box, .pv');
+document.addEventListener('contextmenu', e => {
+  if (e.target.closest && e.target.closest('.modal')) return;
+  e.preventDefault();
+  if (inArt(e.target)) ask('rightclick');
+});
+document.addEventListener('dragstart', e => e.preventDefault());
+['copy', 'cut'].forEach(ev => document.addEventListener(ev, e => {
+  if (!price.hidden) return;
+  e.preventDefault();
+  try { e.clipboardData.setData('text/plain', 'Rural BnB plans are protected. WhatsApp +263 77 428 0811 for the full plans.'); } catch (_) {}
+  ask('copy');
+}));
+document.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); ask('zoom'); } }, { passive: false });
+document.addEventListener('gesturestart', e => { e.preventDefault(); ask('zoom'); });
+document.addEventListener('touchstart', e => { if (e.touches.length > 1 && inArt(e.target)) { e.preventDefault(); ask('zoom'); } }, { passive: false });
+addEventListener('beforeprint', () => ask('print'));
+function scrub() {
+  try { navigator.clipboard.writeText('Rural BnB plans are protected. WhatsApp +263 77 428 0811 for the full plans.').catch(() => {}); } catch (_) {}
+}
+function shot(e) {
+  const digit = /^Digit[345]$/.test(e.code);
+  return e.key === 'PrintScreen' || e.code === 'PrintScreen'
+    || (e.metaKey && e.shiftKey && (digit || e.key.toLowerCase() === 's'))
+    || (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 's');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (!price.hidden) { closePrice(); return; }
+    if (!pv.hidden) { closePv(); return; }
+    closeScene(); return;
+  }
+  if (shot(e)) { scrub(); ask('screenshot'); return; }
+  const mod = e.ctrlKey || e.metaKey, k = (e.key || '').toLowerCase();
+  if (mod && ['c', 'x', 's', 'p', 'u'].includes(k) && price.hidden) {
+    e.preventDefault();
+    ask(k === 'p' ? 'print' : k === 's' || k === 'u' ? 'rightclick' : 'copy');
+    return;
+  }
+  if (mod && ['+', '=', '-', '_', '0'].includes(k)) { e.preventDefault(); ask('zoom'); return; }
+  if (!pv.hidden && price.hidden) {
+    if (e.key === 'ArrowRight') stepPv(1);
+    if (e.key === 'ArrowLeft') stepPv(-1);
+  }
+}, true);
+document.addEventListener('keyup', e => { if (shot(e)) { scrub(); ask('screenshot'); } }, true);
+/* open a section named in the address, e.g. catalogue.html#huts */
+function fromHash() { const h = location.hash.slice(1); if (SECS.some(x => x.id === h)) activate(h, true); }
+setTimeout(fromHash, 400);
+addEventListener('hashchange', fromHash);
+})();
+</script>
+
+</body></html>

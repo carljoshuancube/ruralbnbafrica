@@ -1,0 +1,350 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rondavel Studio</title>
+<meta name="claude:search" content="A drafting-style page of measured drawings for round thatched houses with glass folding fronts, decks and pools, part of the Rural BnB site. Visitors compare three starting designs and resize a rondavel on an interactive drawing board with a live specification. Similar to an architectural plan configurator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: drafting-sheet grid. Hero thesis, three design cards, a live parametric drawing board, then a typical specification. */
+:root{
+  --paper:#F1F2EC; --card:#FBFBF8; --ink:#1A2A29; --dim:#53665F; --line:#D4D8CE; --accent:#B8470F; --on-accent:#FFFFFF;
+  --head:'Space Grotesk','Archivo',system-ui,sans-serif; --body:'Archivo',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0D1B1E; --card:#142A2E; --ink:#E7EFEA; --dim:#93A8A2; --line:#25403F; --accent:#F28A4A; --on-accent:#10201F; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0D1B1E; --card:#142A2E; --ink:#E7EFEA; --dim:#93A8A2; --line:#25403F; --accent:#F28A4A; --on-accent:#10201F; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);margin:0}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:14px}
+.logo{font:700 18px var(--head);letter-spacing:.01em}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;font-size:15px;border-radius:4px}
+nav a:hover{background:var(--line)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;padding-block:56px}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{margin-top:20px;max-width:46ch;color:var(--dim);font-size:18px}
+.btn{display:inline-block;margin-top:28px;background:var(--accent);color:var(--on-accent);font:600 15px var(--body);padding:13px 20px;border-radius:4px;text-decoration:none;min-height:44px;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.sheet{background:var(--card);border:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.sheet svg{display:block;width:100%;height:auto}
+section{padding-block:56px;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.01em}
+.sub{color:var(--dim);margin-top:10px;max-width:60ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:32px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:4px;min-width:0}
+.card .thumb{border-bottom:1px solid var(--line);padding:8px 8px 0;background:var(--paper)}
+.card .thumb svg{display:block;width:100%;height:auto}
+.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:22px}
+.tag{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:4px 0 8px;font-size:14px}
+.card dt{color:var(--dim)} .card dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.card .btn{margin-top:auto;align-self:flex-start;background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.card .btn:hover{background:var(--ink);color:var(--paper);filter:none}
+.board{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;margin-top:32px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button{font:500 14px var(--body);padding:10px 14px;min-height:44px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+.presets button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.ctl output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;min-height:32px}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0}
+.stats div{border-top:1px solid var(--line);padding-top:8px}
+.stats dt{font-size:12px;color:var(--dim);font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.stats dd{margin:2px 0 0;font:700 20px var(--head);font-variant-numeric:tabular-nums}
+.notes{font-size:14px;color:var(--dim);min-height:1.6em}
+.notes b{color:var(--accent);font-weight:600}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;margin-top:32px;border:1px solid var(--line);background:var(--card)}
+.spec article{padding:24px;border-right:1px solid var(--line);min-width:0}
+.spec article:last-child{border-right:0}
+.spec h3{font-size:20px;margin-bottom:10px}
+.spec p{color:var(--dim);font-size:15px}
+.spec ul{margin:12px 0 0;padding:0;list-style:none;font-size:14px;font-family:var(--mono)}
+.spec li{padding:6px 0;border-top:1px solid var(--line)}
+.fine{margin-top:20px;font-size:13px;color:var(--dim);max-width:70ch}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--dim);font-size:14px}
+svg .o{stroke:var(--ink);stroke-width:1.4;fill:none;stroke-linejoin:round}
+svg .m{stroke:var(--ink);stroke-width:.9;fill:none}
+svg .f{stroke:var(--dim);stroke-width:.6;fill:none}
+svg .gl{stroke:var(--ink);stroke-width:1.6}
+svg .th{stroke:var(--accent);stroke-width:.8;fill:none;opacity:.85}
+svg .ac{stroke:var(--accent);stroke-width:1.6;fill:none}
+svg .dm{stroke:var(--dim);stroke-width:.8;fill:none}
+svg .ex{stroke:var(--dim);stroke-width:.5;stroke-dasharray:2 3;fill:none}
+svg .cl{stroke:var(--dim);stroke-width:.5;stroke-dasharray:10 3 2 3;fill:none}
+svg .ds{stroke:var(--ink);stroke-width:1;stroke-dasharray:5 3;fill:none}
+svg .pf{fill:var(--paper);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+svg .wf{fill:var(--accent);opacity:.18;stroke:none}
+svg .lb{font:400 11px var(--mono);fill:var(--dim)}
+svg .tt{font:500 13px var(--body);fill:var(--ink);letter-spacing:.04em}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:36px}
+  .board{grid-template-columns:minmax(0,1fr)}
+  .spec article{border-right:0;border-bottom:1px solid var(--line)}
+  .spec article:last-child{border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<style>
+.rb{background:#0a0806;color:#f6efe4}
+.rb .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:8px}
+.rb .brand{display:flex;align-items:center;gap:10px;color:#f6efe4;text-decoration:none;font:700 15px var(--head);letter-spacing:.08em}
+.rb .brand img{width:30px;height:30px;object-fit:contain}
+.rb nav a{color:#c2b4a2;font-size:14px;padding:10px}
+.rb nav a:hover{background:rgba(255,255,255,.08);color:#ffa81a}
+.rb nav a[aria-current]{color:#ffa81a}
+footer a{color:var(--accent)}
+</style>
+<div class="rb"><div class="wrap">
+  <a class="brand" href="index.html#plans"><img src="media/logo.png" alt="">RURAL BNB</a>
+  <nav aria-label="Rural BnB"><a href="index.html#build">Build</a><a href="catalogue.html">Plan catalogue</a><a href="studio.html" aria-current="page">Rondavel Studio</a><a href="index.html#stay">Stay</a></nav>
+</div></div>
+<header><div class="wrap">
+  <div class="logo">Rondavel <span>Studio</span></div>
+  <nav aria-label="Sections"><a href="#designs">Designs</a><a href="#board">Drawing board</a><a href="#spec">Specification</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Rural architecture / round houses</p>
+    <h1>Round houses, <em>drawn to the metre.</em></h1>
+    <p class="lede">Thatched rondavels with a glass folding front that opens onto a timber deck and a small round pool. Each design below is a measured drawing you can resize.</p>
+    <a class="btn" href="#board">Open the drawing board</a>
+  </div>
+  <div class="sheet" id="hero-draw" aria-live="off"></div>
+</div></div>
+
+<section id="designs"><div class="wrap">
+  <h2>Three starting designs</h2>
+  <p class="sub">Named by their diameter. Every one has a conical thatch roof, a bi-fold glass front and a deck wide enough to wrap past the walls.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section id="board"><div class="wrap">
+  <h2>Drawing board</h2>
+  <p class="sub">Change the sliders and both drawings redraw with their dimensions. Figures are in metres.</p>
+  <div class="board">
+    <div class="panel">
+      <div class="presets" id="presets" role="group" aria-label="Start from a design"></div>
+      <div class="ctl"><label for="c-D">House diameter <output id="o-D"></output></label><input id="c-D" type="range" min="4" max="10" step="0.5"></div>
+      <div class="ctl"><label for="c-rise">Roof height above walls <output id="o-rise"></output></label><input id="c-rise" type="range" min="1.8" max="4.5" step="0.1"></div>
+      <div class="ctl"><label for="c-P">Deck depth in front <output id="o-P"></output></label><input id="c-P" type="range" min="3" max="6.5" step="0.5"></div>
+      <div class="ctl"><label for="c-pool">Pool diameter <output id="o-pool"></output></label><input id="c-pool" type="range" min="0" max="3.4" step="0.2"></div>
+      <div class="ctl"><label for="c-panels">Folding door panels <output id="o-panels"></output></label><input id="c-panels" type="range" min="2" max="6" step="1"></div>
+      <label class="chk"><input id="c-dims" type="checkbox" checked> Show dimension lines</label>
+      <p class="notes" id="notes" aria-live="polite"></p>
+      <dl class="stats" id="stats"></dl>
+    </div>
+    <div class="sheet" id="board-draw"></div>
+  </div>
+</div></section>
+
+<section id="spec"><div class="wrap">
+  <h2>Typical specification</h2>
+  <p class="sub">What the drawings assume. Local materials and rules will change these.</p>
+  <div class="spec">
+    <article>
+      <h3>Thatch roof</h3>
+      <p>A cone on a timber pole frame. The eaves overhang the wall by 0.6 m so rain stays off the plaster. Steeper roofs shed water faster.</p>
+      <ul><li>Roof pitch: 30° to 45°</li><li>Thatch layer: about 250 to 300 mm</li><li>Eave overhang: 0.6 m</li></ul>
+    </article>
+    <article>
+      <h3>Glass folding front</h3>
+      <p>Toughened glass panels, 0.75 m each, fold to one side and open the whole front of the house to the deck.</p>
+      <ul><li>Panel width: 0.75 m</li><li>Door height: 2.1 m</li><li>Wall height: 2.6 m</li></ul>
+    </article>
+    <article>
+      <h3>Deck and pool</h3>
+      <p>The timber deck sits 0.3 m above ground and wraps 3.2 m past each side of the house. A small round pool sits in front of the door, with room for loungers and two umbrellas.</p>
+      <ul><li>Deck level: +0.30 m</li><li>Pool rim: 0.25 m wide</li><li>Umbrellas: 2.2 m across</li></ul>
+    </article>
+  </div>
+  <p class="fine">These are concept drawings. A structural engineer and your local building authority should check the roof frame, foundations and pool before anything is built.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Rondavel Studio, part of <a href="index.html#plans">Rural BnB</a>. Concept drawings of round thatched houses. Dimensions in metres. See the full <a href="catalogue.html">Plan Catalogue</a>.</div></footer>
+
+<script>
+var UID=0;
+function draw(p,o){
+  var H=2.6,DT=0.3,OV=0.6,SIDE=3.2,D=p.D,rise=p.rise,P=p.P;
+  var maxPan=Math.max(2,Math.floor(0.62*D/0.75));
+  var panels=Math.min(p.panels,maxPan),Wd=panels*0.75;
+  var pool=p.pool>=1?Math.min(p.pool,Math.max(0,P-1.2)):0;
+  var deckW=D+2*SIDE,cx=340;
+  var s=Math.min(40,440/deckW);
+  if(o.plan)s=Math.min(s,360/(D+OV+P));
+  var id='h'+(UID++),out=[];
+  var apexY=o.dims?66:22;
+  var hw=D/2*s,ew=(D/2+OV)*s,droop=Math.max(4,0.28*s);
+  var wallTopY=apexY+rise*s,deckTopY=wallTopY+H*s,groundY=deckTopY+DT*s;
+  var ln=function(x1,y1,x2,y2,c){out.push('<line class="'+c+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>')};
+  var tx=function(x,y,t,a,c){out.push('<text class="'+(c||'lb')+'" x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'">'+t+'</text>')};
+  var pa=function(d,c){out.push('<path class="'+c+'" d="'+d+'"/>')};
+  var hd=function(x1,x2,y,t,e1){ln(x1,e1,x1,y+4,'ex');ln(x2,e1,x2,y+4,'ex');ln(x1,y,x2,y,'dm');pa('M'+(x1-3)+' '+(y+3)+'L'+(x1+3)+' '+(y-3)+'M'+(x2-3)+' '+(y+3)+'L'+(x2+3)+' '+(y-3),'dm');tx((x1+x2)/2,y-5,t)};
+  var vd=function(x,y1,y2,t,a1,a2,left){var d=left?-4:4;ln(a1,y1,x+d,y1,'ex');ln(a2,y2,x+d,y2,'ex');ln(x,y1,x,y2,'dm');pa('M'+(x-3)+' '+(y1+3)+'L'+(x+3)+' '+(y1-3)+'M'+(x-3)+' '+(y2+3)+'L'+(x+3)+' '+(y2-3),'dm');tx(x+(left?-8:8),(y1+y2)/2+4,t,left?'end':'start')};
+  var deckL=cx-deckW/2*s,deckR=cx+deckW/2*s;
+  if(o.dims)tx(40,24,'FRONT ELEVATION','start','tt');
+  ln(cx,apexY-14,cx,groundY+4,'cl');
+  out.push('<defs><pattern id="'+id+'" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" class="f"/></pattern></defs>');
+  out.push('<rect x="40" y="'+groundY+'" width="600" height="7" fill="url(#'+id+')"/>');
+  ln(40,groundY,640,groundY,'gl');
+  out.push('<rect class="o" x="'+deckL+'" y="'+deckTopY+'" width="'+(deckW*s)+'" height="'+(DT*s)+'"/>');
+  for(var k=deckL+0.6*s;k<deckR-1;k+=0.6*s)ln(k,deckTopY,k,groundY,'f');
+  var u0=hw/ew,y0=wallTopY+droop*(1-u0*u0);
+  ln(cx-hw,y0,cx-hw,deckTopY,'o');ln(cx+hw,y0,cx+hw,deckTopY,'o');
+  var dx0=cx-Wd/2*s,dy0=deckTopY-2.1*s;
+  out.push('<rect class="o" x="'+dx0+'" y="'+dy0+'" width="'+(Wd*s)+'" height="'+(2.1*s)+'"/>');
+  for(var i=0;i<panels;i++){var px=dx0+i*0.75*s;if(i>0)ln(px,dy0,px,deckTopY,'m');pa('M'+(px+0.12*s)+' '+(deckTopY-0.1*s)+'L'+(px+0.3*s)+' '+(dy0+0.15*s),'f')}
+  ln(dx0,deckTopY-1.0*s,dx0+Wd*s,deckTopY-1.0*s,'m');
+  [-1,1].forEach(function(sg){
+    var ux=cx+sg*(D/2+1.9)*s,rimY=deckTopY-1.95*s,pkY=deckTopY-2.45*s,cw=1.1*s;
+    ln(ux,deckTopY,ux,pkY,'o');
+    pa('M'+(ux-cw)+' '+rimY+'Q'+ux+' '+(2*pkY-rimY)+' '+(ux+cw)+' '+rimY+'Z','pf');
+    pa('M'+ux+' '+pkY+'L'+(ux-cw*0.5)+' '+(rimY-0.05*s)+'M'+ux+' '+pkY+'L'+(ux+cw*0.5)+' '+(rimY-0.05*s),'f');
+    if(sg>0){var tw=0.6*s,ty=deckTopY-0.75*s;
+      pa('M'+(ux-tw)+' '+ty+'H'+(ux+tw)+'M'+ux+' '+ty+'V'+deckTopY,'o');
+      var cc=[-1,1];cc.forEach(function(c2){var chx=ux+c2*0.95*s;pa('M'+chx+' '+(deckTopY-1.0*s)+'V'+deckTopY+'M'+(chx-0.22*s)+' '+(deckTopY-0.45*s)+'H'+(chx+0.22*s),'m')});}
+  });
+  pa('M'+(cx-ew)+' '+wallTopY+'L'+cx+' '+apexY+'L'+(cx+ew)+' '+wallTopY+'Q'+cx+' '+(wallTopY+2*droop)+' '+(cx-ew)+' '+wallTopY+'Z','pf');
+  for(var j=0;j<=12;j++){var xi=cx-ew+2*ew*j/12,uu=(xi-cx)/ew,yi=wallTopY+droop*(1-uu*uu);pa('M'+cx+' '+apexY+'L'+xi+' '+yi,'th')}
+  [0.3,0.55,0.8].forEach(function(t){var yk=apexY+t*rise*s,hk=ew*t,dk=droop*t;pa('M'+(cx-hk)+' '+yk+'Q'+cx+' '+(yk+2*dk)+' '+(cx+hk)+' '+yk,'th')});
+  ln(cx,apexY,cx,apexY-7,'ac');
+  var total=H+rise;
+  if(o.dims){
+    hd(cx-ew,cx+ew,apexY-24,fmt(2*(D/2+OV))+' roof span',wallTopY-2);
+    vd(deckR+26,apexY,deckTopY,fmt(total)+' m',cx+4,deckR,false);
+    vd(deckL-26,wallTopY,deckTopY,fmt(H)+' m',cx-hw,deckL,true);
+    var r1=groundY+24,r2=groundY+48,r3=groundY+72;
+    hd(dx0,dx0+Wd*s,r1,fmt(Wd)+' m door ('+panels+' panels)',groundY+8);
+    hd(cx-hw,cx+hw,r2,fmt(D)+' m house',groundY+8);
+    hd(deckL,deckR,r3,fmt(deckW)+' m deck',groundY+8);
+  }
+  var elevEnd=o.dims?groundY+90:groundY+14;
+  var H2=elevEnd;
+  if(o.plan){
+    var pt=elevEnd+10;
+    ln(40,pt,640,pt,'ex');
+    tx(40,pt+26,'PLAN','start','tt');
+    var cy=pt+40+(D/2+OV)*s,yf=cy+(D/2+P)*s;
+    var pyc=cy+(D/2+P/2)*s;
+    pa('M'+(cx-hw)+' '+cy+'H'+deckL+'V'+yf+'H'+deckR+'V'+cy+'H'+(cx+hw),'o');
+    out.push('<circle class="ds" cx="'+cx+'" cy="'+cy+'" r="'+ew+'" style="stroke:var(--dim);stroke-width:.8"/>');
+    out.push('<circle class="o" cx="'+cx+'" cy="'+cy+'" r="'+hw+'" style="stroke-width:1.8"/>');
+    out.push('<circle class="m" cx="'+cx+'" cy="'+cy+'" r="'+(hw-0.2*s)+'"/>');
+    ln(cx,cy-hw-OV*s-8,cx,yf+6,'cl');
+    var chordY=cy+Math.sqrt(Math.max(0,hw*hw-Math.pow(Wd/2*s,2)));
+    var zz='M'+dx0+' '+chordY;
+    for(var q=1;q<=panels;q++)zz+='L'+(dx0+q*0.75*s)+' '+(chordY+(q%2?0.18*s:0));
+    pa(zz,'ac');
+    if(pool>0){
+      var pr=pool/2*s;
+      out.push('<circle class="o" cx="'+cx+'" cy="'+pyc+'" r="'+(pr+0.25*s)+'"/>');
+      out.push('<circle class="wf" cx="'+cx+'" cy="'+pyc+'" r="'+pr+'"/><circle class="m" cx="'+cx+'" cy="'+pyc+'" r="'+pr+'"/>');
+      pa('M'+(cx-pr*0.5)+' '+(pyc+pr*0.2)+'q'+(pr*0.25)+' '+(-pr*0.15)+' '+(pr*0.5)+' 0','f');
+      tx(cx,pyc+pr+0.25*s+13,'Ø '+fmt(pool)+' pool');
+    }
+    var lxc=cx-(pool>0?pool/2+0.8:1.5)*s;
+    out.push('<rect class="m" x="'+(lxc-0.3*s)+'" y="'+(pyc-0.95*s)+'" width="'+(0.6*s)+'" height="'+(1.9*s)+'"/>');
+    ln(lxc-0.3*s,pyc-0.95*s+0.55*s,lxc+0.3*s,pyc-0.95*s+0.55*s,'f');
+    [-1,1].forEach(function(sg){
+      var ux=cx+sg*(D/2+1.9)*s;
+      out.push('<circle class="ds" cx="'+ux+'" cy="'+pyc+'" r="'+(1.1*s)+'"/>');
+      ln(ux-0.2*s,pyc,ux+0.2*s,pyc,'m');ln(ux,pyc-0.2*s,ux,pyc+0.2*s,'m');
+      if(sg>0){
+        out.push('<circle class="o" cx="'+ux+'" cy="'+pyc+'" r="'+(0.6*s)+'"/>');
+        [[-1,0],[1,0],[0,-1],[0,1]].forEach(function(v){out.push('<rect class="m" x="'+(ux+v[0]*0.95*s-0.22*s)+'" y="'+(pyc+v[1]*0.95*s-0.22*s)+'" width="'+(0.44*s)+'" height="'+(0.44*s)+'"/>')});
+      }
+    });
+    if(o.dims){
+      ln(cx-hw,cy,cx+hw,cy,'dm');
+      pa('M'+(cx-hw-3)+' '+(cy+3)+'L'+(cx-hw+3)+' '+(cy-3)+'M'+(cx+hw-3)+' '+(cy+3)+'L'+(cx+hw+3)+' '+(cy-3),'dm');
+      tx(cx,cy-6,'Ø '+fmt(D)+' m');
+      tx(cx+ew*0.72+10,cy-ew*0.72,'Roof Ø '+fmt(2*(D/2+OV))+' m','start');
+      hd(deckL,deckR,yf+26,fmt(deckW)+' m',yf+2);
+      vd(deckL-26,cy+hw,yf,fmt(P)+' m',cx-hw,deckL,true);
+    }
+    var bx=640-2*s,by=yf+26;
+    ln(bx,by,640,by,'m');pa('M'+bx+' '+(by-4)+'V'+(by+4)+'M640 '+(by-4)+'V'+(by+4),'m');
+    tx(bx,by+16,'0','middle');tx(640,by+16,'2 m','middle');
+    H2=by+30;
+  }
+  var lbl='Drawing of a round thatched house, '+fmt(D)+' metres across, with a '+panels+'-panel glass folding door onto a deck'+(pool>0?' and a round pool':'');
+  return {svg:'<svg viewBox="0 0 680 '+Math.ceil(H2)+'" role="img" aria-label="'+lbl+'">'+out.join('')+'</svg>',panels:panels,Wd:Wd,pool:pool,deckW:deckW,maxPan:maxPan};
+}
+function fmt(n){return (Math.round(n*10)/10).toFixed(1)}
+var PRESETS=[
+  {key:'studio',name:'Studio 4.5',tag:'Guest house',D:4.5,rise:2.2,P:3,pool:1.6,panels:3,blurb:'One round room with a short deck and a plunge pool.'},
+  {key:'family',name:'Family 7.0',tag:'Homestead',D:7,rise:3.0,P:4.5,pool:2.4,panels:4,blurb:'Room for a living area, kitchen and sleeping space.'},
+  {key:'lodge',name:'Lodge 9.5',tag:'Safari lodge',D:9.5,rise:3.6,P:6,pool:3.0,panels:6,blurb:'The widest glass front, with a deck for a dining table.'}
+];
+function stats(p){
+  var r=draw(p,{dims:false,plan:false});
+  var re=p.D/2+0.6,floor=Math.PI*Math.pow(p.D/2-0.2,2),pitch=Math.atan(p.rise/re)*180/Math.PI;
+  var thatch=Math.PI*re*Math.sqrt(re*re+p.rise*p.rise);
+  var deck=r.deckW*(p.D/2+p.P)-Math.PI*Math.pow(p.D/2,2)/2;
+  return {r:r,floor:floor,pitch:pitch,thatch:thatch,deck:deck};
+}
+var cards=document.getElementById('cards'),presetBox=document.getElementById('presets');
+var state=Object.assign({},PRESETS[1]),active='family';
+PRESETS.forEach(function(p){
+  var st=stats(p),d=draw(p,{dims:false,plan:false});
+  var c=document.createElement('div');c.className='card';
+  c.innerHTML='<div class="thumb">'+d.svg+'</div><div class="body"><span class="tag">'+p.tag+'</span><h3>'+p.name+'</h3><p>'+p.blurb+'</p><dl><dt>Floor area</dt><dd>'+Math.round(st.floor)+' m²</dd><dt>Roof pitch</dt><dd>'+Math.round(st.pitch)+'°</dd><dt>Door</dt><dd>'+fmt(d.Wd)+' m</dd><dt>Deck</dt><dd>'+Math.round(st.deck)+' m²</dd></dl><button class="btn" type="button" data-k="'+p.key+'">Open in drawing board</button></div>';
+  cards.appendChild(c);
+  var b=document.createElement('button');b.type='button';b.textContent=p.name;b.dataset.k=p.key;b.setAttribute('aria-pressed',p.key===active?'true':'false');presetBox.appendChild(b);
+});
+document.getElementById('hero-draw').innerHTML=draw(PRESETS[1],{dims:true,plan:false}).svg;
+var ids=['D','rise','P','pool','panels'],el={};
+ids.forEach(function(k){el[k]=document.getElementById('c-'+k);el[k].addEventListener('input',function(){active='';markPreset();readControls();render()})});
+var dimsEl=document.getElementById('c-dims');dimsEl.addEventListener('change',render);
+function setState(p){ids.forEach(function(k){state[k]=p[k];el[k].value=p[k]})}
+function readControls(){ids.forEach(function(k){state[k]=parseFloat(el[k].value)})}
+function markPreset(){presetBox.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===active?'true':'false')})}
+function load(key){
+  var p=PRESETS.filter(function(x){return x.key===key})[0];if(!p)return;
+  active=key;setState(p);markPreset();render();
+}
+presetBox.addEventListener('click',function(e){var b=e.target.closest('button');if(b)load(b.dataset.k)});
+cards.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;load(b.dataset.k);
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('board').scrollIntoView({behavior:rm?'auto':'smooth'})});
+function render(){
+  var d=draw(state,{dims:dimsEl.checked,plan:true});
+  document.getElementById('board-draw').innerHTML=d.svg;
+  var st=stats(state);
+  document.getElementById('o-D').textContent=fmt(state.D)+' m';
+  document.getElementById('o-rise').textContent=fmt(state.rise)+' m';
+  document.getElementById('o-P').textContent=fmt(state.P)+' m';
+  document.getElementById('o-pool').textContent=state.pool<1?'none':fmt(d.pool)+' m';
+  document.getElementById('o-panels').textContent=d.panels+' ('+fmt(d.Wd)+' m)';
+  var notes=[];
+  if(state.panels>d.maxPan)notes.push('A '+fmt(state.D)+' m house fits at most <b>'+d.maxPan+' door panels</b>.');
+  if(state.pool>=1&&d.pool<state.pool)notes.push('Pool limited to <b>'+fmt(d.pool)+' m</b> by the deck depth.');
+  if(st.pitch<30)notes.push('<b>Low roof pitch.</b> Thatch sheds rain best when steeper than about 30°.');
+  else if(st.pitch>=45)notes.push('Steep roof: sheds rain well and adds loft height.');
+  document.getElementById('notes').innerHTML=notes.join(' ');
+  var poolArea=d.pool>0?Math.PI*Math.pow(d.pool/2,2):0;
+  document.getElementById('stats').innerHTML=
+    '<div><dt>Floor area</dt><dd>'+Math.round(st.floor)+' m²</dd></div>'+
+    '<div><dt>Roof pitch</dt><dd>'+Math.round(st.pitch)+'°</dd></div>'+
+    '<div><dt>Thatch area</dt><dd>'+Math.round(st.thatch)+' m²</dd></div>'+
+    '<div><dt>Deck area</dt><dd>'+Math.round(st.deck)+' m²</dd></div>'+
+    '<div><dt>Glass front</dt><dd>'+fmt(d.Wd)+' × 2.1 m</dd></div>'+
+    '<div><dt>Pool surface</dt><dd>'+(poolArea?poolArea.toFixed(1)+' m²':'none')+'</dd></div>';
+}
+setState(PRESETS[1]);render();
+</script>
+
+</body></html>

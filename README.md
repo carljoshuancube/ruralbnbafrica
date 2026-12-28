@@ -14,6 +14,8 @@ PostgreSQL on Neon, project `ruralbnbafrica` (aws-eu-central-1).
 ## Members, categories and benefits
 
 Old roles became member categories (`trial`, `member`, `token-member`, `book-club`). A member can be in several.
+
+Tokens: every change to a member's tokens is one row in `token_ledger` (opening balances came from the old site). The balance is the sum of a member's rows. Admins see every account, with status, categories and tokens, in the `member_accounts` view. Bot sign-ups from the old site are loaded as `suspended`.
 Categories grant benefits (`view_content`, `view_listings`, `book_stays`, `invest`, `donate`, `member_directory`).
 Right now every category has every benefit, so all members have the same access. To differentiate later, delete rows from
 `category_benefits`. The `user_benefits` view gives each member's effective access.

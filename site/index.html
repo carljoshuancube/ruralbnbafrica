@@ -424,7 +424,7 @@ donate:{k:'Donate',h:'Give to the village',p:'Every cause is run by the village 
   car(CAUSES.map(c=>{const p=Math.round(c.got/c.goal*100);return pcard(c,'<span class="chip am">'+p+'% funded</span><h4>'+c.n+'</h4><p>'+c.d+'</p><div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>Raised</small><b>'+money(c.got)+'</b></div><div><small>Goal</small><b>'+money(c.goal)+'</b></div></div>'+bar_(p)+'<div class="pk" role="group" aria-label="Amount">'+[10,25,50,100].map((v,i)=>'<button type="button" data-act="pk" aria-pressed="'+(i===1)+'" data-v="'+v+'">$'+v+'</button>').join('')+'</div><div class="row"><span class="fine">Pick an amount</span><button class="btn pri sm" type="button" data-act="give" data-n="'+c.n+'">Give</button></div>')}))) }]
 ]},
 stay:{k:'Stay',h:'Stay in the village',p:'Rooms, things to do, meals and stories from the people who live here.',blocks:[
- ['listings','Listings','',()=>blk('listings','Listings','Ten rooms. Sample prices per night.',car(ROOMS.map(r=>pcard(r,'<h4>'+r.n+'</h4><p>Thatched roof, private bath and a view of the fire pit.</p><div class="row"><span><b>'+money(r.p)+'</b> <small>/ night</small></span><button class="btn pri sm" type="button" data-act="reserve" data-n="'+r.n+'">Reserve</button></div>'))))],
+ ['listings','Listings','',()=>blk('listings','Listings','Villages, lodges and community stays across Africa. Open one to read it and make a share card.','<div id="liveList"><p class="fine">Loading listings…</p></div>')],
  ['acts','Activities','',()=>blk('acts','Activities','Things to do with the village.',car(ACTS.map(a=>pcard(a,'<span class="chip">'+a.t+'</span><h4>'+a.n+'</h4><p>'+a.d+'</p><div class="row"><span><b>'+money(a.p)+'</b> <small>/ person</small></span><button class="btn sm" type="button" data-act="reserve" data-n="'+a.n+'">Book</button></div>'))))],
  ['eat','Where to eat','',()=>blk('eat','Where to eat','Meals cooked with local food.','<div class="grid">'+MEALS.map(a=>pcard(a,'<span class="chip">'+a.t+'</span><h4>'+a.n+'</h4><p>'+a.d+'</p><div class="row"><span><b>'+money(a.p)+'</b> <small>/ person</small></span><button class="btn sm" type="button" data-act="reserve" data-n="'+a.n+'">Book a table</button></div>')).join('')+'</div>')],
 ]}
@@ -447,8 +447,8 @@ function cleanHtml(html){const doc=new DOMParser().parseFromString(html||'','tex
  doc.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{const k=a.name.toLowerCase(),v=a.value.trim().toLowerCase();if(k.startsWith('on')||((k==='href'||k==='src')&&/^(javascript|data:text)/.test(v)))n.removeAttribute(a.name)});if(n.tagName==='A'){n.target='_blank';n.rel='noopener noreferrer'}});
  return doc.body.innerHTML}
 const LIVE={};let LIVECAT='';
-function liveCard(a){return '<article class="card pc"><div class="ph">'+(a.img?'<img src="'+he(a.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="b"><span class="chip">'+he(a.cat||'Story')+'</span><h4>'+he(a.title)+'</h4><div class="meta"><span>'+he(fdate(a.date))+'</span></div><div class="row"><button class="btn sm" type="button" data-lr="'+a.id+'">Read</button></div></div></article>'}
-function paintLive(el){const all=Object.values(LIVE).sort((x,y)=>(y.date||'').localeCompare(x.date||''));const counts={};all.forEach(a=>a.cats.forEach(c=>counts[c]=(counts[c]||0)+1));
+function liveCard(a){return '<article class="card pc"><div class="ph">'+(a.img?'<img src="'+he(a.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="b"><span class="chip">'+he(a.cat||'Story')+'</span><h4>'+he(a.title)+'</h4><div class="meta"><span>'+(a.list?'':he(fdate(a.date)))+'</span></div><div class="row"><button class="btn sm" type="button" data-lr="'+a.id+'">Read</button></div></div></article>'}
+function paintLive(el){const all=Object.values(LIVE).filter(a=>!a.list).sort((x,y)=>(y.date||'').localeCompare(x.date||''));const counts={};all.forEach(a=>a.cats.forEach(c=>counts[c]=(counts[c]||0)+1));
  const names=Object.keys(counts).filter(n=>!/^uncategor/i.test(n)).sort((a,b)=>counts[b]-counts[a]).slice(0,9);
  const list=all.filter(a=>!LIVECAT||a.cats.includes(LIVECAT));
  el.innerHTML='<div class="af">'+['',...names].map(n=>'<button type="button" class="btn sm'+(n===LIVECAT?' on':'')+'" data-lc="'+he(n)+'">'+(n||'All')+'</button>').join('')+'</div>'+(list.length?car(list.map(liveCard)):'<p class="fine">No articles in this topic yet.</p>')}
@@ -462,9 +462,28 @@ async function loadLive(el){el.dataset.s='loading';
   el.dataset.s='ready';paintLive(el)}
  catch(e){el.dataset.s='fallback';el.innerHTML='<p class="fine">Live articles are not reachable right now. Showing sample articles.</p>'+car(ARTS.map(artCard))}}
 new MutationObserver(()=>{const el=document.getElementById('liveArts');if(el&&!el.dataset.s)loadLive(el)}).observe(content,{childList:true,subtree:true});
+
+/* LIVE LISTINGS: Rural BnB listings from the database, under Stay */
+let LLQ='',LLN=24;
+function paintList(el){const all=Object.values(LIVE).filter(a=>a.list).sort((x,y)=>x.title.localeCompare(y.title));
+ const q=LLQ.trim().toLowerCase(),list=q?all.filter(a=>a.title.toLowerCase().includes(q)):all,shown=list.slice(0,LLN);
+ el.innerHTML='<div class="af"><input id="llq" type="search" placeholder="Search '+all.length+' listings" aria-label="Search listings" value="'+he(LLQ)+'" style="flex:1;min-width:200px;min-height:40px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;padding:0 16px;font:inherit"></div>'+(shown.length?'<div class="llg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px">'+shown.map(liveCard).join('')+'</div>':'<p class="fine">No listings match.</p>')+(list.length>shown.length?'<p style="text-align:center;margin-top:14px"><button class="btn sm" type="button" data-llmore>Show more ('+(list.length-shown.length)+' left)</button></p>':'');
+ const f=el.querySelector('#llq');f.oninput=()=>{LLQ=f.value;LLN=24;const pos=f.selectionStart;paintList(el);const g=el.querySelector('#llq');g.focus();g.setSelectionRange(pos,pos)}}
+async function loadList(el){el.dataset.s='loading';
+ try{const [tx]=await sbq('/taxonomies?select=id&kind=eq.category&name=eq.Listings&limit=1');if(!tx)throw new Error('none');
+  const links=await sbq('/post_taxonomies?select=post_id&taxonomy_id=eq.'+tx.id+'&limit=1000');
+  const posts=await sbq('/posts?select=id,title,excerpt,featured_media,published_at&status=eq.published&id=in.('+links.map(l=>l.post_id).join(',')+')&limit=1000');
+  const seen={},uniq=posts.filter(p=>{const k=(p.title||'').trim().toLowerCase();if(!k||seen[k])return false;seen[k]=1;return true});
+  const mids=[...new Set(uniq.map(p=>p.featured_media).filter(Boolean))],M={};
+  if(mids.length)(await sbq('/media?select=id,legacy_url,data_url&id=in.('+mids.join(',')+')')).forEach(m=>M[m.id]=m);
+  uniq.forEach(p=>{LIVE[p.id]={id:p.id,list:1,title:p.title,excerpt:p.excerpt,date:p.published_at,img:mimg(M[p.featured_media]),cats:['Listing'],cat:'Listing'}});
+  el.dataset.s='ready';paintList(el)}
+ catch(e){el.dataset.s='fallback';el.innerHTML='<p class="fine">Live listings are not reachable right now. Showing sample rooms.</p>'+car(ROOMS.map(r=>pcard(r,'<h4>'+r.n+'</h4>')))}}
+new MutationObserver(()=>{const el=document.getElementById('liveList');if(el&&!el.dataset.s)loadList(el)}).observe(content,{childList:true,subtree:true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-llmore]');if(b){LLN+=24;paintList(document.getElementById('liveList'))}});
 async function readLive(id){const a=LIVE[id];overlay('<article class="modal glass"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><p class="fine">Opening…</p></article>');
  try{const [p]=await sbq('/posts?select=title,body_html,published_at&id=eq.'+id);a.body=p.body_html;
-  overlay('<article class="modal glass lbody"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button>'+(a.img?'<img src="'+he(a.img)+'" alt="" onerror="this.remove()">':'')+'<span class="chip">'+he(a.cat)+' · '+he(fdate(a.date))+'</span><h2>'+he(p.title)+'</h2><div class="abody">'+cleanHtml(p.body_html)+'</div><div class="row"><button class="btn" type="button" data-sharelive="'+id+'">Create share card</button></div></article>')}
+  overlay('<article class="modal glass lbody"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button>'+(a.img?'<img src="'+he(a.img)+'" alt="" onerror="this.remove()">':'')+'<span class="chip">'+he(a.cat)+' · '+he(fdate(a.date))+'</span><h2>'+he(p.title)+'</h2><div class="abody">'+(p.body_html?cleanHtml(p.body_html):'<p>'+he(a.excerpt||'More details coming soon.')+'</p>')+'</div><div class="row"><button class="btn" type="button" data-sharelive="'+id+'">Create share card</button></div></article>')}
  catch(e){overlay('<article class="modal glass"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><p>Sorry, this article could not be opened. Please try again.</p></article>')}}
 document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-lr]'))readLive(b.dataset.lr);

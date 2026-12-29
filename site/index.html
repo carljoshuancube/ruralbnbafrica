@@ -532,6 +532,7 @@ function toast(msg){
 /* ---------- animation helpers ---------- */
 function countUp(el){
  const n=+el.dataset.n,p=el.dataset.p||'',s=el.dataset.s||'';
+ if(el.tagName==='BUTTON'||isNaN(n)||el.dataset.n===''){return}
  if(RM||!el.animate){return}
  const t0=performance.now(),d=1100;
  (function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=p+Math.round(n*e).toLocaleString('en-US')+s;if(k<1)requestAnimationFrame(f)})(t0);

@@ -99,7 +99,11 @@ p{margin:0}
 /* content area: loads below the hero when a menu icon is clicked */
 .veil::after{content:"";position:absolute;inset:0;background:rgba(8,6,5,.5);opacity:0;transition:opacity .7s}
 body.content-open .veil::after{opacity:1}
-#content{position:relative;z-index:2;max-width:1240px;margin-inline:auto;padding:36px var(--gr) 190px var(--gl);display:none}
+#content{position:relative;z-index:2;max-width:1240px;margin-inline:auto;padding:36px var(--gr) 190px var(--gl);display:none;background:radial-gradient(900px 420px at 18% 0,rgba(255,166,24,.07),transparent 65%),var(--ink);clip-path:inset(-220px -100vmax 0 -100vmax);box-shadow:0 0 0 100vmax var(--ink)}
+#content::before{content:"";position:absolute;left:-100vmax;right:-100vmax;top:-220px;height:220px;background:linear-gradient(180deg,rgba(8,6,5,0),var(--ink));pointer-events:none}
+.backtop{position:fixed;z-index:59;left:50%;top:max(14px,env(safe-area-inset-top,0px));transform:translate(-50%,-90px);display:inline-flex;align-items:center;gap:.5rem;padding:.62rem 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,15,11,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--bone,#f4ece0);font:600 .85rem/1 var(--f-body,inherit);cursor:pointer;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.backtop.on{transform:translate(-50%,0)}
+.backtop:hover{border-color:var(--orange,#ffa618)}
 body.content-open #content{display:block}
 .kicker{font:500 .7rem/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--peach)}
 .chead{display:grid;gap:.9rem;margin-bottom:1.4rem}
@@ -273,6 +277,7 @@ table.boq{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
 <!-- STAGE -->
 <div id="stage" aria-hidden="true" style="--poster:url(media/lodge.jpg)"><video id="heroVid" muted loop playsinline preload="auto" src="media/lodge.mp4" poster="media/lodge.jpg"></video></div>
 <div class="veil"></div>
+<button class="backtop" id="backTop" type="button" aria-label="Back to the hero">↑ Back to the hero</button>
 
 <!-- HERO -->
 <main id="hero">
@@ -639,6 +644,10 @@ if(SECT[location.hash.slice(1)]){const i=$('#intro');if(i){$('#introVid').pause(
 
 <script>
 (function(){
+var bt=document.getElementById('backTop');
+if(bt){var upd=function(){bt.classList.toggle('on',document.body.classList.contains('content-open')&&scrollY>innerHeight*0.6)};
+ addEventListener('scroll',upd,{passive:true});new MutationObserver(upd).observe(document.body,{attributes:true,attributeFilter:['class']});
+ bt.addEventListener('click',function(){if(location.hash&&location.hash!=='#')location.hash='';else scrollTo({top:0,behavior:'smooth'})})}
 var box=document.getElementById('glassLogo');if(!box)return;
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var disp=document.getElementById('glassLogo').parentNode.querySelector('#glDisp');

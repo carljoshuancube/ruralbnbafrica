@@ -1,6 +1,7 @@
 /* Rural BnB share card: builds a 9:16 picture (1080 x 1920) with the article image, heading, a short paragraph and the Rural BnB brand. */
 (function () {
-  var W = 1080, H = 1920, SITE = 'ruralbnbafrica.vercel.app';
+  var W = 1080, H = 1920, SITE = 'www.ruralbnbafrica.com', HOME = 'https://www.ruralbnbafrica.com';
+  function link(u) { try { var a = new URL(u || HOME, HOME); return HOME + a.pathname + a.hash; } catch (e) { return HOME; } }
   function proxied(u) { return /^https?:\/\/(www\.)?ruralbnbafrica\.com\//i.test(u || '') ? '/api/img?u=' + encodeURIComponent(u) : u; }
   function load(src) {
     return new Promise(function (ok) {
@@ -34,12 +35,12 @@
     var PH = 1040;
     if (photo) cover(x, photo, 0, 0, W, PH);
     var g = x.createLinearGradient(0, PH - 420, 0, PH); g.addColorStop(0, 'rgba(10,8,6,0)'); g.addColorStop(1, '#0a0806'); x.fillStyle = g; x.fillRect(0, PH - 420, W, 420);
-    var t = x.createLinearGradient(0, 0, 0, 260); t.addColorStop(0, 'rgba(10,8,6,.78)'); t.addColorStop(1, 'rgba(10,8,6,0)'); x.fillStyle = t; x.fillRect(0, 0, W, 260);
+    var t = x.createLinearGradient(0, 0, 0, 260); t.addColorStop(0, 'rgba(10,8,6,.85)'); t.addColorStop(1, 'rgba(10,8,6,0)'); x.fillStyle = t; x.fillRect(0, 0, W, 420);
     var logo = await load('/media/logo.png');
-    if (logo) { var lh = 112, lw = logo.width / logo.height * lh; x.drawImage(logo, 64, 56, lw, lh); }
-    x.fillStyle = '#f6efe4'; x.font = '700 34px ' + sans; x.textBaseline = 'middle';
+    if (logo) { var lh = 260, lw = logo.width / logo.height * lh; x.drawImage(logo, 56, 44, lw, lh); }
+    x.fillStyle = '#f6efe4'; x.font = '700 38px ' + sans; x.textBaseline = 'middle';
     if (x.letterSpacing !== undefined) x.letterSpacing = '5px';
-    x.fillText('RURAL BNB AFRICA', 64 + (logo ? logo.width / logo.height * 112 : 0) + 26, 112);
+    x.fillText('RURAL BNB AFRICA', 56 + (logo ? logo.width / logo.height * 260 : 0) + 30, 174);
     if (x.letterSpacing !== undefined) x.letterSpacing = '0px';
     x.textBaseline = 'alphabetic';
     var y = PH + 30;
@@ -72,9 +73,15 @@
       var blob = await build(o), url = URL.createObjectURL(blob), name = 'rural-bnb-' + slug(o.title) + '.jpg';
       var file = null; try { file = new File([blob], name, { type: 'image/jpeg' }); } catch (e) {}
       var canShare = file && navigator.canShare && navigator.canShare({ files: [file] });
-      ov.querySelector('.rs-box').innerHTML = '<img alt="Share card preview" src="' + url + '"><div class="rs-row">' + (canShare ? '<button class="rs-b p" data-s>Share</button>' : '') + '<a class="rs-b ' + (canShare ? '' : 'p') + '" href="' + url + '" download="' + name + '" style="text-decoration:none;display:inline-grid;place-items:center">Download</a><button class="rs-b" data-c>Close</button></div>';
+      ov.querySelector('.rs-box').innerHTML = '<img alt="Share card preview" src="' + url + '"><div class="rs-row">' + (canShare ? '<button class="rs-b p" data-s>Share</button>' : '') + '<button class="rs-b p" data-w style="background:#25d366;border-color:#25d366;color:#052e16">Send on WhatsApp</button>' + '<a class="rs-b ' + (canShare ? '' : 'p') + '" href="' + url + '" download="' + name + '" style="text-decoration:none;display:inline-grid;place-items:center">Download</a><button class="rs-b" data-c>Close</button></div>';
       ov.querySelector('[data-c]').onclick = close;
-      var sb = ov.querySelector('[data-s]'); if (sb) sb.onclick = function () { navigator.share({ files: [file], title: o.title, text: o.title + ' ' + (o.url || '') }).catch(function () {}); };
+      var sb = ov.querySelector('[data-s]'); if (sb) sb.onclick = function () { navigator.share({ files: [file], title: o.title, text: o.title + ' ' + link(o.url) }).catch(function () {}); };
+      var wb = ov.querySelector('[data-w]'); if (wb) wb.onclick = function () {
+        var msg = o.title + '\n' + link(o.url);
+        if (canShare) { navigator.share({ files: [file], title: o.title, text: msg }).catch(function () {}); return; }
+        var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+      };
     } catch (e) { ov.querySelector('.rs-box').innerHTML = '<p class="rs-m">Sorry, the card could not be made. ' + (e.message || '') + '</p><button class="rs-b" data-c>Close</button>'; ov.querySelector('[data-c]').onclick = close; }
   }
   window.RuralShare = { open: open, build: build, plain: plain };

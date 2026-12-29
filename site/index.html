@@ -1,5 +1,12 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-.plg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;margin-top:14px}.plc .b{display:grid;gap:10px}.plc h4{min-height:2.6em}.pbars{display:flex;gap:10px;align-items:flex-end;height:54px}.pbars span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:3px}.pbars i{display:block;width:100%;border-radius:5px 5px 0 0;background:linear-gradient(#ffa81a,#b96a00)}.pbars small{font-size:10px;opacity:.7}
+
+.plg{position:relative;margin-top:14px}.plc{position:absolute;left:0;top:0;overflow:hidden;cursor:pointer;transition:transform .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s;will-change:transform}.plc.open{cursor:default;box-shadow:0 24px 60px rgba(0,0,0,.55);border-color:rgba(255,168,26,.55)}.plc .ph{aspect-ratio:auto;height:170px;transition:height .55s cubic-bezier(.2,.8,.2,1)}.plc.open .ph{height:230px}.plc .b{display:grid;gap:10px}.plc h4{min-height:2.6em}
+.ex{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}.plc.open .ex{grid-template-rows:1fr}.exi{min-height:0;overflow:hidden}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:6px}.bt{border-radius:18px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}.bt small{font:500 11px/1.2 var(--f-mono,monospace);letter-spacing:.12em;text-transform:uppercase;opacity:.7}.bt b{font-family:var(--f-display);font-weight:400;font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1}.bt span{font-size:.82rem;opacity:.75}
+.bt.cream{background:#f3ead9;color:#1a1208}.bt.amb{background:#ffa81a;color:#1a0f02}.bt.dark{background:#0d0a07;border:1px solid rgba(255,255,255,.08)}.bt.tall{grid-row:span 2}.bt.wide{grid-column:1/-1}.bt.go{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.05)}
+.arch{display:flex;gap:10px;align-items:flex-end;height:150px;margin-top:8px}.arch span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;opacity:1}.arch i{display:block;width:100%;border-radius:99px 99px 6px 6px;background:linear-gradient(#f3ead9,#ffa81a)}.arch em{font-style:normal;font-size:.78rem}.arch u{text-decoration:none;font-size:.7rem;opacity:.7;background:rgba(255,255,255,.1);border-radius:99px;padding:2px 8px}
+.pt{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:4px}.pt th{font-weight:500;font-size:.7rem;opacity:.6;text-align:right;padding:4px 6px;text-transform:uppercase;letter-spacing:.08em}.pt td{padding:7px 6px;border-top:1px solid rgba(255,255,255,.1);text-align:right}.pt td:first-child,.pt th:first-child{text-align:left}
+@media(max-width:520px){.bento{grid-template-columns:1fr}.bt.tall{grid-row:auto}}@media(prefers-reduced-motion:reduce){.plc,.plc .ph,.ex{transition:none}}
 </style></head><body>
 <script src="/launch.js"></script>
 <title>Rural BnB</title>
@@ -494,12 +501,34 @@ const PLANS=[["ec62c841-2cf1-4b4c-8601-ed5600a2274a", "The Upcycled Shipping Con
 let PLANF='all';
 const pbk=(cap,net)=>{let c=0;for(let i=0;i<3;i++){if(c+net[i]>=cap)return i+(cap-c)/net[i];c+=net[i]}return 3+(cap-c)/net[2]};
 const PLX=PLANS.map(p=>({id:p[0],t:p[1],k:p[2],cap:p[3],capS:p[4],rev:p[5],net:p[6],revS:p[7]})).map(p=>Object.assign(p,{pb:pbk(p.cap,p.net),roi:Math.round(p.net[2]/p.cap*100)}));
+const kfmt=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1)+'M':Math.round(v/1000)+'K';
 function planCard(p){const mx=Math.max(...p.rev),L=LIVE[p.id]||{},free=L.free;
- return '<article class="card pc plc" data-pk="'+p.k+'" data-free="'+(free?1:0)+'"><div class="ph">'+(L.img?'<img src="'+he(L.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="b"><span class="chip">'+(p.k==='stay'?'Stay concept':'Business')+(free?' · Free':'')+'</span><h4>'+he(p.t)+'</h4>'+
- '<div class="kv"><div><small>Initial capital'+(p.capS==='est'?' (est.)':'')+'</small><b>'+money(p.cap)+'</b></div><div><small>Year 1 revenue</small><b>'+money(p.rev[0])+'</b></div><div><small>Year 3 revenue</small><b>'+money(p.rev[2])+'</b></div></div>'+
- '<div class="pbars" aria-label="Revenue years 1 to 3">'+p.rev.map((v,i)=>'<span><i style="height:'+Math.max(8,Math.round(v/mx*100))+'%"></i><small>Y'+(i+1)+'</small></span>').join('')+'</div>'+
- '<div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>Payback'+(p.revS==='est'?' (est.)':'')+'</small><b>'+p.pb.toFixed(1)+' years</b></div><div><small>Year 3 return on capital</small><b>'+p.roi+'%</b></div></div>'+
- '<div class="row"><span class="fine">'+(p.revS==='plan'?'Revenue from the plan':'Revenue estimated')+'</span><button class="btn pri sm" type="button" data-lr="'+p.id+'">Read plan</button></div></div></article>'}
+ const est=p.capS==='est'?' (est.)':'',rest=p.revS==='est'?' (est.)':'';
+ return '<article class="card pc plc" data-free="'+(free?1:0)+'" data-pk="'+p.k+'"><div class="ph" data-tg>'+(L.img?'<img src="'+he(L.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="b"><span class="chip" data-tg>'+(p.k==='stay'?'Stay concept':'Business')+(free?' · Free':'')+'</span><h4 data-tg>'+he(p.t)+'</h4>'+
+ '<div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))" data-tg><div><small>Initial capital'+est+'</small><b>'+money(p.cap)+'</b></div><div><small>Year 3 revenue'+rest+'</small><b>'+money(p.rev[2])+'</b></div></div>'+
+ '<div class="row"><span class="fine">'+(p.revS==='plan'?'Revenue from the plan':'Revenue estimated')+'</span><button class="btn sm plt" type="button" data-tg aria-expanded="false">Open</button></div>'+
+ '<div class="ex"><div class="exi"><div class="bento">'+
+  '<div class="bt cream"><small>Initial capital'+est+'</small><b>'+money(p.cap)+'</b><span>to build and open</span></div>'+
+  '<div class="bt dark tall"><small>Revenue by year'+rest+'</small><div class="arch">'+p.rev.map((v,i)=>'<span><em>$'+kfmt(v)+'</em><i style="height:'+Math.max(14,Math.round(v/mx*100))+'%"></i><u>Year '+(i+1)+'</u></span>').join('')+'</div></div>'+
+  '<div class="bt amb"><small>Payback'+rest+'</small><b>'+p.pb.toFixed(1)+' years</b><span>Year 3 return on capital: '+p.roi+'%</span></div>'+
+  '<div class="bt dark wide"><small>Profit by year</small><table class="pt"><tr><th></th><th>Revenue</th><th>Profit</th><th>Margin</th></tr>'+p.rev.map((v,i)=>'<tr><td>Year '+(i+1)+'</td><td>'+money(v)+'</td><td>'+money(p.net[i])+'</td><td>'+Math.round(p.net[i]/v*100)+'%</td></tr>').join('')+'</table></div>'+
+  '<div class="bt wide go"><span class="fine">'+(p.revS==='plan'?'Revenue and profit come from the plan. Capital is an estimate.':'Figures are Rural BnB estimates, not quotes.')+'</span><button class="btn pri sm" type="button" data-lr="'+p.id+'">Read plan</button></div>'+
+ '</div></div></div></div></article>'}
+/* masonry: cards are placed in the shortest column; an open card spans two columns */
+let PRO=null;
+function mason(){const g=document.querySelector('.plg');if(!g)return;const cs=[...g.children].filter(c=>c.classList.contains('plc'));if(!cs.length)return;
+ const W=g.clientWidth,gap=16,cols=Math.max(1,Math.floor((W+gap)/(290+gap))),cw=(W-gap*(cols-1))/cols,hs=Array(cols).fill(0);
+ cs.forEach(c=>{const span=c.classList.contains('open')&&cols>1?2:1;c.style.width=(span*cw+(span-1)*gap)+'px';const h=c.offsetHeight;let best=0,bt=1e9;
+  for(let i=0;i<=cols-span;i++){const m=Math.max(...hs.slice(i,i+span));if(m<bt){bt=m;best=i}}
+  c.style.transform='translate('+Math.round(best*(cw+gap))+'px,'+Math.round(bt)+'px)';for(let j=0;j<span;j++)hs[best+j]=bt+h+gap});
+ g.style.height=Math.max(0,Math.max(...hs)-gap)+'px'}
+function paintPlans(el){el.innerHTML=planHub();if(PRO)PRO.disconnect();const g=el.querySelector('.plg');if(!g)return;
+ PRO=new ResizeObserver(()=>mason());PRO.observe(g);g.querySelectorAll('.plc').forEach(c=>PRO.observe(c));mason();
+ g.querySelectorAll('img').forEach(i=>i.addEventListener('load',mason))}
+addEventListener('resize',()=>mason());
+document.addEventListener('click',e=>{const tg=e.target.closest('[data-tg]');if(!tg||e.target.closest('[data-lr]'))return;const c=tg.closest('.plc');if(!c)return;
+ const was=c.classList.contains('open');document.querySelectorAll('.plc.open').forEach(o=>{o.classList.remove('open');const b=o.querySelector('.plt');b.textContent='Open';b.setAttribute('aria-expanded','false')});
+ if(!was){c.classList.add('open');const b=c.querySelector('.plt');b.textContent='Close';b.setAttribute('aria-expanded','true');setTimeout(()=>c.scrollIntoView({block:'nearest',behavior:'smooth'}),520)}mason()});
 function planStats(){const a=PLX,tot=a.reduce((s,p)=>s+p.cap,0),r3=a.reduce((s,p)=>s+p.rev[2],0),s=[...a].map(p=>p.pb).sort((x,y)=>x-y),med=s[Math.floor(s.length/2)];
  const t=(n,l,pre,suf,txt)=>'<div class="card stat"><b'+(pre!==null?' data-n="'+n+'"'+(pre?' data-p="'+pre+'"':'')+(suf?' data-s="'+suf+'"':''):'')+'>'+txt+'</b><small>'+l+'</small></div>';
  return '<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))">'+t(a.length,'Business plans','','',a.length)+t(tot,'Capital to build them all','$','',money(tot))+t(r3,'Combined Year 3 revenue','$','',money(r3))+t(0,'Median payback',null,'',med.toFixed(1)+' years')+'</div>'}
@@ -510,9 +539,9 @@ async function loadPlans(el){el.dataset.s='loading';
   const mids=[...new Set(posts.map(p=>p.featured_media).filter(Boolean))],M={};
   if(mids.length)(await sbq('/media?select=id,legacy_url,data_url&id=in.('+mids.join(',')+')')).forEach(m=>M[m.id]=m);
   posts.forEach(p=>{LIVE[p.id]={id:p.id,free:p.is_free,title:p.title,excerpt:p.excerpt,date:p.published_at,img:mimg(M[p.featured_media]),cats:['Business Plans'],cat:'Business Plans'}})}catch(e){}
- el.dataset.s='ready';el.innerHTML=planHub()}
+ el.dataset.s='ready';paintPlans(el)}
 new MutationObserver(()=>{const el=document.getElementById('planHub');if(el&&!el.dataset.s)loadPlans(el)}).observe(content,{childList:true,subtree:true});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(b&&b.tagName==='BUTTON'){PLANF=b.dataset.pf;const el=document.getElementById('planHub');if(el)el.innerHTML=planHub()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(b&&b.tagName==='BUTTON'){PLANF=b.dataset.pf;const el=document.getElementById('planHub');if(el)paintPlans(el)}});
 
 /* LIVE LISTINGS: Rural BnB listings from the database, under Stay */
 let LLQ='',LLN=24;

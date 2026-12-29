@@ -50,6 +50,20 @@ p{margin:0}
 .rise:nth-child(2){animation-delay:.12s}.rise:nth-child(3){animation-delay:.24s}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 @media (max-width:760px){#hero{padding-bottom:150px}}
+/* liquid glass logo, far side of the hero */
+.hero-in{position:relative;z-index:1}
+#glassLogo{position:absolute;z-index:0;right:clamp(8px,3vw,56px);top:44%;transform:translateY(-50%);height:50vh;height:50dvh;aspect-ratio:393/600;pointer-events:none;perspective:900px;--mx:50%;--my:30%;--a:0deg;--rx:0deg;--ry:0deg}
+#glassLogo .gl-tilt{position:absolute;inset:0;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;will-change:transform}
+#glassLogo .gl-l{position:absolute;inset:0;-webkit-mask:url(/media/logo.png) center/contain no-repeat;mask:url(/media/logo.png) center/contain no-repeat}
+#glassLogo .gl-body{background:linear-gradient(145deg,rgba(255,214,150,.34),rgba(255,255,255,.07) 46%,rgba(255,166,24,.22));-webkit-backdrop-filter:blur(9px) saturate(1.9) brightness(1.18);backdrop-filter:blur(9px) saturate(1.9) brightness(1.18);-webkit-backdrop-filter:url(#glRefract) blur(7px) saturate(1.9) brightness(1.18);backdrop-filter:url(#glRefract) blur(7px) saturate(1.9) brightness(1.18)}
+#glassLogo .gl-spec{background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.95) 0,rgba(255,255,255,.4) 13%,rgba(255,255,255,0) 40%),conic-gradient(from var(--a) at var(--mx) var(--my),transparent 0 8%,rgba(255,255,255,.55) 13%,transparent 19% 44%,rgba(255,206,130,.6) 51%,transparent 58% 78%,rgba(255,255,255,.45) 85%,transparent 92%);mix-blend-mode:screen}
+#glassLogo .gl-rim{position:absolute;inset:0;width:100%;height:100%;filter:url(#glRim);opacity:.4}
+#glassLogo .gl-rimhot{position:absolute;inset:0;-webkit-mask:radial-gradient(circle at var(--mx) var(--my),#000 0,rgba(0,0,0,.55) 22%,transparent 50%);mask:radial-gradient(circle at var(--mx) var(--my),#000 0,rgba(0,0,0,.55) 22%,transparent 50%)}
+#glassLogo .gl-rimhot img{position:absolute;inset:0;width:100%;height:100%;filter:url(#glRim) drop-shadow(0 0 6px rgba(255,255,255,.9))}
+#glassLogo::after{content:"";position:absolute;left:12%;right:12%;bottom:-3%;height:5%;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(16px);z-index:-1}
+@media (max-width:760px){#glassLogo{right:-14vw;top:40%}}
+@media (prefers-reduced-motion:reduce){#glassLogo .gl-tilt{transform:none}}
+
 
 /* bottom bar */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0 var(--gr) calc(env(safe-area-inset-bottom,0px) + 14px) var(--gl);pointer-events:none}
@@ -262,6 +276,11 @@ table.boq{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
 
 <!-- HERO -->
 <main id="hero">
+  <div id="glassLogo" aria-hidden="true"><div class="gl-tilt"><div class="gl-l gl-body"></div><img class="gl-rim" src="/media/logo.png" alt=""><div class="gl-l gl-spec"></div><div class="gl-rimhot"><img src="/media/logo.png" alt=""></div></div></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <filter id="glRim" x="-4%" y="-4%" width="108%" height="108%"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="e"/><feComposite in="SourceAlpha" in2="e" operator="out" result="rim"/><feGaussianBlur in="rim" stdDeviation=".7" result="rb"/><feFlood flood-color="#fff" flood-opacity=".95"/><feComposite in2="rb" operator="in"/></filter>
+    <filter id="glRefract" x="0" y="0" width="100%" height="100%"><feTurbulence id="glTurb" type="fractalNoise" baseFrequency=".012 .018" numOctaves="2" seed="7" result="n"/><feDisplacementMap id="glDisp" in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </defs></svg>
   <div class="hero-in">
     <span class="badge rise">Rural development platform</span>
     <h1 class="hl rise">Homes that grow<br>out of <span class="grad">the land.</span></h1>
@@ -617,4 +636,38 @@ if(SECT[location.hash.slice(1)]){const i=$('#intro');if(i){$('#introVid').pause(
 </script>
 <script src="/share-card.js"></script>
 
+<script>
+(function(){
+var box=document.getElementById('glassLogo');if(!box)return;
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var disp=document.getElementById('glassLogo').parentNode.querySelector('#glDisp');
+var mx=50,my=28,tmx=50,tmy=28,rx=0,ry=0,trx=0,try_=0,a=0,sp=0,lx=0,ly=0,last=0,idle=true,vis=true,t0=performance.now();
+function mv(e){
+  var r=box.getBoundingClientRect();if(!r.width)return;
+  tmx=Math.max(-40,Math.min(140,(e.clientX-r.left)/r.width*100));
+  tmy=Math.max(-40,Math.min(140,(e.clientY-r.top)/r.height*100));
+  var nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;
+  try_=nx*-20;trx=ny*14;
+  var d=Math.hypot(e.clientX-lx,e.clientY-ly);lx=e.clientX;ly=e.clientY;sp=Math.min(1,sp+d/90);
+  a+=d*.9;last=performance.now();idle=false;
+}
+addEventListener('pointermove',mv,{passive:true});
+addEventListener('pointerdown',mv,{passive:true});
+if('IntersectionObserver' in window)new IntersectionObserver(function(x){vis=x[0].isIntersecting}).observe(box);
+function tick(now){
+  requestAnimationFrame(tick);
+  if(!vis||document.hidden)return;
+  if(!idle&&now-last>2500)idle=true;
+  if(idle){var t=(now-t0)/1000;tmx=50+34*Math.sin(t*.55);tmy=34+26*Math.cos(t*.4);trx=4*Math.cos(t*.4);try_=7*Math.sin(t*.55);a+=.35}
+  if(calm){tmx=50;tmy=28}
+  mx+=(tmx-mx)*.12;my+=(tmy-my)*.12;rx+=(trx-rx)*.08;ry+=(try_-ry)*.08;sp*=.93;
+  box.style.setProperty('--mx',mx.toFixed(1)+'%');
+  box.style.setProperty('--my',my.toFixed(1)+'%');
+  box.style.setProperty('--a',(a%360).toFixed(1)+'deg');
+  if(!calm){box.style.setProperty('--rx',rx.toFixed(2)+'deg');box.style.setProperty('--ry',ry.toFixed(2)+'deg')}
+  if(disp)disp.setAttribute('scale',(12+sp*26).toFixed(1));
+}
+requestAnimationFrame(tick);
+})();
+</script>
 </body></html>

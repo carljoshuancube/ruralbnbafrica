@@ -289,9 +289,10 @@
     pv.innerHTML = '<div style="overflow-x:auto"><table class="sc-t"><thead><tr><th>#</th><th>Title</th><th>Goes live</th><th>Picture</th><th>Category</th><th>Check</th></tr></thead><tbody>' + ROWS.map(function (r) {
       return '<tr><td>' + r.n + '</td><td>' + esc(r.title || '') + '<div class="mut" style="font-size:12px">' + esc((r.extract || '').slice(0, 90)) + '</div></td><td>' + (r.when ? r.when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' + hm(r.when) : '–') + '</td><td>' + esc(r.image || '–') + '</td><td>' + esc(r.category || '') + '</td><td>' +
         (r.err.length ? '<span class="sc-no">' + r.err.join('<br>') + '</span>' : r.warn.length ? '<span class="sc-warn">' + r.warn.join('<br>') + '</span>' : '<span class="sc-ok">Ready</span>') + '</td></tr>';
-    }).join('') + '</tbody></table></div><label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="scdr" style="width:auto"> Save as drafts instead of scheduling</label><div class="sc-bar2" id="scbar" style="display:none"><i></i></div><div id="scmsg" class="mut"></div>';
-    act.innerHTML = '<button class="btn" id="scgo"' + (good.length ? '' : ' disabled') + '>Schedule ' + good.length + ' article' + (good.length === 1 ? '' : 's') + '</button><button class="btn ghost" id="scc2">Close</button>';
+    }).join('') + '</tbody></table></div><label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="scdr" style="width:auto"> Save as drafts instead of scheduling</label><div style="margin-top:12px;padding:12px 14px;border:1px solid var(--or);border-radius:10px;color:var(--fg)"><b>3. Nothing is saved yet.</b> Check the list above, then press the orange <b>Save and schedule</b> button below. Rows marked in red are skipped.</div><div class="sc-bar2" id="scbar" style="display:none"><i></i></div><div id="scmsg" class="mut"></div>';
+    act.innerHTML = '<button class="btn" id="scgo"' + (good.length ? '' : ' disabled') + '>' + (($('#scdr') && $('#scdr').checked) ? 'Save ' : 'Save and schedule ') + good.length + ' article' + (good.length === 1 ? '' : 's') + '</button><button class="btn ghost" id="scc2">Close</button>';
     $('#scc2').onclick = function () { if (!BUSY) $('#scov').remove(); };
+    $('#scdr').onchange = function () { $('#scgo').textContent = (this.checked ? 'Save ' : 'Save and schedule ') + good.length + ' article' + (good.length === 1 ? '' : 's') + (this.checked ? ' as drafts' : ''); };
     $('#scgo').onclick = function () { runImport(good); };
   }
   async function runImport(rows) {
@@ -316,7 +317,7 @@
       fill.style.width = Math.round((i + 1) / rows.length * 100) + '%';
     }
     BUSY = false; cache.posts = null; cache.media = null; await load();
-    msg.innerHTML = '<b class="' + (fail.length ? 'sc-warn' : 'sc-ok') + '">' + done + ' ' + (draft ? 'saved as drafts' : 'scheduled') + (fail.length ? ', ' + fail.length + ' failed' : '') + '.</b>' + (fail.length ? '<br>' + fail.map(esc).join('<br>') : '');
+    msg.innerHTML = '<b class="' + (fail.length ? 'sc-warn' : 'sc-ok') + '" style="font-size:18px">&#10003; Saved: ' + done + ' ' + (draft ? 'article' + (done === 1 ? '' : 's') + ' saved as drafts' : 'article' + (done === 1 ? '' : 's') + ' scheduled') + (fail.length ? ', ' + fail.length + ' failed' : '') + '.</b>' + (fail.length ? '<br>' + fail.map(esc).join('<br>') : '');
     $('#scact').innerHTML = '<button class="btn" id="scdn">See the calendar</button>';
     $('#scdn').onclick = function () { $('#scov').remove(); var f = rows.filter(function () { return true; }).map(function (x) { return x.when; }).sort(function (a, b) { return a - b; })[0]; if (f) CUR = f; draw(); };
   }

@@ -1,0 +1,225 @@
+{
+ "signoff": "Signed off by Carl Joshua Ncube for Rural BnB Africa.",
+ "whatsapp": "263774280811",
+ "homes": [
+  {
+   "id": "wind-swept-crown",
+   "name": "The Wind-Swept Crown",
+   "type": "Master bedroom suite",
+   "tag": "Swept-wave roof",
+   "facts": [
+    [
+     "Diameter",
+     "8.4 m"
+    ],
+    [
+     "Floor area",
+     "55.4 m²"
+    ],
+    [
+     "Roof crest",
+     "5.8 m"
+    ],
+    [
+     "Glazing",
+     "13.2 m arc"
+    ]
+   ],
+   "text": [
+    "A circular 8.4 m diameter home (55.4 m² floor area) built with 0.45 m sculpted cob walls, crowned by an asymmetrical swept-wave thatched roof rising from a 2.6 m rear eave to a 5.8 m front crest.",
+    "Half of the curved wall circumference (13.2 m arc) is floor-to-ceiling dark-framed curved glass opening onto a low timber deck and savanna woodland.",
+    "Inside is a monochromatic master bedroom suite in charcoal, ivory, sand and slate, with exposed dark timber rafters, a woven round sisal rug, a low king-sized bed in crisp white linens with African-patterned accent cushions, and two framed African-themed paintings on the curved rear cob wall."
+   ],
+   "images": [
+    [
+     "/uploads/homes/crown-2-daylight.jpg",
+     "Exterior, daylight"
+    ],
+    [
+     "/uploads/homes/crown-4-golden-hour.jpg",
+     "Exterior, golden hour"
+    ],
+    [
+     "/uploads/homes/crown-3-interior.jpg",
+     "Interior, master bedroom"
+    ],
+    [
+     "/uploads/homes/crown-1-elevations.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "butterfly-canopy-loft",
+   "name": "The Butterfly Canopy Loft",
+   "type": "Reading loft",
+   "tag": "Butterfly roof",
+   "facts": [
+    [
+     "Diameter",
+     "8.6 m"
+    ],
+    [
+     "Main floor",
+     "58.1 m²"
+    ],
+    [
+     "Mezzanine",
+     "18 m²"
+    ],
+    [
+     "Wing height",
+     "5.6 m"
+    ]
+   ],
+   "text": [
+    "A round 8.6 m diameter structure (58.1 m² main floor plus an 18 m² curved mezzanine) built from 0.45 m earth-toned cob walls and topped by a dipping butterfly thatch roof that rises to 5.6 m on the left and right wings and slopes down to a 3.4 m central rainwater channel.",
+    "Floor-to-ceiling curved glazing spans 50% of the circumference (13.5 m arc), pulling acacia woodland views straight inside.",
+    "The interior pairs a calm reading loft above a compact living space below, finished in ivory, slate and charcoal linen, woven sisal rugs, timber bookcases and prominent contemporary African artwork."
+   ],
+   "images": [
+    [
+     "/uploads/homes/butterfly-2-exterior.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/butterfly-3-interior.jpg",
+     "Interior, reading loft"
+    ],
+    [
+     "/uploads/homes/butterfly-1-elevations.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "terraced-family-dome",
+   "name": "The Terraced Family Dome",
+   "type": "Family living rondavel",
+   "tag": "Three-tier thatch",
+   "facts": [
+    [
+     "Diameter",
+     "10.2 m"
+    ],
+    [
+     "Apex",
+     "6.4 m"
+    ],
+    [
+     "Cob wall",
+     "0.50 m"
+    ],
+    [
+     "Glazing",
+     "16.0 m arc"
+    ]
+   ],
+   "text": [
+    "A family living rondavel 10.2 m across, with 0.50 m cob walls under a three-tier thatched roof that steps up from a 2.7 m outer eave through 4.0 m and 5.1 m tiers to a 6.4 m apex, finished with a woven pinnacle.",
+    "About half of the front wall (a 16.0 m arc) is glazed and opens onto a wide timber deck, so the whole family can live between the big open room and the bush outside.",
+    "Inside, a round skylight at the crown of the roof lights an open lounge and a long timber dining table, with African portraits on the curved cob wall."
+   ],
+   "images": [
+    [
+     "/uploads/homes/dome-2-exterior.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/dome-3-interior.jpg",
+     "Interior, family lounge"
+    ],
+    [
+     "/uploads/homes/dome-1-elevations.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "pleated-origami-retreat",
+   "name": "The Pleated Origami Retreat",
+   "type": "Creative studio retreat",
+   "tag": "Folded roof",
+   "facts": [
+    [
+     "Diameter",
+     "8.2 m"
+    ],
+    [
+     "Floor area",
+     "52.8 m²"
+    ],
+    [
+     "Roof peak",
+     "5.4 m"
+    ],
+    [
+     "Glazing",
+     "12.9 m arc"
+    ]
+   ],
+   "text": [
+    "A circular 8.2 m diameter eco-home (52.8 m² floor area) resting on thick 0.40 m matte sand cob walls, crowned with a dramatic pleated origami-style thatched roof folded into crisp radial ridges rising from 2.6 m eaves to a 5.4 m faceted peak.",
+    "Roughly 50% of the front wall circumference (12.9 m arc) is seamless black-framed curved glass sliding onto a low stone-edged veranda overlooking golden savanna grass.",
+    "Designed as a creative studio retreat, the interior layers a raw-timber worktable, a built-in cob bench, monochrome woven textiles, matte earth plaster niches and bold African-themed canvases on the curved gallery wall."
+   ],
+   "images": [
+    [
+     "/uploads/homes/origami-2-exterior.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/origami-3-interior.jpg",
+     "Interior, studio"
+    ],
+    [
+     "/uploads/homes/origami-1-elevations.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "crescent-spa-rondavel",
+   "name": "The Crescent Spa Rondavel",
+   "type": "Indoor-outdoor spa bathroom",
+   "tag": "Crescent roof",
+   "facts": [
+    [
+     "Diameter",
+     "7.8 m"
+    ],
+    [
+     "Floor area",
+     "47.8 m²"
+    ],
+    [
+     "Front overhang",
+     "5.1 m"
+    ],
+    [
+     "Cantilever",
+     "1.8 m"
+    ]
+   ],
+   "text": [
+    "A round 7.8 m diameter sanctuary (47.8 m² floor area) formed from 0.45 m curved mud-and-cob walls under a cantilevered crescent thatch roof that juts forward 1.8 m past the glass facade, climbing from a 2.4 m rear wall to a soaring 5.1 m front overhang.",
+    "Curved floor-to-ceiling glazing covers half of the circumference (12.3 m arc) to frame private, filtered-light views of the savanna bush.",
+    "The interior centres on an indoor-outdoor spa bathroom with a freestanding sculpted stone soaking tub, a rain shower niche, a raw timber vanity, slate and ivory towels, woven baskets and framed African-themed paintings."
+   ],
+   "images": [
+    [
+     "/uploads/homes/spa-2-exterior.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/spa-3-interior.jpg",
+     "Interior, spa bathroom"
+    ],
+    [
+     "/uploads/homes/spa-1-elevations.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  }
+ ]
+}

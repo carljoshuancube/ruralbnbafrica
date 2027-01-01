@@ -17,6 +17,14 @@
 .pcfr{background:radial-gradient(120% 90% at 20% 10%,var(--a),var(--b));color:#fff;border:8px solid #f4ecdf;box-shadow:0 14px 30px rgba(0,0,0,.45)}.pcfr .stamp{align-self:flex-end;transform:rotate(6deg);padding:5px;background:#f4ecdf;border-radius:6px}.pcfr .sl{height:34%;width:auto;align-self:center;object-fit:contain;opacity:.92;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}.pcfr h4{margin:4px 0;font-size:1.25rem}.pcfr small{font:600 .68rem var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase}.pcfr em{font-size:.78rem;opacity:.85}
 .pcb{transform:rotateY(180deg);background:#1a140e;border:1px solid rgba(255,168,26,.5)}.pcl p{font-size:.92rem;color:#e6d9c8;margin:12px 0 0;display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}.pcb .row{flex-wrap:wrap;gap:8px 12px}.pcb .btn{text-decoration:none;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.pci,.stp{transition:none}.sopen{animation:none}}
+.hmc .hmb{all:unset;display:block;width:100%;cursor:pointer}.pc .hmph{aspect-ratio:auto;width:100%;position:relative;height:210px;overflow:hidden;background:#150f0a}.hmph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.1s ease,transform 5s ease}.hmph img.on{opacity:1;transform:scale(1)}.hmc .hmb:focus-visible .hmph{outline:2px solid #ffa81a;outline-offset:-3px}.hmt,.hmn{position:absolute;bottom:12px;font:600 .66rem var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:5px 10px;border-radius:99px}.hmt{left:12px}.hmn{right:12px}.hmc{flex:0 0 min(86%,330px)}.hmc p{font-size:.9rem;color:#d8cbbd}
+#hv{position:fixed;inset:0;z-index:400;background:#0b0806;color:#fff;overflow:hidden}.hvbg{position:absolute;inset:-5%;background-size:cover;background-position:center;filter:blur(38px) brightness(.45);transition:background-image .6s}.hvst{position:absolute;inset:0;transition:right .45s cubic-bezier(.2,.7,.2,1),bottom .45s}.hvs{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1s ease;display:grid;place-items:center;padding:64px 0 70px}.hvs.on{opacity:1}.hvs img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+#hv.dr .hvst{right:min(440px,42vw)}.hvtop{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(#000a,transparent);z-index:6;pointer-events:none}.hvtop>*{pointer-events:auto}.hvtop b{display:block;font:400 1.3rem var(--f-display,inherit)}.hvtop small{display:block;color:#d8cbbd;font-size:.78rem}.hvc{display:flex;gap:8px;flex:none}.hvi{all:unset;box-sizing:border-box;cursor:pointer;min-width:44px;height:44px;padding:0 14px;display:grid;place-items:center;border-radius:99px;background:rgba(20,14,9,.78);border:1px solid rgba(255,255,255,.3);font-size:.9rem}.hvi:hover,.hvi[aria-expanded=true]{background:#ffa81a;color:#1a0f02;border-color:#ffa81a}.hvi.x{background:#ffa81a;color:#1a0f02;font-size:1.1rem}.hvi:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hvnav{all:unset;box-sizing:border-box;position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:rgba(20,14,9,.7);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:1.8rem;cursor:pointer;z-index:3}.hvnav.p{left:14px}.hvnav.n{right:14px}#hv.dr .hvnav.n{right:calc(min(440px,42vw) + 14px)}.hvnav:hover{background:#ffa81a;color:#1a0f02}.hvnav:focus-visible{outline:2px solid #fff}
+.hvdots{position:absolute;left:0;bottom:18px;display:flex;justify-content:center;gap:10px;z-index:3;transition:right .45s}.hvdr~.x{display:none}#hv .hvdots{right:0}#hv.dr .hvdots{right:min(440px,42vw)}.hvdots button{all:unset;cursor:pointer;width:34px;height:6px;border-radius:9px;background:rgba(255,255,255,.35)}.hvdots button.on{background:#ffa81a}.hvdots button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hvdr{position:absolute;top:0;right:0;bottom:0;width:min(440px,42vw);background:rgba(16,11,7,.96);border-left:1px solid rgba(255,168,26,.4);transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:4;padding-top:72px}#hv.dr .hvdr{transform:none}.hvsc{height:100%;overflow-y:auto;padding:8px 24px 28px;display:grid;gap:12px;align-content:start}.hvsc h3{font:400 1.8rem var(--f-display,inherit);margin:0}.hvsc p{margin:0;color:#e6d9c8;line-height:1.6}.hvf{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.hvf div{border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:10px 12px}.hvf small{display:block;color:#bfae98;font:600 .64rem var(--f-mono,monospace);letter-spacing:.12em;text-transform:uppercase}.hvf b{font-size:1.05rem}.hvsc .btn{text-decoration:none;text-align:center}
+.hvtop .hvi.wd{order:0}@media (max-width:900px){#hv.dr .hvst{right:0;bottom:min(62vh,520px)}#hv .hvs{padding:64px 0 22px}.hvdr{top:auto;left:0;width:auto;height:min(62vh,520px);border-left:0;border-top:1px solid rgba(255,168,26,.4);transform:translateY(100%);padding-top:0}#hv.dr .hvdr{transform:none}#hv.dr .hvnav.n{right:14px}#hv.dr .hvdots{right:0;bottom:calc(min(62vh,520px) + 10px)}#hv.dr .hvnav{top:30%}.hvtop b{font-size:1.05rem}}
+@media (prefers-reduced-motion:reduce){.hmph img,.hvs,.hvdr,.hvst,.hvbg{transition:none}}
 </style></head><body>
 <script src="/launch.js"></script>
 <title>Rural BnB</title>
@@ -412,10 +420,10 @@ const IDEAS=[
  {n:'Guided walks',c:'$1,500',pb:'6 months',j:3,d:'Trained local guides for sunrise and baobab walks.'}
 ];
 const CAUSES=[
- {n:'Borehole for Mapani Village',goal:12000,got:8420,i:M+'land.jpg',d:'Clean water within a five-minute walk for 240 households.'},
- {n:'School library and solar lights',goal:7500,got:3100,i:M+'host-3.jpg',d:'Books, shelves and lights so children can read after dark.'},
- {n:'Women’s seed bank',goal:5000,got:4180,i:M+'host-2.jpg',d:'Saved local seed shared between farmers each planting season.'},
- {n:'Roof-a-home fund',goal:9000,got:2650,i:M+'rondavel-plan.jpg',d:'A new roof for a family home, built by neighbours.'}
+ {n:'Borehole for Mapani Village',goal:12000,got:0,i:M+'land.jpg',d:'Clean water within a five-minute walk for 240 households.'},
+ {n:'School library and solar lights',goal:7500,got:0,i:M+'host-3.jpg',d:'Books, shelves and lights so children can read after dark.'},
+ {n:'Women’s seed bank',goal:5000,got:0,i:M+'host-2.jpg',d:'Saved local seed shared between farmers each planting season.'},
+ {n:'Roof-a-home fund',goal:9000,got:0,i:M+'rondavel-plan.jpg',d:'A new roof for a family home, built by neighbours.'}
 ];
 const ACTS=[
  {n:'Baobab sunrise walk',p:25,t:'2 hours',i:M+'land.jpg',d:'A guided walk to the old baobabs as the sun comes up.'},
@@ -451,6 +459,7 @@ function supCards(cat,q){
 
 const SECT={
 build:{k:'Build',h:'Build with the village',p:'Plans, interiors, live projects, costs and the people who supply them.',blocks:[
+ ['homes','Thatched homes','A new concept every day.',()=>blk('homes','Thatched homes','A new round thatched home concept every day. Tap one to see every picture full screen and read its story.','<div id="homesHub"><p class="fine">Loading home designs…</p></div>')],
  ['drawings','Architectural drawings',()=>blk('drawings','Architectural drawings','Tap a drawing to enlarge it.',car(DRAW.map(fig)))],
  ['interiors','Interiors','Room concepts using local materials.',()=>blk('interiors','Interiors','Room concepts using local materials.',car(ROOMS.map(r=>fig({i:r.i,t:r.n,s:'Concept'}))))],
  ['projects','Projects','Concepts seeking investment.',()=>blk('projects','Projects','Every project here is a concept seeking investment. Nothing has been built yet, so progress starts at 0%.','<div class="grid">'+PROJ.map(p=>'<article class="card pc"><div class="ph"><img src="'+p.i+'" alt="" loading="lazy"></div><div class="b"><span class="chip '+p.stc+'">'+p.st+'</span><h4>'+p.n+'</h4><p>'+p.d+'</p><div class="kv"><div><small>Where</small><b>'+p.loc+'</b></div><div><small>Investment sought</small><b>'+money(p.bud)+'</b></div><div><small>Progress</small><b class="num" data-n="'+p.pct+'" data-s="%">'+p.pct+'%</b></div></div>'+bar_(p.pct)+'</div></article>').join('')+'</div>')],
@@ -534,8 +543,8 @@ function paintPlans(el){el.innerHTML=planHub();if(PRO)PRO.disconnect();const g=e
  PRO=new ResizeObserver(()=>mason());PRO.observe(g);g.querySelectorAll('.plc').forEach(c=>PRO.observe(c));mason();
  g.querySelectorAll('img').forEach(i=>i.addEventListener('load',mason))}
 addEventListener('resize',()=>mason());
-document.addEventListener('click',e=>{const tg=e.target.closest('[data-tg]');if(!tg||e.target.closest('[data-lr]'))return;const c=tg.closest('.plc');if(!c)return;
- const was=c.classList.contains('open');document.querySelectorAll('.plc.open').forEach(o=>{o.classList.remove('open');const b=o.querySelector('.plt');b.textContent='Open';b.setAttribute('aria-expanded','false')});
+document.addEventListener('click',async e=>{const tg=e.target.closest('[data-tg]');if(!tg||e.target.closest('[data-lr]'))return;const c=tg.closest('.plc');if(!c)return;
+ const was=c.classList.contains('open');if(!was&&!(await gate('p:'+((c.querySelector('h4,h3')||{}).textContent||'')))) return;document.querySelectorAll('.plc.open').forEach(o=>{o.classList.remove('open');const b=o.querySelector('.plt');b.textContent='Open';b.setAttribute('aria-expanded','false')});
  if(!was){c.classList.add('open');const b=c.querySelector('.plt');b.textContent='Close';b.setAttribute('aria-expanded','true');setTimeout(()=>c.scrollIntoView({block:'nearest',behavior:'smooth'}),520)}mason()});
 function planStats(){const a=PLX,tot=a.reduce((s,p)=>s+p.cap,0),r3=a.reduce((s,p)=>s+p.rev[2],0),s=[...a].map(p=>p.pb).sort((x,y)=>x-y),med=s[Math.floor(s.length/2)];
  const t=(n,l,pre,suf,txt)=>'<div class="card stat"><b'+(pre!==null?' data-n="'+n+'"'+(pre?' data-p="'+pre+'"':'')+(suf?' data-s="'+suf+'"':''):'')+'>'+txt+'</b><small>'+l+'</small></div>';
@@ -566,7 +575,7 @@ function stayPic(a){const h=SHUE[a.k]||['#ffa81a','#6b3300'];
 function stayBook(a){return '<a class="btn pri sm" href="'+he(a.w)+'" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>'}
 function stayCard(a){return '<article class="card pc sac">'+stayPic(a)+'<div class="b"><span class="chip">'+he(a.k)+'</span><h4>'+he(a.t)+'</h4><p>'+he(a.d)+'</p><div class="row"><span><b>'+he(a.p)+'</b> <small>/ person</small></span>'+stayBook(a)+'</div></div></article>'}
 function stayFlip(a){const h=SHUE[a.k]||['#ffa81a','#6b3300'];
- return '<div class="pcd" tabindex="0" role="button" aria-label="Turn over '+he(a.t)+'"><div class="pci"><div class="pcf pcfr" style="--a:'+h[0]+';--b:'+h[1]+'"><span class="stamp">'+flagOf(a.c,1)+'</span><img class="sl" src="/media/logo.png" alt=""><div><small>'+he(a.k)+'</small><h4>'+he(a.t)+'</h4><em>'+he(a.c)+' · tap to turn over</em></div></div><div class="pcf pcb"><div class="pcl"><span class="chip">'+flagOf(a.c)+he(a.c)+'</span><p>'+he(a.d)+'</p></div><div class="row"><span><b>'+he(a.p)+'</b> <small>/ person</small></span>'+stayBook(a)+'</div></div></div></div>'}
+ return '<div class="pcd" data-id="'+a.id+'" tabindex="0" role="button" aria-label="Turn over '+he(a.t)+'"><div class="pci"><div class="pcf pcfr" style="--a:'+h[0]+';--b:'+h[1]+'"><span class="stamp">'+flagOf(a.c,1)+'</span><img class="sl" src="/media/logo.png" alt=""><div><small>'+he(a.k)+'</small><h4>'+he(a.t)+'</h4><em>'+he(a.c)+' · tap to turn over</em></div></div><div class="pcf pcb"><div class="pcl"><span class="chip">'+flagOf(a.c)+he(a.c)+'</span><p>'+he(a.d)+'</p></div><div class="row"><span><b>'+he(a.p)+'</b> <small>/ person</small></span>'+stayBook(a)+'</div></div></div></div>'}
 function stayHub(){const all=STAY.map(stayAct),cs=[...new Set(all.map(a=>a.c))],ks=[...new Set(all.map(a=>a.k))],q=STAYF.q.trim().toLowerCase();
  const list=all.filter(a=>(!STAYF.c||a.c===STAYF.c)&&(!STAYF.k||a.k===STAYF.k)&&(!q||(a.t+' '+a.d+' '+a.c).toLowerCase().includes(q)));
  const lows=all.map(a=>+((a.p.match(/\d+/)||[0])[0]));let body='';
@@ -588,10 +597,57 @@ function stayPaint(){const el=document.getElementById('stayHub');if(!el)return;c
 new MutationObserver(()=>{const el=document.getElementById('stayHub');if(el&&!el.dataset.s){el.dataset.s='1';stayPaint()}}).observe(content,{childList:true,subtree:true});
 document.addEventListener('input',e=>{if(e.target.id==='sfq'){STAYF.q=e.target.value;STAYF.n=12;stayPaint()}});
 document.addEventListener('change',e=>{if(e.target.id==='sfc'){STAYF.c=e.target.value;STAYF.n=12;STAYF.o=e.target.value;stayPaint()}});
-document.addEventListener('click',e=>{const k=e.target.closest('[data-sfk]'),v=e.target.closest('[data-sfv]'),o=e.target.closest('[data-sfo]'),fl=e.target.closest('.pcd');
- if(k){STAYF.k=k.dataset.sfk;STAYF.n=12;stayPaint()}else if(v){STAYF.v=v.dataset.sfv;stayPaint()}else if(o){STAYF.o=STAYF.o===o.dataset.sfo?'':o.dataset.sfo;stayPaint()}
- else if(e.target.closest('[data-sfmore]')){STAYF.n+=12;stayPaint()}else if(fl&&!e.target.closest('a')){fl.classList.toggle('turn')}});
+document.addEventListener('click',async e=>{const k=e.target.closest('[data-sfk]'),v=e.target.closest('[data-sfv]'),o=e.target.closest('[data-sfo]'),fl=e.target.closest('.pcd');
+ if(k){STAYF.k=k.dataset.sfk;STAYF.n=12;stayPaint()}else if(v){STAYF.v=v.dataset.sfv;stayPaint()}else if(o){if(STAYF.o===o.dataset.sfo){STAYF.o='';stayPaint()}else if(await gate('c:'+o.dataset.sfo)){STAYF.o=o.dataset.sfo;stayPaint()}}
+ else if(e.target.closest('[data-sfmore]')){STAYF.n+=12;stayPaint()}else if(fl&&!e.target.closest('a')){if(fl.classList.contains('turn')||await gate('f:'+fl.dataset.id))fl.classList.toggle('turn')}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('pcd')){e.preventDefault();e.target.classList.toggle('turn')}});
+
+/* PAYWALL: guests and trial members can open only a few items before the plans appear */
+const GATE={guest:3,trial:6};
+async function gate(id){let a;try{a=await RuralAuth.access()}catch(e){a={signed_in:false,level:0}}
+ if(a&&(a.admin||(a.signed_in&&a.status==='active')))return true;
+ const lim=a&&a.signed_in&&a.status==='trial'?GATE.trial:GATE.guest;let seen=[];
+ try{seen=JSON.parse(localStorage.getItem('rb-seen')||'[]')}catch(e){}
+ if(seen.includes(id))return true;
+ if(seen.length>=lim){const trial=a&&a.signed_in&&a.status==='trial';
+  if(window.RuralTour&&RuralTour.plans)RuralTour.plans({h:trial?'Your free trial has reached its limit':'Keep exploring with a free trial',p:trial?'Your trial lets you open '+lim+' items. Choose a plan to keep going and open everything.':'You have opened '+lim+' items as a guest. Start a free 7-day trial to open everything on the site.'});
+  else toast('Choose a plan to keep exploring');
+  return false}
+ seen.push(id);try{localStorage.setItem('rb-seen',JSON.stringify(seen))}catch(e){}return true}
+
+/* BUILD: thatched home designs, a shuffling carousel with a full-screen slideshow */
+let HOMES=null;
+async function loadHomes(el){el.dataset.s='loading';
+ try{const r=await fetch('/homes/homes.json');if(!r.ok)throw 0;HOMES=await r.json();
+  el.innerHTML=car(HOMES.homes.map((h,i)=>'<article class="card pc hmc" data-hm="'+i+'"><button type="button" class="hmb" data-hopen="'+i+'" aria-label="Open '+he(h.name)+'"><div class="ph hmph">'+h.images.map((m,k)=>'<img src="'+he(m[0])+'" alt="'+(k?'':he(h.name))+'" loading="'+(i<2?'eager':'lazy')+'" class="'+(k?'':'on')+'">').join('')+'<span class="hmt">'+he(h.tag)+'</span><span class="hmn">'+h.images.length+' views</span></div></button><div class="b"><span class="chip">'+he(h.type)+'</span><h4>'+he(h.name)+'</h4><p>'+he(h.text[0].split('. ')[0].replace(/\.$/,''))+'.</p><div class="row"><span class="fine">Daily thatched home</span><button class="btn pri sm" type="button" data-hopen="'+i+'">Open</button></div></div></article>'));
+  el.dataset.s='ready'}
+ catch(e){console.error('homes',e);el.dataset.s='error';el.innerHTML='<p class="fine">The home designs could not be loaded. Please refresh the page.</p>'}}
+new MutationObserver(()=>{const el=document.getElementById('homesHub');if(el&&!el.dataset.s)loadHomes(el)}).observe(content,{childList:true,subtree:true});
+setInterval(()=>{if(document.hidden||RM)return;document.querySelectorAll('.hmph').forEach((p,n)=>{const im=p.querySelectorAll('img');if(im.length<2)return;if(p.matches(':hover'))return;
+ const tick=(+p.dataset.t||0)+1;p.dataset.t=tick;if((tick+n)%3)return;let c=[...im].findIndex(x=>x.classList.contains('on'));let nx=(c+1)%im.length;im[c].classList.remove('on');im[nx].classList.add('on')})},1100);
+let HV=null;
+function hvOpen(i){const h=HOMES&&HOMES.homes[i];if(!h)return;hvClose(true);
+ const wide=innerWidth>900,o=document.createElement('div');o.id='hv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',h.name);o.className=wide?'dr':'';
+ o.innerHTML='<div class="hvbg"></div><div class="hvst">'+h.images.map((m,k)=>'<figure class="hvs'+(k?'':' on')+'"><img src="'+he(m[0])+'" alt="'+he(h.name+' - '+m[1])+'"></figure>').join('')+'</div>'+
+ '<header class="hvtop"><div><b>'+he(h.name)+'</b><small id="hvcap"></small></div><div class="hvc"><button type="button" data-hv="play" aria-label="Pause slideshow" aria-pressed="true" class="hvi">❚❚</button><button type="button" data-hv="story" class="hvi wd" aria-expanded="'+wide+'">Story</button><button type="button" data-hv="close" class="hvi x" aria-label="Exit full screen">✕</button></div></header>'+
+ '<button type="button" class="hvnav p" data-hv="prev" aria-label="Previous picture">‹</button><button type="button" class="hvnav n" data-hv="next" aria-label="Next picture">›</button>'+
+ '<div class="hvdots">'+h.images.map((m,k)=>'<button type="button" data-hv="go" data-k="'+k+'" aria-label="'+he(m[1])+'"'+(k?'':' class="on"')+'></button>').join('')+'</div>'+
+ '<aside class="hvdr" aria-label="About '+he(h.name)+'"><div class="hvsc"><span class="chip">'+he(h.type)+'</span><h3>'+he(h.name)+'</h3><p class="fine">Rural BnB Africa · Daily thatched home concept</p><div class="hvf">'+h.facts.map(f=>'<div><small>'+he(f[0])+'</small><b>'+he(f[1])+'</b></div>').join('')+'</div>'+h.text.map(x=>'<p>'+he(x)+'</p>').join('')+'<p class="fine">'+he(HOMES.signoff)+'</p><a class="btn pri" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+he(HOMES.whatsapp)+'?text='+encodeURIComponent('SUBSCRIBE')+'">WhatsApp SUBSCRIBE for daily homes</a></div></aside>';
+ document.body.appendChild(o);document.body.style.overflow='hidden';
+ HV={o,h,k:0,play:true,timer:null,last:document.activeElement};hvShow(0);hvTimer();o.querySelector('.x').focus();
+ let sx=null;o.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});o.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)hvStep(d<0?1:-1)});
+ if(!RM)o.animate([{opacity:0},{opacity:1}],{duration:260})}
+function hvShow(k){if(!HV)return;const n=HV.h.images.length;HV.k=(k+n)%n;HV.o.querySelectorAll('.hvs').forEach((f,j)=>f.classList.toggle('on',j===HV.k));HV.o.querySelectorAll('.hvdots button').forEach((b,j)=>b.classList.toggle('on',j===HV.k));
+ HV.o.querySelector('.hvbg').style.backgroundImage='url("'+HV.h.images[HV.k][0]+'")';HV.o.querySelector('#hvcap').textContent=HV.h.images[HV.k][1]+' · '+(HV.k+1)+' of '+n}
+function hvStep(d){hvShow(HV.k+d);hvTimer()}
+function hvTimer(){if(!HV)return;clearInterval(HV.timer);if(HV.play&&!RM)HV.timer=setInterval(()=>hvShow(HV.k+1),4500)}
+function hvClose(quiet){if(!HV)return;clearInterval(HV.timer);HV.o.remove();document.body.style.overflow='';const l=HV.last;HV=null;if(!quiet&&l&&l.focus)l.focus()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-hopen]');if(b){const i=+b.dataset.hopen,h=HOMES&&HOMES.homes[i];if(h&&await gate('h:'+h.id))hvOpen(i);return}
+ const v=e.target.closest('[data-hv]');if(!v||!HV)return;const a=v.dataset.hv;
+ if(a==='close')hvClose();else if(a==='next')hvStep(1);else if(a==='prev')hvStep(-1);else if(a==='go'){hvShow(+v.dataset.k);hvTimer()}
+ else if(a==='play'){HV.play=!HV.play;v.textContent=HV.play?'❚❚':'▶';v.setAttribute('aria-pressed',HV.play);v.setAttribute('aria-label',HV.play?'Pause slideshow':'Play slideshow');hvTimer()}
+ else if(a==='story'){const on=HV.o.classList.toggle('dr');v.setAttribute('aria-expanded',on)}});
+document.addEventListener('keydown',e=>{if(!HV)return;if(e.key==='Escape'){e.stopPropagation();hvClose()}else if(e.key==='ArrowRight')hvStep(1);else if(e.key==='ArrowLeft')hvStep(-1)},true);
 /* LIVE LISTINGS: Rural BnB listings from the database, under Stay */
 let LLQ='',LLN=24;
 function paintList(el){const all=Object.values(LIVE).filter(a=>a.list).sort((x,y)=>x.title.localeCompare(y.title));
@@ -611,7 +667,7 @@ async function loadList(el){el.dataset.s='loading';
 new MutationObserver(()=>{const el=document.getElementById('liveList');if(el&&!el.dataset.s)loadList(el)}).observe(content,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-llmore]');if(b){LLN+=24;paintList(document.getElementById('liveList'))}});
 const lockHtml=(rp)=>{const msg=rp.reason==='vip'?'Business plans are for the VIP Club.':'This article is for members.';return '<div class="lockbox" style="border:1px solid rgba(255,168,26,.6);border-radius:16px;padding:20px;margin:18px 0;display:grid;gap:12px;background:rgba(255,168,26,.07)"><b>'+msg+'</b><span style="color:#cbbfae">Start a free 7-day trial to read it. Articles marked Free are open to everyone.</span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/plans/" style="text-decoration:none">Start free 7-day trial</a>'+(rp.reason==='signin'?'<a class="btn ghost" href="/members/?next=plans" style="text-decoration:none">Sign in</a>':'')+'</span></div>'};
-async function readLive(id){const a=LIVE[id];overlay('<article class="modal glass"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><p class="fine">Opening…</p></article>');
+async function readLive(id){const a=LIVE[id];if(!(a&&a.free)&&!(await gate('a:'+id)))return;overlay('<article class="modal glass"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><p class="fine">Opening…</p></article>');
  try{const rp=await RuralAuth.rpc('read_post',{p_id:id});const p={title:rp.title||a.title,body_html:rp.body_html};a.body=p.body_html||'';
   overlay('<article class="modal glass lbody"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button>'+(a.img?'<img src="'+he(a.img)+'" alt="" onerror="this.remove()">':'')+'<span class="chip">'+he(a.cat)+' · '+he(fdate(a.date))+'</span><h2>'+he(p.title)+'</h2><div class="abody">'+(rp.locked?'<p>'+he(a.excerpt?ptext(a.excerpt):'')+'</p>'+lockHtml(rp):p.body_html?cleanHtml(p.body_html):'<p>'+he(a.excerpt||'More details coming soon.')+'</p>')+'</div><div class="row"><button class="btn" type="button" data-sharelive="'+id+'">Create share card</button></div></article>')}
  catch(e){overlay('<article class="modal glass"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><p>Sorry, this article could not be opened. Please try again.</p></article>')}}

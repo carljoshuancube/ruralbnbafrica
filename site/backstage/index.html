@@ -97,9 +97,9 @@ async function start(claim){try{await getJwt();if(!JWT){$('#lerr').textContent='
  $('#login').style.display='none';$('#app').style.display='grid';try{localStorage.setItem('rb-admin','1')}catch(e){}$('#who').textContent=$('#em').value||'Admin';nav();show()}catch(e){$('#lerr').textContent=e.message}}
 $('#go').onclick=()=>sign('in');$('#mk').onclick=()=>sign('up');
 $('#out').onclick=async()=>{try{localStorage.removeItem('rb-admin')}catch(e){}await authFetch('/sign-out',{method:'POST',body:'{}'});sessionStorage.clear();location.reload()};
-const TABS=[['me','My dashboard'],['dashboard','Dashboard'],['members','Members'],['articles','Articles'],['schedule','Schedule'],['listings','Listings'],['subs','Subscriptions'],['images','Images'],['categories','Member categories']];
+const TABS=[['me','My dashboard'],['dashboard','Dashboard'],['members','Members'],['email','Email members'],['articles','Articles'],['schedule','Schedule'],['listings','Listings'],['subs','Subscriptions'],['images','Images'],['categories','Member categories']];
 function nav(){$('#nav').innerHTML=TABS.map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-k="${k}">${l}</button>`).join('');document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.k;sel=null;nav();show()})}
-const show=()=>({subs:subs,me:myDash,dashboard:dash,members:members,articles:()=>articles(),schedule:()=>schedule(),listings:()=>articles('L'),images:images,categories:cats}[tab])().catch(e=>{$('#edit').innerHTML='<p class="err">'+esc(e.message)+'</p>'});
+const show=()=>({subs:subs,me:myDash,dashboard:dash,members:members,email:()=>mailer(),articles:()=>articles(),schedule:()=>schedule(),listings:()=>articles('L'),images:images,categories:cats}[tab])().catch(e=>{$('#edit').innerHTML='<p class="err">'+esc(e.message)+'</p>'});
 function toolbar(ph,add){return `<div class="tools"><input id="srch" placeholder="${ph}" style="flex:1;min-width:120px">${add?`<button class="btn" id="add">+ Add</button>`:''}</div>`}
 
 /* DASHBOARD */
@@ -243,4 +243,4 @@ async function cats(){const [c,b,cb]=await Promise.all([q('member_categories','s
  $('#edit').innerHTML=`<h1>Categories and benefits</h1><p class="mut">For now every category gets every benefit. Tick or untick to change that.</p>`+c.map(x=>`<h3>${esc(x.name)} <span class="mut" style="font-size:13px">· ${cnt.filter(u=>u.category_id===x.id).length} members</span></h3><div class="chips">${b.map(y=>`<label><input type="checkbox" class="bc" data-c="${x.id}" data-b="${y.id}" ${cb.some(z=>z.category_id===x.id&&z.benefit_id===y.id)?'checked':''}>${esc(y.name)}</label>`).join('')}</div>`).join('');
  document.querySelectorAll('.bc').forEach(i=>i.onchange=async()=>{try{if(i.checked)await api('/category_benefits',{method:'POST',body:JSON.stringify({category_id:+i.dataset.c,benefit_id:+i.dataset.b}),headers:{Prefer:'resolution=ignore-duplicates'}});else await api(`/category_benefits?category_id=eq.${i.dataset.c}&benefit_id=eq.${i.dataset.b}`,{method:'DELETE'});toast('Saved')}catch(e){toast(e.message);i.checked=!i.checked}})}
 (async()=>{try{const r=await authFetch('/get-session');if(r.ok){const j=await r.json().catch(()=>null);if(j&&j.user){$('#em').value=j.user.email||'';await start(false)}}}catch(e){}})();
-</script><script src="schedule.js"></script></body></html>
+</script><script src="schedule.js"></script><script src="email.js"></script></body></html>

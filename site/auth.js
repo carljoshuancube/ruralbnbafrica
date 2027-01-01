@@ -17,5 +17,6 @@
  function rpc(name,args){return call('/rpc/'+name,{method:'POST',body:JSON.stringify(args||{})}).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}if(!r.ok)throw new Error((j&&j.message||'Request failed ('+r.status+')').replace(/^.*?:\s*/,''));return j})})}
  function access(force){if(acc&&!force)return acc;acc=rpc('my_access').catch(function(){return {signed_in:false,level:0}});return acc}
  function pub(path){return visitor().then(function(t){var h={Accept:'application/json'};if(t)h.Authorization='Bearer '+t;return fetch(API+path,{headers:h})}).then(function(r){if(!r.ok)throw new Error('Could not load ('+r.status+')');return r.json()})}
- window.RuralAuth={pub:pub,af:af,tok:tok,get:get,rpc:rpc,access:access,API:API,AUTH:AUTH};
+ function reset(){userJwt=null;userTried=false;acc=null}
+ window.RuralAuth={reset:reset,pub:pub,af:af,tok:tok,get:get,rpc:rpc,access:access,API:API,AUTH:AUTH};
 })();

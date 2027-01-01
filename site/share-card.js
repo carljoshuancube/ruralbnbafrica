@@ -26,7 +26,7 @@
     var s = Math.max(w / img.width, h / img.height), dw = img.width * s, dh = img.height * s;
     ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); ctx.restore();
   }
-  var BODY = 'Full article available for subscribed users on Rural BnB Africa. WhatsApp \u201CSUBSCRIBE\u201D to +263774280811 (the admin) to join.';
+  var BODY = 'Full article available for subscribed users on Rural BnB Africa. WhatsApp \u201CSUBSCRIBE\u201D to +263774280811 to the admin to join.';
   async function build(o) {
     try { await Promise.all([document.fonts.load('400 80px "Instrument Serif"'), document.fonts.load('500 36px "DM Sans"')]); } catch (e) {}
     var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
@@ -34,7 +34,7 @@
     x.fillStyle = '#0a0806'; x.fillRect(0, 0, W, H);
     var srcs = (o.images && o.images.length ? o.images : (o.image ? [o.image] : [])).filter(Boolean).slice(0, 4);
     var imgs = (await Promise.all(srcs.map(function (u) { return load(proxied(u)); }))).filter(Boolean);
-    if (!imgs.length) { var fb = await load('/media/lodge.jpg'); if (fb) imgs = [fb]; }
+    if (!imgs.length) { var fb = await load('/media/placeholder.jpg'); if (fb) imgs = [fb]; }
     var n = imgs.length, G = 6;
     if (n === 1) cover(x, imgs[0], 0, 0, W, H);
     else if (n === 2) { cover(x, imgs[0], 0, 0, W, H / 2 - G / 2); cover(x, imgs[1], 0, H / 2 + G / 2, W, H / 2 - G / 2); }
@@ -55,7 +55,10 @@
     size += 6; x.font = '400 ' + size + 'px ' + serif;
     lines.forEach(function (l) { y += size * 1.08; x.fillText(l, 64, y); });
     y += 80; x.fillStyle = '#e4d8c6'; x.font = '400 42px ' + sans;
-    wrap(x, BODY, W - 128, 6).forEach(function (l, i) { x.fillText(l, 64, y + i * 62); });
+    var body = plain(o.text);
+    if (body) { wrap(x, body, W - 128, 3).forEach(function (l) { x.fillText(l, 64, y); y += 58; }); y += 22; }
+    x.fillStyle = body ? '#ffc233' : '#e4d8c6';
+    wrap(x, BODY, W - 128, 5).forEach(function (l) { x.fillText(l, 64, y); y += 58; });
     x.fillStyle = '#ffa81a'; x.fillRect(64, H - 140, 120, 6);
     x.fillStyle = '#b9ab99'; x.font = '400 34px ' + sans; x.fillText(SITE, 64, H - 70);
     return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error('Could not make the picture')); }, 'image/jpeg', 0.92); });

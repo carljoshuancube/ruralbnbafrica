@@ -3,6 +3,446 @@
  "whatsapp": "263774280811",
  "homes": [
   {
+   "id": "double-decker-baobab-tower",
+   "name": "The Double-Decker Baobab Tower",
+   "type": "Stacked two-storey tower",
+   "tag": "8.6 m thatch apex",
+   "date": "2027-01-02",
+   "facts": [
+    [
+     "Base diameter",
+     "7.8 m"
+    ],
+    [
+     "Floor area",
+     "81.8 m² (2 levels)"
+    ],
+    [
+     "Roof apex",
+     "8.6 m"
+    ],
+    [
+     "Glazing",
+     "50% curved"
+    ]
+   ],
+   "text": [
+    "A two-storey stacked circular tower with a 7.8 m base diameter (47.8 m² ground floor plus 34.0 m² upper floor) wrapped in 0.50 m cob base walls and rising to an 8.6 m conical golden thatch apex.",
+    "A cantilevered wrap-around timber balcony rings the upper bedroom suite for treetop savanna views. Curved dark-framed floor-to-ceiling glazing covers 50% of the front circumference on both levels.",
+    "Inside, the soaring conical thatch ceiling frames crisp white bed linens, continental and African-patterned cushions, a round woven sisal rug, and framed contemporary African-themed paintings on curved ivory cob walls."
+   ],
+   "images": [
+    [
+     "/uploads/homes/double-2-exterior.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/double-3-interior.jpg",
+     "Interior"
+    ],
+    [
+     "/uploads/homes/double-1-architectural.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "quartered-sun-pie-rondavel",
+   "name": "The Quartered Sun-Pie Rondavel",
+   "type": "Four-zone pie-plan home",
+   "tag": "Central hearth & skylight",
+   "date": "2027-01-02",
+   "facts": [
+    [
+     "Diameter",
+     "11.0 m"
+    ],
+    [
+     "Floor area",
+     "95.0 m²"
+    ],
+    [
+     "Zones",
+     "4 pie slices"
+    ],
+    [
+     "Glazing",
+     "50% curved"
+    ]
+   ],
+   "text": [
+    "An expansive 11.0 m diameter circular home (95.0 m² floor area) encased in 0.45 m sculpted cob walls under a sweeping golden thatch roof capped with a glazed central oculus skylight.",
+    "Inside, curved cob partition fins radiate outward from a sculpted central hearth to divide the footprint into four pie-slice zones: living room, kitchen, master bedroom and spa bathroom. Half of the front circumference is dark-framed floor-to-ceiling glass opening onto savanna woodland.",
+    "Monochromatic charcoal, ivory and sand furnishings layer with woven sisal textures and framed African-themed paintings on the curved fins."
+   ],
+   "images": [
+    [
+     "/uploads/homes/quartered-2-exterior.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/quartered-3-interior.jpg",
+     "Interior"
+    ],
+    [
+     "/uploads/homes/quartered-1-architectural.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "split-level-savanna-step",
+   "name": "The Split-Level Savanna Step",
+   "type": "Split-level rondavel",
+   "tag": "Stepped dual-height roof",
+   "date": "2027-01-02",
+   "facts": [
+    [
+     "Diameter",
+     "9.6 m"
+    ],
+    [
+     "Floor area",
+     "72.4 m² + 28 m² mezzanine"
+    ],
+    [
+     "Roof apex",
+     "6.8 m"
+    ],
+    [
+     "Glazing",
+     "50% curved"
+    ]
+   ],
+   "text": [
+    "A circular 9.6 m diameter stepped rondavel (72.4 m² ground floor plus 28.0 m² half-level split mezzanine) hugged into a gentle rocky savanna slope.",
+    "Thick 0.45 m cob walls support a dual-height cascading golden thatch roof rising from 2.6 m eaves to a 6.8 m apex. Floor-to-ceiling curved dark-framed glazing covers 50% of the front circumference overlooking a stone-and-timber terrace.",
+    "Three broad raw-timber steps climb from the monochromatic charcoal-and-ivory lower lounge to a curved dining and study mezzanine adorned with woven sisal rugs and large framed African-themed paintings."
+   ],
+   "images": [
+    [
+     "/uploads/homes/split-2-exterior.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/split-3-interior.jpg",
+     "Interior"
+    ],
+    [
+     "/uploads/homes/split-1-architectural.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "three-petal-family-kraal",
+   "name": "The Three-Petal Family Kraal",
+   "type": "Cloverleaf family cluster",
+   "tag": "Three conjoined huts",
+   "date": "2027-01-02",
+   "facts": [
+    [
+     "Pods",
+     "3 × 6.8 m"
+    ],
+    [
+     "Floor area",
+     "108.9 m²"
+    ],
+    [
+     "Roof apex",
+     "4.2 m"
+    ],
+    [
+     "Centre",
+     "Sunken courtyard"
+    ]
+   ],
+   "text": [
+    "Three conjoined circular huts of 6.8 m diameter each (108.9 m² total floor area) arranged in a cloverleaf around a central sunken stone courtyard.",
+    "Sculpted 0.45 m cob walls and overlapping conical golden thatch roofs link two private bedroom pods to a central communal lounge and dining pod via curved sand-plaster arch corridors. Half of the communal pod’s curved front wall is dark-framed floor-to-ceiling glass opening to savanna woodland.",
+    "Interiors feature a monochromatic charcoal-and-ivory modular sofa with African-patterned cushions, woven sisal rugs, a raw-timber dining table, and prominent framed African-themed paintings."
+   ],
+   "images": [
+    [
+     "/uploads/homes/three-2-exterior.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/three-3-interior.jpg",
+     "Interior"
+    ],
+    [
+     "/uploads/homes/three-1-architectural.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "kopje-stack-trio",
+   "name": "The Kopje Stack Trio",
+   "type": "Multi-level hillside cluster",
+   "tag": "Three huts up a hillside",
+   "date": "2027-01-02",
+   "facts": [
+    [
+     "Pods",
+     "7.4 / 6.8 / 6.4 m"
+    ],
+    [
+     "Levels",
+     "0.0 / +1.4 / +2.8 m"
+    ],
+    [
+     "Setting",
+     "Rocky savanna kopje"
+    ],
+    [
+     "Glazing",
+     "50% curved"
+    ]
+   ],
+   "text": [
+    "The Kopje Stack Trio steps three overlapping round thatched huts vertically up a gentle rocky savanna hillside: a lower 7.4 m lounge and kitchen at 0.0 m, a middle 6.8 m study at +1.4 m, and an upper 6.4 m master suite at +2.8 m.",
+    "Sheltered curved stone-and-timber staircases connect the three cob-walled levels, while each circular pod features 50% curved front glazing framing layered views over acacia woodland and granite boulders.",
+    "Inside, monochromatic charcoal, ivory, sand and off-white finishes meet raw timber, woven natural textiles, matte earth plaster, crisp white bed linens with African-patterned accent cushions in the master suite, and prominent African-themed paintings."
+   ],
+   "images": [
+    [
+     "/uploads/homes/kopje-2-exterior.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/kopje-3-interior.jpg",
+     "Interior"
+    ],
+    [
+     "/uploads/homes/kopje-1-architectural.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "twin-pod-courtyard-cluster",
+   "name": "The Twin-Pod Courtyard Cluster",
+   "type": "Conjoined two-pod cluster",
+   "tag": "Firepit courtyard",
+   "date": "2027-01-02",
+   "facts": [
+    [
+     "Pods",
+     "2 × 7.2 m"
+    ],
+    [
+     "Floor area",
+     "81.4 m²"
+    ],
+    [
+     "Breezeway",
+     "3.6 m"
+    ],
+    [
+     "Glazing",
+     "50% per pod"
+    ]
+   ],
+   "text": [
+    "Two conjoined circular pods, each 7.2 m in diameter (81.4 m² combined floor area), built with 0.45 m sculpted cob walls and sweeping golden thatch roofs.",
+    "A 3.6 m covered glass-and-timber breezeway links the master bedroom pod to the open-plan lounge and kitchen pod around a sheltered stone firepit courtyard. Floor-to-ceiling curved glazing covers 50% of each pod’s front circumference, opening onto timber decks and acacia savanna woodland.",
+    "Interiors pair monochromatic charcoal, ivory and sand linens with African-patterned cushions, woven sisal rugs, exposed rafters and framed African-themed paintings."
+   ],
+   "images": [
+    [
+     "/uploads/homes/twin-pod-courtyard-cluster-2.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/twin-pod-courtyard-cluster-3.jpg",
+     "Interior"
+    ],
+    [
+     "/uploads/homes/twin-pod-courtyard-cluster-1.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "sunken-pit-loft-dome",
+   "name": "The Sunken Pit & Loft Dome",
+   "type": "Dome with hanging loft",
+   "tag": "Sunken conversation pit",
+   "date": "2027-01-02",
+   "facts": [
+    [
+     "Diameter",
+     "10.0 m"
+    ],
+    [
+     "Floor area",
+     "78.5 m² + 22 m² loft"
+    ],
+    [
+     "Roof apex",
+     "7.2 m"
+    ],
+    [
+     "Glazing",
+     "50% curved"
+    ]
+   ],
+   "text": [
+    "The Sunken Pit & Loft Dome rises from a circular 10.0 m diameter footprint with a 78.5 m² main floor and a 22 m² hanging sleeping loft beneath a soaring vaulted thatch roof peaking at 7.2 m.",
+    "Built from 0.45 m thick cob walls, the dome opens through 50% curved front glazing onto tall grasses and filtered acacia light. A sculpted sunken curved conversation pit hugs the glazed front arc, backed by a curved cob kitchen wall and vertical loft access above.",
+    "Monochromatic finishes in charcoal, ivory, sand and matte earth plaster meet raw timber, woven natural fibres, layered white loft linens with African-patterned accent cushions, and prominent African-themed paintings."
+   ],
+   "images": [
+    [
+     "/uploads/homes/sunken-2-exterior.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/sunken-3-interior.jpg",
+     "Interior"
+    ],
+    [
+     "/uploads/homes/sunken-1-architectural.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "bridge-linked-canopy-twins",
+   "name": "The Bridge-Linked Canopy Twins",
+   "type": "Elevated bridge-linked pair",
+   "tag": "4.5 m timber skybridge",
+   "date": "2027-01-02",
+   "facts": [
+    [
+     "Lounge pod",
+     "7.0 m · 38.5 m²"
+    ],
+    [
+     "Bedroom pod",
+     "6.6 m · 34.2 m²"
+    ],
+    [
+     "Skybridge",
+     "4.5 m raw timber"
+    ],
+    [
+     "Deck height",
+     "+3.2 m"
+    ]
+   ],
+   "text": [
+    "Two staggered circular thatched pods weaving among mature acacia trees: a grounded 7.0 m diameter lounge pod (38.5 m²) and an elevated 6.6 m diameter stilt-deck bedroom pod (34.2 m²), linked by a 4.5 m elevated raw-timber skybridge.",
+    "Thick cob walls and sweeping conical golden thatch roofs shelter each pod, while curved dark-framed glazing covers 50% of both front circumferences.",
+    "The elevated bedroom pairs crisp white linens with continental and African-patterned cushions, a woven sisal rug, exposed rafters and framed African-themed paintings facing the treetops."
+   ],
+   "images": [
+    [
+     "/uploads/homes/bridge-2-exterior.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/bridge-3-interior.jpg",
+     "Interior, elevated bedroom"
+    ],
+    [
+     "/uploads/homes/bridge-1-architectural.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "five-hut-village-star",
+   "name": "The Five-Hut Village Star",
+   "type": "Five-hut radial cluster",
+   "tag": "Central dome + 4 pods",
+   "date": "2027-01-02",
+   "facts": [
+    [
+     "Central dome",
+     "9.0 m · 63.6 m²"
+    ],
+    [
+     "Pods",
+     "4 × 5.4 m · 22.9 m²"
+    ],
+    [
+     "Total",
+     "155.2 m²"
+    ],
+    [
+     "Links",
+     "Thatch & glass cloisters"
+    ]
+   ],
+   "text": [
+    "The Five-Hut Village Star arranges a central 9.0 m diameter communal lounge dome (63.6 m²) with four radiating 5.4 m satellite sleeping pods (22.9 m² each), creating a combined 155.2 m² family or group retreat nestled in African savanna woodlands.",
+    "Short shaded thatch-and-glass cloister walkways link every pod to the central hub, giving guests private sleeping quarters while keeping shared living moments close at hand. Curved front glazing covers 50% of the central dome’s circumference.",
+    "Inside, a calm monochromatic base of charcoal, ivory and sand pairs with raw timber, woven natural textures, matte earth plaster and prominent African-themed paintings on the curved walls."
+   ],
+   "images": [
+    [
+     "/uploads/homes/five-2-exterior.jpg",
+     "Exterior, aerial"
+    ],
+    [
+     "/uploads/homes/five-3-interior.jpg",
+     "Interior, central lounge"
+    ],
+    [
+     "/uploads/homes/five-1-architectural.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "half-moon-cloister-suite",
+   "name": "The Half-Moon Cloister Suite",
+   "type": "Conjoined arc suite",
+   "tag": "Serpentine thatch roof",
+   "date": "2027-01-02",
+   "facts": [
+    [
+     "Floor area",
+     "102 m²"
+    ],
+    [
+     "Bays",
+     "3 nested circles"
+    ],
+    [
+     "Outdoors",
+     "Deck & stone plunge pool"
+    ],
+    [
+     "Glazing",
+     "50% inner arc"
+    ]
+   ],
+   "text": [
+    "The Half-Moon Cloister Suite curves into an elongated C-shaped arc wrapping three nested circular bays across 102 m² of total floor area beneath one continuous sweeping serpentine thatch roof.",
+    "Two flanking bedroom bays frame a central open-plan lounge and kitchen, with curved cob walls and 50% curved front glazing running along the inner arc. Step outside onto a sheltered timber deck and natural stone plunge pool framed by mopane and acacia trees.",
+    "Inside, a monochromatic palette of slate, off-white, ivory and sand is softened with woven textiles, raw timber, matte earth plaster, white bed linens with African-patterned accent cushions, and prominent African-themed paintings."
+   ],
+   "images": [
+    [
+     "/uploads/homes/half-2-exterior.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/half-3-interior.jpg",
+     "Interior"
+    ],
+    [
+     "/uploads/homes/half-1-architectural.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
    "id": "wind-swept-crown",
    "name": "The Wind-Swept Crown",
    "type": "Master bedroom suite",
@@ -47,7 +487,8 @@
      "/uploads/homes/crown-1-elevations.jpg",
      "Architectural elevations"
     ]
-   ]
+   ],
+   "date": "2027-01-01"
   },
   {
    "id": "butterfly-canopy-loft",
@@ -90,7 +531,8 @@
      "/uploads/homes/butterfly-1-elevations.jpg",
      "Architectural elevations"
     ]
-   ]
+   ],
+   "date": "2027-01-01"
   },
   {
    "id": "terraced-family-dome",
@@ -133,7 +575,8 @@
      "/uploads/homes/dome-1-elevations.jpg",
      "Architectural elevations"
     ]
-   ]
+   ],
+   "date": "2027-01-01"
   },
   {
    "id": "pleated-origami-retreat",
@@ -176,7 +619,8 @@
      "/uploads/homes/origami-1-elevations.jpg",
      "Architectural elevations"
     ]
-   ]
+   ],
+   "date": "2027-01-01"
   },
   {
    "id": "crescent-spa-rondavel",
@@ -217,6 +661,99 @@
     ],
     [
      "/uploads/homes/spa-1-elevations.jpg",
+     "Architectural elevations"
+    ]
+   ],
+   "date": "2027-01-01"
+  },
+  {
+   "id": "spiral-shell-kitchen",
+   "name": "The Spiral-Shell Kitchen",
+   "type": "Open-plan kitchen & dining",
+   "tag": "Spiral thatch roof",
+   "date": "2027-01-01",
+   "facts": [
+    [
+     "Diameter",
+     "9.0 m"
+    ],
+    [
+     "Floor area",
+     "63.6 m²"
+    ],
+    [
+     "Roof apex",
+     "6.0 m"
+    ],
+    [
+     "Glazing",
+     "14.1 m arc"
+    ]
+   ],
+   "text": [
+    "A circular 9.0 m diameter home (63.6 m² floor area) wrapped in 0.45 m sculpted cob walls, crowned by a sweeping spiral-shell thatched roof that winds from a 2.5 m rear eave up to a 6.0 m central skylight vortex.",
+    "Half of the curved wall circumference (14.1 m arc) is floor-to-ceiling dark-framed glass opening onto a timber deck and mopane savanna woodland.",
+    "Inside sits an open-plan kitchen and dining suite with a curved matte charcoal island, raw timber stools, woven pendant lights, sand-plastered shelving, and large African-themed framed paintings along the rear wall."
+   ],
+   "images": [
+    [
+     "/uploads/homes/spiral-2-exterior.jpg",
+     "Exterior"
+    ],
+    [
+     "/uploads/homes/spiral-3-interior.jpg",
+     "Interior"
+    ],
+    [
+     "/uploads/homes/spiral-1-architectural.jpg",
+     "Architectural elevations"
+    ]
+   ]
+  },
+  {
+   "id": "twin-halo-lounge",
+   "name": "The Twin-Halo Lounge",
+   "type": "Open-plan lounge",
+   "tag": "Double-tier halo roof",
+   "date": "2027-01-01",
+   "facts": [
+    [
+     "Diameter",
+     "9.2 m"
+    ],
+    [
+     "Floor area",
+     "66.5 m²"
+    ],
+    [
+     "Upper crest",
+     "6.2 m"
+    ],
+    [
+     "Glazing",
+     "14.5 m arc"
+    ]
+   ],
+   "text": [
+    "A circular 9.2 m diameter home (66.5 m² floor area) wrapped in 0.45 m sculpted cob walls, topped by an offset double-tiered halo thatched roof stepping from a 2.7 m eave and 4.4 m lower halo to a 6.2 m upper crest with a 0.5 m curved clerestory glass ribbon between tiers.",
+    "Half of the curved wall circumference (14.5 m arc) is floor-to-ceiling dark-framed curved glass opening onto a curved raw-timber deck and savanna woodland.",
+    "Inside is an open-plan lounge in charcoal, ivory, sand and slate, with exposed dark timber rafters, a curved linen modular sofa with African-patterned accent cushions, a sculpted raw-timber coffee table on a woven round sisal rug, and three framed African-themed paintings along the curved rear cob wall."
+   ],
+   "images": [
+    [
+     "/uploads/homes/twin-halo-lounge-2.jpg",
+     "Exterior, daylight"
+    ],
+    [
+     "/uploads/homes/twin-halo-lounge-4.jpg",
+     "Twilight glow"
+    ],
+    [
+     "/uploads/homes/twin-halo-lounge-3.jpg",
+     "Interior, open-plan lounge"
+    ],
+    [
+     "/uploads/homes/twin-halo-lounge-1.jpg",
      "Architectural elevations"
     ]
    ]

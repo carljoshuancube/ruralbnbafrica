@@ -46,7 +46,7 @@ async function route(){await getJwt();if(!JWT){form();$('#err').textContent='Sig
  const qs=new URLSearchParams(location.search),nx=qs.get('next');
  if(nx==='downloads'){location.replace('/downloads/');return}
  if(nx==='plans'){location.replace('/plans/'+(qs.get('plan')?'?plan='+encodeURIComponent(qs.get('plan')):''));return}
- if(m.admin){location.replace('/backstage/');return}
+ if(m.admin&&qs.get('view')!=='me'){location.replace('/backstage/');return}
  area(m)}
 function area(m){const cats=(m.categories||[]),nm=m.name||m.email;
  box.innerHTML='<img class="lg" src="/media/logo.png" alt="Rural BnB"><h1>Welcome, '+esc(nm)+'</h1>'+(m.status?'':'<p>We could not find a membership for this email yet. Sign in with the email you joined with.</p>')+

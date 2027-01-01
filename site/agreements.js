@@ -43,9 +43,6 @@
   go.focus&&ok.focus()}
  function check(){if(busy||open||!window.RuralAuth)return;busy=true;
   RuralAuth.access(true).then(function(a){if(!a||!a.signed_in)return;return RuralAuth.rpc('agreements_accepted',{p_version:VERSION}).then(function(ok){if(ok!==true)show()})}).catch(function(){}).then(function(){busy=false})}
- function watch(){var t=null;try{t=sessionStorage.getItem('bt')}catch(e){}
-  setInterval(function(){var n=null;try{n=sessionStorage.getItem('bt')}catch(e){}if(n!==t){t=n;if(RuralAuth.reset)RuralAuth.reset();if(n)check()}},1200)}
- function start(){check();watch()}
  window.RuralAgree={check:check,show:show,VERSION:VERSION};
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ /* No automatic start: the members page calls RuralAgree.check() once the member has finished signing in. */
 })();

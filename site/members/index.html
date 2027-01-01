@@ -53,6 +53,7 @@ function area(m){const cats=(m.categories||[]),nm=m.name||m.email;
  '<div class="kv"><span>Status</span><b>'+esc(m.status||'Not found')+'</b><span>Tokens</span><b>'+esc(m.tokens==null?'0':m.tokens)+'</b></div>'+(cats.length?'<div class="chips">'+cats.map(c=>'<span class="chip">'+esc(c)+'</span>').join('')+'</div>':'')+
  '<div id="mcard"></div><div id="news"></div><div class="row"><a class="btn" href="/plans/">Plans</a><a class="btn" href="/downloads/">Downloads</a><a class="btn ghost" href="/">Open the site</a><a class="btn ghost" href="/stories/">Read stories</a><button class="btn ghost" id="out" type="button">Sign out</button></div>';
  extras(m);
+ if(window.RuralAgree){if(RuralAuth.reset)RuralAuth.reset();RuralAgree.check()}
  $('#out').onclick=async()=>{try{await authFetch('/sign-out',{method:'POST',body:'{}'})}catch(e){}try{sessionStorage.removeItem('bt')}catch(e){}BEARER=null;JWT=null;mode='in';form()}}
 async function extras(m){
  try{const a=await RuralAuth.access(true),names={registered:'Registered user',advanced:'Advanced package',vip:'VIP Club'};

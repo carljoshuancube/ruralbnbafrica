@@ -1,0 +1,3 @@
+-- Accounts are free; access needs admin approval (an active plan or an admin-granted trial).
+-- start_trial is switched off, list_books is public, claim_download needs an approved account.
+-- (functions applied directly in Neon on 2027-01-02)

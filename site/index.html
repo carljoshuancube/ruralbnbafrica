@@ -497,7 +497,7 @@ function cleanHtml(html){const doc=new DOMParser().parseFromString(html||'','tex
  doc.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{const k=a.name.toLowerCase(),v=a.value.trim().toLowerCase();if(k.startsWith('on')||((k==='href'||k==='src')&&/^(javascript|data:text)/.test(v)))n.removeAttribute(a.name)});if(n.tagName==='A'){n.target='_blank';n.rel='noopener noreferrer'}});
  return doc.body.innerHTML}
 const LIVE={};let LIVECAT='';
-function liveCard(a){return '<article class="card pc"><div class="ph">'+(a.img?'<img src="'+he(a.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="b"><span class="chip">'+he(a.cat||'Story')+(a.free?' · Free':'')+'</span><h4>'+he(a.title)+'</h4><div class="meta"><span>'+(a.list?'':he(fdate(a.date)))+'</span></div><div class="row"><button class="btn sm" type="button" data-lr="'+a.id+'">Read</button></div></div></article>'}
+function liveCard(a){return '<article class="card pc"><div class="ph">'+(a.img?'<img src="'+he(a.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="b"><span class="chip">'+he(a.cat||'Story')+(a.free?' · Free':'')+'</span><h4>'+he(a.title)+'</h4><div class="meta"><span>'+(a.list?'':he(fdate(a.date)))+'</span></div><div class="row"><button class="btn sm" type="button" data-sharelive="'+a.id+'">Share</button><button class="btn sm" type="button" data-lr="'+a.id+'">Read</button></div></div></article>'}
 function paintLive(el){const all=Object.values(LIVE).filter(a=>!a.list).sort((x,y)=>(y.date||'').localeCompare(x.date||''));const counts={};all.forEach(a=>a.cats.forEach(c=>counts[c]=(counts[c]||0)+1));
  const names=Object.keys(counts).filter(n=>!/^uncategor/i.test(n)).sort((a,b)=>counts[b]-counts[a]).slice(0,9);
  const list=all.filter(a=>!LIVECAT||a.cats.includes(LIVECAT));
@@ -523,7 +523,7 @@ function planCard(p){const mx=Math.max(...p.rev),L=LIVE[p.id]||{},free=L.free;
  const est=p.capS==='est'?' (est.)':'',rest=p.revS==='est'?' (est.)':'';
  return '<article class="card pc plc" data-free="'+(free?1:0)+'" data-pk="'+p.k+'"><div class="ph" data-tg>'+(L.img?'<img src="'+he(L.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="b"><span class="chip" data-tg>'+(p.k==='stay'?'Stay concept':'Business')+(free?' · Free':'')+'</span><h4 data-tg>'+he(p.t)+'</h4>'+
  '<div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))" data-tg><div><small>Initial capital'+est+'</small><b>'+money(p.cap)+'</b></div><div><small>Year 3 revenue'+rest+'</small><b>'+money(p.rev[2])+'</b></div></div>'+
- '<div class="row"><span class="fine">'+(p.revS==='plan'?'Revenue from the plan':'Revenue estimated')+'</span><button class="btn sm plt" type="button" data-tg aria-expanded="false">Open</button></div>'+
+ '<div class="row"><span class="fine">'+(p.revS==='plan'?'Revenue from the plan':'Revenue estimated')+'</span><button class="btn sm" type="button" data-sharelive="'+p.id+'">Share</button><button class="btn sm plt" type="button" data-tg aria-expanded="false">Open</button></div>'+
  '<div class="ex"><div class="exi"><div class="bento">'+
   '<div class="bt cream"><small>Initial capital'+est+'</small><b>'+money(p.cap)+'</b><span>to build and open</span></div>'+
   '<div class="bt dark tall"><small>Revenue by year'+rest+'</small><div class="arch">'+p.rev.map((v,i)=>'<span><em>$'+kfmt(v)+'</em><i style="height:'+Math.max(14,Math.round(v/mx*100))+'%"></i><u>Year '+(i+1)+'</u></span>').join('')+'</div></div>'+
@@ -573,7 +573,7 @@ function flagOf(c,big){const cc=SCC[c]||'',em=cc?String.fromCodePoint(...[...cc.
 function stayPic(a){const h=SHUE[a.k]||['#ffa81a','#6b3300'];
  return '<div class="ph sph" style="--a:'+h[0]+';--b:'+h[1]+'"><img class="sl" src="/media/logo.png" alt=""><span class="sc">'+flagOf(a.c)+he(a.c)+'</span>'+(a.i[0]?'<img class="sim" src="/uploads/stay/'+he(a.i[0])+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div>'}
 function stayBook(a){return '<a class="btn pri sm" href="'+he(a.w)+'" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>'}
-function stayCard(a){return '<article class="card pc sac">'+stayPic(a)+'<div class="b"><span class="chip">'+he(a.k)+'</span><h4>'+he(a.t)+'</h4><p>'+he(a.d)+'</p><div class="row"><span><b>'+he(a.p)+'</b> <small>/ person</small></span>'+stayBook(a)+'</div></div></article>'}
+function stayCard(a){return '<article class="card pc sac">'+stayPic(a)+'<div class="b"><span class="chip">'+he(a.k)+'</span><h4>'+he(a.t)+'</h4><p>'+he(a.d)+'</p><div class="row"><span><b>'+he(a.p)+'</b> <small>/ person</small></span><button class="btn sm" type="button" data-shareitem="stay:'+he(a.t).replace(/'/g,'&#39;')+'">Share</button>'+stayBook(a)+'</div></div></article>'}
 function stayFlip(a){const h=SHUE[a.k]||['#ffa81a','#6b3300'];
  return '<div class="pcd" data-id="'+a.id+'" tabindex="0" role="button" aria-label="Turn over '+he(a.t)+'"><div class="pci"><div class="pcf pcfr" style="--a:'+h[0]+';--b:'+h[1]+'"><span class="stamp">'+flagOf(a.c,1)+'</span><img class="sl" src="/media/logo.png" alt=""><div><small>'+he(a.k)+'</small><h4>'+he(a.t)+'</h4><em>'+he(a.c)+' · tap to turn over</em></div></div><div class="pcf pcb"><div class="pcl"><span class="chip">'+flagOf(a.c)+he(a.c)+'</span><p>'+he(a.d)+'</p></div><div class="row"><span><b>'+he(a.p)+'</b> <small>/ person</small></span>'+stayBook(a)+'</div></div></div></div>'}
 function stayHub(){const all=STAY.map(stayAct),cs=[...new Set(all.map(a=>a.c))],ks=[...new Set(all.map(a=>a.k))],q=STAYF.q.trim().toLowerCase();
@@ -602,24 +602,26 @@ document.addEventListener('click',async e=>{const k=e.target.closest('[data-sfk]
  else if(e.target.closest('[data-sfmore]')){STAYF.n+=12;stayPaint()}else if(fl&&!e.target.closest('a')){if(fl.classList.contains('turn')||await gate('f:'+fl.dataset.id))fl.classList.toggle('turn')}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('pcd')){e.preventDefault();e.target.classList.toggle('turn')}});
 
-/* PAYWALL: guests and trial members can open only a few items before the plans appear */
-const GATE={guest:3,trial:6};
-async function gate(id){let a;try{a=await RuralAuth.access()}catch(e){a={signed_in:false,level:0}}
- if(a&&(a.admin||(a.signed_in&&a.status==='active')))return true;
- const lim=a&&a.signed_in&&a.status==='trial'?GATE.trial:GATE.guest;let seen=[];
- try{seen=JSON.parse(localStorage.getItem('rb-seen')||'[]')}catch(e){}
- if(seen.includes(id))return true;
- if(seen.length>=lim){const trial=a&&a.signed_in&&a.status==='trial';
-  if(window.RuralTour&&RuralTour.plans)RuralTour.plans({h:trial?'Your free trial has reached its limit':'Keep exploring with a free trial',p:trial?'Your trial lets you open '+lim+' items. Choose a plan to keep going and open everything.':'You have opened '+lim+' items as a guest. Start a free 7-day trial to open everything on the site.'});
-  else toast('Choose a plan to keep exploring');
-  return false}
- seen.push(id);try{localStorage.setItem('rb-seen',JSON.stringify(seen))}catch(e){}return true}
+/* PAYWALL: guests and members the admin has not approved can look, but a click on content opens the plans. The menus stay free. */
+let APPROVED=null;
+function refreshAccess(){return RuralAuth.access(true).then(a=>{APPROVED=!!(a&&(a.admin||(a.signed_in&&a.level>=1)));return APPROVED}).catch(()=>{APPROVED=false;return false})}
+refreshAccess();
+async function gate(){return true}
+function showPlans(){if(document.querySelector('.rbm[data-plans]'))return;
+ if(window.RuralTour&&RuralTour.plans)RuralTour.plans({h:'Subscribe to open this',p:'You can look around, but opening items is for approved members. Create an account, then WhatsApp the admin to pay for a plan and be approved.'});else toast('WhatsApp +263774280811 to join')}
+const FREE_OK='.subnav,.rbm,input,select,textarea,label,.car .nav,[data-sharelive],[data-sharest],[data-shareitem],[data-nogate]';
+document.addEventListener('click',e=>{if(APPROVED)return;const t=e.target;if(!t.closest||!t.closest('#content'))return;
+ if(t.closest(FREE_OK))return;
+ const hit=t.closest('button,a,[data-act],[data-lr],[data-tg],[data-hopen],summary,[role=button],.card,article,[data-sfo],[data-sfk],[data-sfv],.flip');if(!hit)return;
+ const lr=t.closest('[data-lr]');if(lr&&LIVE[lr.dataset.lr]&&LIVE[lr.dataset.lr].free)return;
+ const pc=t.closest('.plc');if(pc&&pc.dataset.free==='1'&&!lr)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();showPlans()},true);
 
 /* BUILD: thatched home designs, a shuffling carousel with a full-screen slideshow */
 let HOMES=null;
 async function loadHomes(el){el.dataset.s='loading';
  try{const r=await fetch('/homes/homes.json');if(!r.ok)throw 0;HOMES=await r.json();
-  el.innerHTML=car(HOMES.homes.map((h,i)=>'<article class="card pc hmc" data-hm="'+i+'"><button type="button" class="hmb" data-hopen="'+i+'" aria-label="Open '+he(h.name)+'"><div class="ph hmph">'+h.images.map((m,k)=>'<img src="'+he(m[0])+'" alt="'+(k?'':he(h.name))+'" loading="'+(i<2?'eager':'lazy')+'" class="'+(k?'':'on')+'">').join('')+'<span class="hmt">'+he(h.tag)+'</span><span class="hmn">'+h.images.length+' views</span></div></button><div class="b"><span class="chip">'+he(h.type)+'</span><h4>'+he(h.name)+'</h4><p>'+he(h.text[0].split('. ')[0].replace(/\.$/,''))+'.</p><div class="row"><span class="fine">Daily thatched home</span><button class="btn pri sm" type="button" data-hopen="'+i+'">Open</button></div></div></article>'));
+  el.innerHTML=car(HOMES.homes.map((h,i)=>'<article class="card pc hmc" data-hm="'+i+'"><button type="button" class="hmb" data-hopen="'+i+'" aria-label="Open '+he(h.name)+'"><div class="ph hmph">'+h.images.map((m,k)=>'<img src="'+he(m[0])+'" alt="'+(k?'':he(h.name))+'" loading="'+(i<2?'eager':'lazy')+'" class="'+(k?'':'on')+'">').join('')+'<span class="hmt">'+he(h.tag)+'</span><span class="hmn">'+h.images.length+' views</span></div></button><div class="b"><span class="chip">'+he(h.type)+'</span><h4>'+he(h.name)+'</h4><p>'+he(h.text[0].split('. ')[0].replace(/\.$/,''))+'.</p><div class="row"><button class="btn sm" type="button" data-shareitem="home:'+i+'">Share</button><button class="btn pri sm" type="button" data-hopen="'+i+'">Open</button></div></div></article>'));
   el.dataset.s='ready'}
  catch(e){console.error('homes',e);el.dataset.s='error';el.innerHTML='<p class="fine">The home designs could not be loaded. Please refresh the page.</p>'}}
 new MutationObserver(()=>{const el=document.getElementById('homesHub');if(el&&!el.dataset.s)loadHomes(el)}).observe(content,{childList:true,subtree:true});
@@ -668,14 +670,15 @@ new MutationObserver(()=>{const el=document.getElementById('liveList');if(el&&!e
 document.addEventListener('click',e=>{const b=e.target.closest('[data-llmore]');if(b){LLN+=24;paintList(document.getElementById('liveList'))}});
 const lockHtml=(rp)=>{const msg=rp.reason==='vip'?'Business plans are for the VIP Club.':'This article is for members.';return '<div class="lockbox" style="border:1px solid rgba(255,168,26,.6);border-radius:16px;padding:20px;margin:18px 0;display:grid;gap:12px;background:rgba(255,168,26,.07)"><b>'+msg+'</b><span style="color:#cbbfae">Start a free 7-day trial to read it. Articles marked Free are open to everyone.</span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/plans/" style="text-decoration:none">Start free 7-day trial</a>'+(rp.reason==='signin'?'<a class="btn ghost" href="/members/?next=plans" style="text-decoration:none">Sign in</a>':'')+'</span></div>'};
 async function readLive(id){const a=LIVE[id];if(!(a&&a.free)&&!(await gate('a:'+id)))return;overlay('<article class="modal glass"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><p class="fine">Opening…</p></article>');
- try{const rp=await RuralAuth.rpc('read_post',{p_id:id});const p={title:rp.title||a.title,body_html:rp.body_html};a.body=p.body_html||'';
+ try{const rp=await RuralAuth.rpc('read_post',{p_id:id});const p={title:rp.title||a.title,body_html:rp.body_html};a.body=p.body_html||'';try{a.imgs=[...(p.body_html||'').matchAll(/<img[^>]+src=["']([^"']+)["']/gi)].map(m=>m[1]).filter(u=>!/^data:/.test(u)).slice(0,4)}catch(e){}
   overlay('<article class="modal glass lbody"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button>'+(a.img?'<img src="'+he(a.img)+'" alt="" onerror="this.remove()">':'')+'<span class="chip">'+he(a.cat)+' · '+he(fdate(a.date))+'</span><h2>'+he(p.title)+'</h2><div class="abody">'+(rp.locked?'<p>'+he(a.excerpt?ptext(a.excerpt):'')+'</p>'+lockHtml(rp):p.body_html?cleanHtml(p.body_html):'<p>'+he(a.excerpt||'More details coming soon.')+'</p>')+'</div><div class="row"><button class="btn" type="button" data-sharelive="'+id+'">Create share card</button></div></article>')}
  catch(e){overlay('<article class="modal glass"><button class="icon-btn x" type="button" aria-label="Close">'+ico('x')+'</button><p>Sorry, this article could not be opened. Please try again.</p></article>')}}
 document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-lr]'))readLive(b.dataset.lr);
  else if(b=t.closest('[data-lc]')){LIVECAT=b.dataset.lc;paintLive(document.getElementById('liveArts'))}
- else if(b=t.closest('[data-sharelive]')){const a=LIVE[b.dataset.sharelive];RuralShare.open({title:a.title,text:a.excerpt?ptext(a.excerpt):ptext(a.body),image:a.img,label:a.cat,url:location.origin+'/stories/#'+a.id})}
- else if(b=t.closest('[data-sharest]')){const r=art(b.dataset.sharest);RuralShare.open({title:r.t,text:r.b.join(' '),image:'/'+r.i,label:r.g,url:location.origin})}});
+ else if(b=t.closest('[data-sharelive]')){const a=LIVE[b.dataset.sharelive];RuralShare.open({title:a.title,images:[a.img].concat(a.imgs||[]).filter(Boolean),label:a.cat,url:location.origin+'/stories/#'+a.id})}
+ else if(b=t.closest('[data-shareitem]')){const [ty,k]=b.dataset.shareitem.split(/:(.*)/);if(ty==='home'&&HOMES){const h=HOMES.homes[+k];RuralShare.open({title:h.name,images:h.images.map(m=>m[0]),label:'Thatched home',url:location.origin})}else if(ty==='stay'){const a=STAY.map(stayAct).find(x=>x.t===k.replace(/&#39;/g,"'"));if(a)RuralShare.open({title:a.t,images:a.i[0]?['/uploads/stay/'+a.i[0]]:[],label:a.c+' · '+a.k,url:location.origin})}}
+ else if(b=t.closest('[data-sharest]')){const r=art(b.dataset.sharest);RuralShare.open({title:r.t,images:['/'+r.i],label:r.g,url:location.origin})}});
 function overlay(html,cls){
  closeOv();lastFocus=document.activeElement;
  const o=document.createElement('div');o.className='ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');

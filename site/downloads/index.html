@@ -26,13 +26,14 @@ a{color:var(--amber)}h1{font:400 clamp(2.4rem,7vw,4.2rem)/1 var(--serif);margin:
 .stamp{position:absolute;top:14px;right:14px;z-index:1;background:rgba(0,0,0,.55);border-radius:99px;padding:3px 10px;font:700 .7rem var(--sans);letter-spacing:.08em;text-transform:uppercase}
 </style></head><body><div class="wrap">
 <header><img class="lg" src="/media/logo.png" alt="Rural BnB Africa"><nav><a class="btn ghost" href="/">Site</a><a class="btn ghost" href="/members/">Members</a></nav></header>
-<h1>Downloads</h1><p class="lead">Books by Carl Joshua Ncube, free for registered members. Each member can download each book one time.</p>
+<h1>Downloads</h1><p class="lead">Books by Carl Joshua Ncube, for approved members. Each member can download each book one time.</p>
 <main id="main"><p class="m">Loading…</p></main></div>
+<script src="/auth.js"></script>
 <script>
 const AUTH='https://ep-holy-frost-bgku4gce.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth';
 const API='https://ep-holy-frost-bgku4gce.apirest.c-9.eu-central-1.aws.neon.tech/neondb/rest/v1';
 const $=s=>document.querySelector(s),main=$('#main');
-let BEARER=null,JWT=null,BOOKS=[],GOT=new Set(),ARM=null;try{BEARER=sessionStorage.getItem('bt')}catch(e){}
+let OK=false,SI=false;const WA='263774280811';let BEARER=null,JWT=null,BOOKS=[],GOT=new Set(),ARM=null;try{BEARER=sessionStorage.getItem('bt')}catch(e){}
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PAL=[['#8a4b12','#2b1405'],['#1f5a3a','#08190f'],['#7a2a1d','#250b07'],['#2d4a6b','#0c1722'],['#6b5a1d','#221b06'],['#5a2d6b','#1a0b22'],['#a8561a','#38190a'],['#1d5f66','#08202a']];
 const size=b=>b>=1e8?(b/1e6).toFixed(0)+' MB':b>=1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
@@ -43,7 +44,7 @@ const api=(p,o={})=>fetch(API+p,Object.assign({headers:{'Content-Type':'applicat
 function gate(msg){main.innerHTML='<div class="note"><b>'+esc(msg)+'</b><p class="m" style="margin:0">Sign in with your member email to see and download the books.</p><a class="btn" href="/members/?next=downloads">Sign in</a></div>'}
 function draw(){main.innerHTML='<div class="grid">'+BOOKS.map((b,i)=>{const p=PAL[i%PAL.length],got=GOT.has(b.id),armed=ARM===b.id;
  return '<article class="book"><div class="cover" style="--c1:'+p[0]+';--c2:'+p[1]+'">'+(got?'<span class="stamp">Downloaded</span>':'')+'<small>Carl Joshua Ncube</small><b>'+esc(b.title)+'</b><i>'+esc(b.subtitle||'')+'</i></div><div class="info"><div class="t">'+esc(b.title)+(b.subtitle?' <span class="m">· '+esc(b.subtitle)+'</span>':'')+'</div><div class="m">PDF · '+size(b.bytes)+'</div>'+
- (got?'<div class="done">You have downloaded this book.</div>':armed?'<div class="row"><button class="btn" data-go="'+esc(b.id)+'">Yes, download now</button><button class="btn ghost" data-no>Not yet</button></div><div class="m">You can download this book once.</div>':'<button class="btn" data-ask="'+esc(b.id)+'">Download</button>')+'<div class="err" id="e-'+esc(b.id)+'" role="alert"></div></div></article>'}).join('')+'</div>'}
+ (got?'<div class="done">You have downloaded this book.</div>':armed?'<div class="row"><button class="btn" data-go="'+esc(b.id)+'">Yes, download now</button><button class="btn ghost" data-no>Not yet</button></div><div class="m">You can download this book once.</div>':(OK?'<button class="btn" data-ask="'+esc(b.id)+'">Download</button>':SI?'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hello Rural BnB, please approve my account so I can download books. Plan: ')+'">Ask the admin to approve you</a>':'<a class="btn" href="/members/?next=downloads">Sign in or register to download</a>'))+'<div class="err" id="e-'+esc(b.id)+'" role="alert"></div></div></article>'}).join('')+'</div>'}
 main.addEventListener('click',async e=>{const ask=e.target.closest('[data-ask]'),no=e.target.closest('[data-no]'),go=e.target.closest('[data-go]');
  if(ask){ARM=ask.dataset.ask;draw();return}if(no){ARM=null;draw();return}
  if(go){const id=go.dataset.go;go.disabled=true;go.textContent='Preparing…';
@@ -53,9 +54,10 @@ main.addEventListener('click',async e=>{const ask=e.target.closest('[data-ask]')
    const el=document.getElementById('e-'+id);if(el){el.style.color='var(--mute)';el.innerHTML='Starting your download. If nothing happens, <a href="https://drive.google.com/uc?export=download&id='+encodeURIComponent(drive)+'" target="_blank" rel="noopener">use this link</a>. Keep this page open until it finishes.'}
    location.href='https://drive.google.com/uc?export=download&id='+encodeURIComponent(drive)}
   catch(x){ARM=null;draw();const el=document.getElementById('e-'+id);if(el)el.textContent='Could not reach the server. Try again.'}}});
-(async()=>{try{const s=await authFetch('/get-session');const j=s.ok?await s.json().catch(()=>null):null;if(!j||!j.user){gate('Downloads are for signed-in members.');return}
- await getJwt();if(!JWT){gate('Please sign in again.');return}
- const [b,d]=await Promise.all([api('/books?select=id,title,subtitle,bytes&order=sort_order'),api('/rpc/my_downloads',{method:'POST',body:'{}'})]);
- if(!b.ok){gate('Please sign in again.');return}BOOKS=await b.json();if(d.ok)GOT=new Set(await d.json());draw()}
+(async()=>{try{const A=await RuralAuth.access();SI=!!A.signed_in;OK=!!(A.admin||(A.signed_in&&A.level>=1));
+ const b=await RuralAuth.rpc('list_books');BOOKS=b||[];
+ if(SI&&OK){try{await getJwt();if(JWT){const d=await api('/rpc/my_downloads',{method:'POST',body:'{}'});if(d.ok)GOT=new Set(await d.json())}}catch(e){}}
+ draw();
+ if(!OK){main.insertAdjacentHTML('afterbegin','<div class="note" style="margin-bottom:18px"><b>'+(SI?'Your account is waiting for approval.':'Anyone can look. Only approved members can download.')+'</b><p class="m" style="margin:0">Create an account, then WhatsApp the admin on +263 77 428 0811 to pay for a plan. Once approved, the download buttons switch on.</p></div>')}}
  catch(e){main.innerHTML='<p class="m">Could not load the books. Refresh to try again.</p>'}})();
 </script></body></html>

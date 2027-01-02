@@ -19,6 +19,37 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .card .nm{font:400 1.5rem/1.1 var(--serif)}.card .pl{font:700 .7rem var(--sans);letter-spacing:.14em;text-transform:uppercase}.card small{opacity:.85;font-size:.78rem}
 .news{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}.news a{color:var(--bone);text-decoration:none;display:flex;gap:10px;align-items:baseline;justify-content:space-between}.news a:hover{color:var(--amber)}
 .new{background:var(--amber);color:#1a0f02;border-radius:99px;padding:0 8px;font:700 .65rem var(--sans);letter-spacing:.08em;text-transform:uppercase;flex:none}
+
+body.wide{display:block;padding:max(14px,env(safe-area-inset-top,0px)) 14px 20px;background:#d9dadd}body.wide.dk{background:#050505}
+.dash{--bg:#f1f2f4;--cd:#fff;--tx:#141416;--mu:#7b7e86;--ln:#e5e6ea;--ac:#ff8a1f;max-width:1180px;margin:0 auto;background:var(--bg);color:var(--tx);border-radius:28px;display:grid;grid-template-columns:68px 1fr;gap:0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.dash.dk{--bg:#141417;--cd:#1e1e23;--tx:#f3f1ec;--mu:#9a9aa3;--ln:#2d2d34}
+.dash .rail{background:#0e0e10;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0}
+.dash .rail img{width:38px;margin-bottom:10px}.dash .rail a,.dash .rail button{width:42px;height:42px;border-radius:14px;border:0;background:none;color:#a9a9b0;display:grid;place-items:center;cursor:pointer;text-decoration:none;padding:0}
+.dash .rail a:hover,.dash .rail button:hover,.dash .rail .on{background:var(--ac);color:#1a0f02}.dash .rail svg{width:20px;height:20px}.dash .rail .sp{flex:1}
+.dash main{padding:26px 28px 30px;display:grid;gap:16px;min-width:0}
+.dash h1{font:700 1.9rem/1.1 var(--sans);margin:0}.dash h1 em{font-style:normal;color:var(--ac)}.dash .sub{color:var(--mu);font-size:.92rem;margin-top:4px}
+.dash .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.dash .tg{display:flex;gap:8px}.dash .pill{border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:99px;min-height:38px;padding:0 16px;font:600 .85rem var(--sans);cursor:pointer;display:inline-grid;place-items:center;text-decoration:none}
+.dash .g{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.dash .g2{display:grid;gap:16px;grid-template-columns:1.2fr 1fr 1fr}
+.dash .t{background:var(--cd);border-radius:22px;padding:18px 20px;min-width:0;border:1px solid var(--ln)}.dash .t h3{margin:0 0 10px;font:700 1rem var(--sans)}
+.dash .big{font:700 2rem/1.1 var(--sans)}.dash .mu{color:var(--mu);font-size:.8rem}
+.dash .st{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.dash .st div{background:var(--bg);border-radius:14px;padding:10px 12px}.dash .st b{display:block;font:700 1.4rem/1.1 var(--sans)}
+.dash .plat{background:#101012;border:0;color:#fff;display:grid;align-content:space-between;gap:10px}.dash .plat h3{color:#fff}.dash .plat a{color:#1a0f02;background:var(--ac);border-radius:99px;min-height:40px;display:grid;place-items:center;font-weight:700;text-decoration:none}
+.bcard{position:relative;border-radius:22px;padding:20px 22px;color:#f6efe4;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:linear-gradient(135deg,#050505 0%,#26262b 38%,#0a0a0b 55%,#303036 80%,#070707 100%);box-shadow:0 22px 40px -18px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.06)}
+.bcard:before{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);transform:translateX(-60%);animation:sheen 5.5s ease-in-out infinite}
+@keyframes sheen{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}@media(prefers-reduced-motion:reduce){.bcard:before{animation:none}}
+.bcard>*{position:relative}.bcard .tp{display:flex;justify-content:space-between;align-items:flex-start}.bcard .tp img{height:38px}
+.bcard .pl{font:700 .7rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#ffc94d;border:1px solid rgba(255,201,77,.5);border-radius:99px;padding:3px 12px}
+.chip2{width:46px;height:35px;border-radius:7px;background:linear-gradient(135deg,#f3d27a,#b98a2c 45%,#f6df9a 70%,#a07420);position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.chip2:before{content:"";position:absolute;inset:6px 0;border-top:1px solid rgba(0,0,0,.35);border-bottom:1px solid rgba(0,0,0,.35)}.chip2:after{content:"";position:absolute;inset:0 15px;border-left:1px solid rgba(0,0,0,.35);border-right:1px solid rgba(0,0,0,.35)}
+.bcard .nm{font:600 1.15rem var(--sans);letter-spacing:.06em;text-transform:uppercase}.bcard small{color:#b9ab99;font-size:.72rem}
+.dash .tx{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--ln)}.dash .tx:first-of-type{border-top:0}
+.dash .ic{width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700}.dash .ic.p{background:var(--ac);color:#1a0f02}
+.dash .bars{display:flex;gap:8px;align-items:flex-end;height:90px;margin-top:10px}.dash .bars i{flex:1;background:var(--ln);border-radius:8px}.dash .bars i.h{background:var(--ac)}
+.dash .bdg{display:flex;flex-wrap:wrap;gap:8px}.dash .bd{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:99px;padding:6px 12px;font-weight:600;font-size:.85rem}.dash .bd:before{content:"\2605";color:var(--ac)}
+.dash .news a{color:var(--tx)}.dash .news a:hover{color:var(--ac)}.dash .news{border:0;padding:0}
+.dash .wait{background:var(--cd);border:1px dashed var(--ac);border-radius:18px;padding:14px 18px}.dash .wait a{color:var(--ac)}
+@media(max-width:900px){.dash{grid-template-columns:1fr;border-radius:20px}.dash .rail{flex-direction:row;justify-content:center;padding:10px}.dash .rail img{margin:0 8px 0 0;width:32px}.dash .rail .sp{display:none}.dash main{padding:18px 14px 22px}.dash .g,.dash .g2{grid-template-columns:1fr}}
 </style></head><body>
 <main class="box" id="box"><p>Loading…</p></main>
 <script src="/auth.js"></script><script src="/agreements.js"></script>
@@ -59,19 +90,41 @@ async function route(){await getJwt();if(!JWT){form();$('#err').textContent='Sig
  if(nx==='plans'){location.replace('/plans/'+(qs.get('plan')?'?plan='+encodeURIComponent(qs.get('plan')):''));return}
  if(m.admin&&qs.get('view')!=='me'){location.replace('/backstage/');return}
  area(m)}
-function area(m){const cats=(m.categories||[]),nm=m.name||m.email;
- box.innerHTML='<img class="lg" src="/media/logo.png" alt="Rural BnB"><h1>Welcome, '+esc(nm)+'</h1>'+(m.status?'':'<p>We could not find a membership for this email yet. Sign in with the email you joined with.</p>')+
- '<div class="kv"><span>Status</span><b>'+esc(m.status||'Not found')+'</b><span>Tokens</span><b>'+esc(m.tokens==null?'0':m.tokens)+'</b></div>'+(cats.length?'<div class="chips">'+cats.map(c=>'<span class="chip">'+esc(c)+'</span>').join('')+'</div>':'')+
- '<div id="mcard"></div><div id="news"></div><div class="row"><a class="btn" href="/plans/">Plans</a><a class="btn" href="/downloads/">Downloads</a><a class="btn ghost" href="/">Open the site</a><a class="btn ghost" href="/stories/">Read stories</a><button class="btn ghost" id="out" type="button">Sign out</button></div>';
+function area(m){
+ document.body.classList.add('wide');box.className='';box.removeAttribute('id');box.style.cssText='';
+ const first=(m.name||m.email||'').split(' ')[0];let dk=false;try{dk=localStorage.getItem('rb-dash-dk')==='1'}catch(e){}
+ const I=(d)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+ document.body.classList.toggle('dk',dk);
+ document.body.innerHTML='<div class="dash'+(dk?' dk':'')+'" id="dash"><nav class="rail"><img src="/media/logo.png" alt="Rural BnB"><a class="on" href="/members/?view=me" title="My dashboard">'+I('<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>')+'</a><a href="/downloads/" title="Downloads">'+I('<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16"/>')+'</a><a href="/plans/" title="Plans">'+I('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>')+'</a><a href="/stories/" title="Stories">'+I('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>')+'</a><a href="/" title="Open the site">'+I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')+'</a><span class="sp"></span><button id="thm" type="button" title="Dark or light">'+I('<path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/>')+'</button><button id="out" type="button" title="Sign out">'+I('<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/>')+'</button></nav><main id="dm"><div class="hd"><div><h1>Hello, <em>'+esc(first)+'</em></h1><div class="sub">View and control your Rural BnB Africa membership.</div></div><div class="tg"><a class="pill" href="/downloads/">Downloads</a><a class="pill" href="/">Open the site</a></div></div><div id="body"><p class="mu">Loading your dashboard…</p></div></main></div>';
+ const box2=document.getElementById('dash');
+ $('#thm').onclick=()=>{const d=!box2.classList.contains('dk');box2.classList.toggle('dk',d);document.body.classList.toggle('dk',d);try{localStorage.setItem('rb-dash-dk',d?'1':'0')}catch(e){}};
+ $('#out').onclick=async()=>{try{await authFetch('/sign-out',{method:'POST',body:'{}'})}catch(e){}try{sessionStorage.removeItem('bt');localStorage.removeItem('rb-bt')}catch(e){}BEARER=null;JWT=null;mode='in';location.replace('/members/')};
  extras(m);
- if(window.RuralAgree){if(RuralAuth.reset)RuralAuth.reset();RuralAgree.check()}
- $('#out').onclick=async()=>{try{await authFetch('/sign-out',{method:'POST',body:'{}'})}catch(e){}try{sessionStorage.removeItem('bt')}catch(e){}BEARER=null;JWT=null;mode='in';form()}}
+ if(window.RuralAgree){if(RuralAuth.reset)RuralAuth.reset();RuralAgree.check()}}
 async function extras(m){
- try{const a=await RuralAuth.access(true),names={registered:'Registered user',advanced:'Advanced package',vip:'VIP Club'};
-  const pl=a.admin?'Admin':(names[a.plan]||'');
-  $('#mcard').innerHTML=pl?'<div class="card"><div style="display:flex;justify-content:space-between"><span class="pl">Rural BnB Africa</span><span class="pl">'+esc(pl)+'</span></div><div><div class="nm">'+esc(m.name||m.email)+'</div><small>'+(a.status==='trial'&&a.trial_ends_at?'Trial until '+new Date(a.trial_ends_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Member')+' · Discounted stays at Rural BnBs booked through the platform</small></div></div>':'<p><b>Your account is waiting for approval.</b> WhatsApp the admin on +263 77 428 0811 to pay for a plan. Once approved you get your membership card and the whole site opens. <a href="/plans/">See plans</a></p>'}catch(e){}
+ let d=null,a={};
+ try{const r=await fetch(API+'/rpc/my_dashboard',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+JWT},body:'{}'});if(r.ok)d=await r.json()}catch(e){}
+ d=d||{};const tok=d.tokens!=null?d.tokens:(m.tokens||0),pts=d.points||0,books=d.books||0,fp=d.floor_plans||0,badges=Array.isArray(d.badges)?d.badges:[];
+ try{a=await RuralAuth.access(true)||{}}catch(e){}
+ const names={registered:'Registered user',advanced:'Advanced package',vip:'VIP Club'},pl=a.admin?'Admin':(names[a.plan]||'');
+ const nm=m.name||m.email,lvl=Math.floor(pts/100)+1,inl=pts%100;
+ const fd=x=>{try{return new Date(x).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
+ const trial=a.status==='trial'&&a.trial_ends_at?'Trial until '+fd(a.trial_ends_at):(pl?'Active member':'');
+ const since=(m.since||d.since||'').slice(0,4);
+ const card='<div class="bcard"><div class="tp"><img src="/media/logo.png" alt="Rural BnB Africa"><span class="pl">'+esc(pl||'Not active yet')+'</span></div><div class="chip2"></div><div><div class="nm">'+esc(nm)+'</div><small>'+esc(trial||'Awaiting approval')+(since?' · Member since '+esc(since):'')+'</small></div></div>';
+ const circ=2*Math.PI*52,dash=(inl/100*circ).toFixed(1);
+ const gauge='<svg viewBox="0 0 130 130" style="width:150px;display:block;margin:0 auto"><circle cx="65" cy="65" r="52" fill="none" stroke="var(--ln)" stroke-width="12"/><circle cx="65" cy="65" r="52" fill="none" stroke="var(--ac)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+dash+' '+circ.toFixed(1)+'" transform="rotate(-90 65 65)"/><text x="65" y="64" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor">'+pts+'</text><text x="65" y="82" text-anchor="middle" font-size="10" fill="var(--mu)">points</text></svg>';
+ const rb=d.recent_books||[],rt=d.recent_tokens||[];
+ const bl=rb.length?rb.map(b=>'<div class="tx"><div class="ic p">↓</div><div><b>'+esc(b.title)+'</b><div class="mu">'+esc(fd(b.at))+'</div></div><span class="mu">+20 pts</span></div>').join(''):'<p class="mu">No downloads yet. Every download earns 20 points.</p>';
+ const mx=Math.max(1,...rt.map(x=>Math.abs(x.amount)));
+ const tl=rt.length?rt.map(x=>'<div class="tx"><div class="ic '+(x.amount>0?'p':'')+'">'+(x.amount>0?'+':'−')+'</div><div><b>'+esc(x.reason||'Adjustment')+'</b><div class="mu">'+esc(fd(x.at))+'</div></div><b>'+(x.amount>0?'+':'')+x.amount+'</b></div>').join(''):'<p class="mu">No token activity yet.</p>';
+ const bars=rt.length?'<div class="bars">'+rt.slice().reverse().map((x,i,ar)=>'<i class="'+(i===ar.length-1?'h':'')+'" style="height:'+Math.max(10,Math.round(Math.abs(x.amount)/mx*100))+'%"></i>').join('')+'</div>':'';
+ const bd=badges.length?'<div class="bdg">'+badges.map(b=>'<span class="bd">'+esc(typeof b==='string'?b:(b.name||''))+'</span>').join('')+'</div>':'<p class="mu">No badges yet. Your admin awards them for taking part.</p>';
+ const wait=pl?'':'<div class="wait"><b>Your account is waiting for approval.</b> WhatsApp the admin on +263 77 428 0811 to pay for a plan. Once approved you get your membership card and the whole site opens. <a href="/plans/">See plans</a></div>';
+ $('#body').innerHTML=wait+'<div class="g"><div class="t"><h3>Your balance</h3><div class="big">'+Number(tok).toLocaleString()+' <span class="mu" style="font-size:.85rem;font-weight:400">tokens</span></div><div class="mu">Membership: <b style="color:var(--tx)">'+esc(pl||'Not active yet')+'</b></div><div class="st"><div><b>'+books+'</b><span class="mu">Books downloaded</span></div><div><b>'+fp+'</b><span class="mu">Floor plans downloaded</span></div><div><b>'+pts+'</b><span class="mu">Loyalty points</span></div><div><b>'+lvl+'</b><span class="mu">Level</span></div></div></div>'+card+'<div class="t"><h3>Loyalty points</h3>'+gauge+'<div class="mu" style="text-align:center;margin-top:6px">'+(100-inl)+' points to level '+(lvl+1)+'. You earn points each day you visit and for every download.</div></div></div>'
+ +'<div class="g2"><div class="t"><h3>Last downloads</h3>'+bl+'</div><div class="t"><h3>Token activity</h3>'+tl+'</div><div style="display:grid;gap:16px;align-content:start"><div class="t"><h3>Your badges</h3>'+bd+'</div><div class="t plat"><h3>More features?</h3><div class="mu">Move up to Advanced or VIP Club for books, business plans and floor plans.</div><a href="/plans/">See the plans</a></div></div></div><div class="t"><h3>New articles</h3><div class="news" id="news"></div></div>';
  try{const seen=+(localStorage.getItem('rb-news-seen')||0),ps=await RuralAuth.pub('/posts?select=id,title,published_at,is_free&status=eq.published&has_body=eq.true&order=published_at.desc.nullslast&limit=5');
-  $('#news').innerHTML='<div class="news"><b>New articles</b>'+ps.map(p=>{const t=p.published_at?Date.parse(p.published_at):0;return '<a href="/stories/#'+p.id+'"><span>'+esc(p.title)+'</span>'+(t>seen?'<span class="new">New</span>':'')+'</a>'}).join('')+'</div>';
+  $('#news').innerHTML=ps.map(p=>{const t=p.published_at?Date.parse(p.published_at):0;return '<div class="tx" style="grid-template-columns:1fr auto"><a href="/stories/#'+p.id+'"><span>'+esc(p.title)+'</span></a>'+(t>seen?'<span class="new">New</span>':'')+'</div>'}).join('');
   localStorage.setItem('rb-news-seen',String(Date.now()))}catch(e){}}
 (async()=>{const tk=new URLSearchParams(location.search).get('token');if(tk){newPass(tk);return}try{const r=await authFetch('/get-session');if(r.ok){const j=await r.json().catch(()=>null);if(j&&j.user){await route();return}}}catch(e){}form()})();
 </script></body></html>

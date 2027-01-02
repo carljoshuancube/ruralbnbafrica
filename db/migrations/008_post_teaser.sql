@@ -1,0 +1,3 @@
+-- Public preview text for share cards: the excerpt, or the start of the article body (first 300 characters, tags removed).
+create or replace function public.post_teaser(p_id uuid) returns text language sql stable security definer set search_path=public as $$ select left(t.s, 300) from (select trim(regexp_replace(regexp_replace(regexp_replace(regexp_replace(coalesce(nullif(trim(p.excerpt),''), p.body_html, ''), '<(script|style)[^>]*>.*?</\1>', ' ', 'gis'), '<[^>]+>', ' ', 'g'), '\[[^\]]*\]|&nbsp;|&#?\w+;', ' ', 'g'), '\s+', ' ', 'g')) s from public.posts p where p.id=p_id and p.status='published') t $$;
+grant execute on function public.post_teaser(uuid) to anonymous, authenticated;

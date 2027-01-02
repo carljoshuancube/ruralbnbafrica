@@ -688,7 +688,7 @@ async function readLive(id){const a=LIVE[id];if(!(a&&a.free)&&!(await gate('a:'+
 document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-lr]'))readLive(b.dataset.lr);
  else if(b=t.closest('[data-lc]')){LIVECAT=b.dataset.lc;paintLive(document.getElementById('liveArts'))}
- else if(b=t.closest('[data-sharelive]')){const a=LIVE[b.dataset.sharelive];RuralShare.open({title:a.title,text:a.excerpt?ptext(a.excerpt):'',images:[a.img].concat(a.imgs||[]).filter(Boolean),label:a.cat,url:location.origin+'/stories/#'+a.id})}
+ else if(b=t.closest('[data-sharelive]')){const a=LIVE[b.dataset.sharelive];RuralShare.open({id:a.id,title:a.title,text:a.excerpt?ptext(a.excerpt):'',images:[a.img].concat(a.imgs||[]).filter(Boolean),label:a.cat,url:location.origin+'/stories/#'+a.id})}
  else if(b=t.closest('[data-shareitem]')){const [ty,k]=b.dataset.shareitem.split(/:(.*)/);if(ty==='home'&&HOMES){const h=HOMES.homes[+k];RuralShare.open({title:h.name,text:h.text[0],images:h.images.map(m=>m[0]),label:'Thatched home',url:location.origin})}else if(ty==='stay'){const a=STAY.map(stayAct).find(x=>x.t===k.replace(/&#39;/g,"'"));if(a)RuralShare.open({title:a.t,text:a.d,images:a.i[0]?['/uploads/stay/'+a.i[0]]:[],label:a.c+' · '+a.k,url:location.origin})}}
  else if(b=t.closest('[data-sharest]')){const r=art(b.dataset.sharest);RuralShare.open({title:r.t,text:(r.b||[]).join(' '),images:['/'+r.i],label:r.g,url:location.origin})}});
 function overlay(html,cls){

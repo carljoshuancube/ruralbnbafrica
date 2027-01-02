@@ -6,8 +6,13 @@
   function load(src) {
     return new Promise(function (ok) {
       if (!src) return ok(null);
-      var i = new Image(); if (!/^(data|blob):/.test(src)) i.crossOrigin = 'anonymous';
-      i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src;
+      var cors = !/^(data|blob):/.test(src), tried = 0;
+      (function go(u) {
+        var i = new Image(); if (cors) i.crossOrigin = 'anonymous';
+        i.onload = function () { ok(i); };
+        i.onerror = function () { if (cors && !tried++) go(src + (src.indexOf('?') < 0 ? '?' : '&') + 'rs=' + Date.now()); else ok(null); };
+        i.src = u;
+      })(src);
     });
   }
   function plain(t) { var d = document.createElement('div'); d.innerHTML = t || ''; return (d.textContent || '').replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -77,6 +82,7 @@
     document.addEventListener('keydown', esc); ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
     var isAdmin = false; try { var ac = await window.RuralAuth.access(); isAdmin = !!(ac && ac.admin); } catch (e) {}
     var cur = Object.assign({}, o);
+    if (!plain(cur.text) && cur.id && window.RuralAuth) { try { var tz = await window.RuralAuth.rpc('post_teaser', { p_id: cur.id }); if (tz) cur.text = tz; } catch (e) {} }
     async function render() {
       var box = ov.querySelector('.rs-box'); box.innerHTML = '<p class="rs-m">Making your share card…</p>';
       try {

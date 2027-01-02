@@ -1,0 +1,4 @@
+-- Affiliate programme: tables affiliates(user_id,email,name,code,terms_version,joined_at) and
+-- referrals(id,affiliate_user_id,referred_user_id unique,referred_email,referred_name,code,status pending|confirmed|paid|rejected,plan,plan_amount,commission,...)
+-- RLS: admin-only direct access. Functions (security definer): join_affiliate(text), my_affiliate(), record_referral(text)
+-- (record_referral only accepts accounts created in the last 2 days, never self-referrals, one referrer per account).

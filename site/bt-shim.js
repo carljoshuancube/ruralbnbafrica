@@ -6,4 +6,4 @@
  S.removeItem=function(k){if(k==='bt'&&this===window.sessionStorage){try{r.call(window.localStorage,'rb-bt')}catch(e){}}return r.call(this,k)}}catch(e){}})();
 
 /* Affiliate links: remember ?ref=CODE so the sign-up can be credited to the member who shared it. */
-(function(){try{var m=/[?&]ref=([A-Za-z0-9]{4,20})/.exec(location.search);if(m)localStorage.setItem('rb-ref',m[1].toUpperCase())}catch(e){}})();
+(function(){try{var m=/[?&]ref=([A-Za-z0-9]{3,20})/.exec(location.search);if(m)localStorage.setItem('rb-ref',m[1].toUpperCase())}catch(e){}})();

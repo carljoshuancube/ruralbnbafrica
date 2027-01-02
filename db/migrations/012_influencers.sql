@@ -1,0 +1,1 @@
+-- 012: affiliates.kind column; admin_add_influencer(name,email,code) creates a named link (pending:<CODE> until the influencer registers with that email; my_affiliate/join_affiliate claim it). referrals FK on update cascade.

@@ -1,0 +1,3 @@
+-- Who's online + activity feed. Tables presence(user_id pk,email,name,page,last_seen) and activity(id,user_id,email,name,event,detail,at), admin-only RLS.
+-- Functions: ping(p_page) (security definer; logs login after 30 min idle, signup if account < 15 min old; ignores admins),
+-- trigger book_downloads_activity -> trg_download_activity() logs downloads. Created in Neon 2027-01-02.

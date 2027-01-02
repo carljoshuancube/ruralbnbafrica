@@ -103,9 +103,9 @@ async function start(claim){try{await getJwt();if(!JWT){$('#lerr').textContent='
  $('#login').style.display='none';$('#app').style.display='grid';try{localStorage.setItem('rb-admin','1')}catch(e){}$('#who').textContent=$('#em').value||'Admin';nav();show()}catch(e){$('#lerr').textContent=e.message}}
 $('#go').onclick=()=>sign('in');$('#mk').onclick=()=>sign('up');
 $('#out').onclick=async()=>{try{localStorage.removeItem('rb-admin')}catch(e){}await authFetch('/sign-out',{method:'POST',body:'{}'});sessionStorage.clear();location.reload()};
-const TABS=[['me','My dashboard'],['dashboard','Dashboard'],['members','Members'],['email','Email members'],['articles','Articles'],['schedule','Schedule'],['listings','Listings'],['subs','Subscriptions'],['aff','Affiliates'],['images','Images'],['categories','Member categories']];
-function nav(){$('#nav').innerHTML=TABS.map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-k="${k}">${l}</button>`).join('');document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.k;sel=null;nav();show()})}
-const show=()=>({aff:affs,subs:subs,me:myDash,dashboard:dash,members:members,email:()=>mailer(),articles:()=>articles(),schedule:()=>schedule(),listings:()=>articles('L'),images:images,categories:cats}[tab])().catch(e=>{$('#edit').innerHTML='<p class="err">'+esc(e.message)+'</p>'});
+const TABS=[['me','My dashboard'],['dashboard','Dashboard'],['members','Members'],['email','Email members'],['articles','Articles'],['schedule','Schedule'],['listings','Listings'],['subs','Subscriptions'],['live','Who\'s online'],['aff','Affiliates'],['images','Images'],['categories','Member categories']];
+function nav(){$('#nav').innerHTML=TABS.map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-k="${k}">${l}${k==='live'&&ALERTS?` <span style="background:#ff8a1f;color:#111;border-radius:99px;padding:1px 7px;font-size:11px;font-weight:700">${ALERTS}</span>`:''}</button>`).join('');document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.k;sel=null;if(tab==='live')ALERTS=0;nav();show()})}
+const show=()=>({live:live,aff:affs,subs:subs,me:myDash,dashboard:dash,members:members,email:()=>mailer(),articles:()=>articles(),schedule:()=>schedule(),listings:()=>articles('L'),images:images,categories:cats}[tab])().catch(e=>{$('#edit').innerHTML='<p class="err">'+esc(e.message)+'</p>'});
 function toolbar(ph,add){return `<div class="tools"><input id="srch" placeholder="${ph}" style="flex:1;min-width:120px">${add?`<button class="btn" id="add">+ Add</button>`:''}</div>`}
 
 /* DASHBOARD */
@@ -134,6 +134,26 @@ async function subs(){
   else await api('/subscriptions?id=eq.'+x.id,{method:'PATCH',body:JSON.stringify({status:'expired'})});
   toast('Updated');subs()}catch(e){toast(e.message)}})}
 
+
+/* WHO'S ONLINE + ALERTS */
+let ALERTS=0,LASTACT=+(localStorage.getItem('rb-lastact')||0),NOTE=false;
+const EVT={login:'signed in',signup:'created an account',download:'downloaded'};
+const ago=t=>{const d=(Date.now()-Date.parse(t))/1000;return d<60?'just now':d<3600?Math.floor(d/60)+' min ago':d<86400?Math.floor(d/3600)+' h ago':(t||'').slice(0,10)};
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.4);o.start();o.stop(c.currentTime+.4)}catch(e){}}
+async function watch(){
+ try{const r=await q('activity','select=id,name,email,event,detail,at&id=gt.'+LASTACT+'&order=id.asc&limit=20');
+  if(r.length){const first=!LASTACT;LASTACT=r[r.length-1].id;localStorage.setItem('rb-lastact',LASTACT);
+   if(!first){r.forEach(a=>{const m=(a.name||a.email)+' '+(EVT[a.event]||a.event)+(a.event==='download'?' '+a.detail:'');toast(m);try{if(NOTE&&Notification.permission==='granted')new Notification('Rural BnB Africa',{body:m})}catch(e){}});beep();if(tab!=='live'){ALERTS+=r.length;nav()}else live()}}
+ }catch(e){}}
+setInterval(watch,20000);setTimeout(watch,3000);
+async function live(){
+ const since=new Date(Date.now()-3*60000).toISOString();
+ const [on,act]=await Promise.all([q('presence','select=*&last_seen=gte.'+since+'&order=last_seen.desc'),q('activity','select=id,name,email,event,detail,at&order=id.desc&limit=80')]);
+ $('#list').innerHTML='<div class="tools"><b>Online now: '+on.length+'</b></div>'+(on.length?on.map(u=>`<div class="row"><div><div class="t"><span style="color:#3ecf6e">●</span> ${esc(u.name||u.email)}</div><div class="s">${esc(u.email||'')} · on ${esc(u.page||'/')} · ${ago(u.last_seen)}</div></div></div>`).join(''):'<p class="mut" style="padding:0 14px">Nobody is on the site right now.</p>');
+ const ok=typeof Notification!=='undefined'&&Notification.permission==='granted';
+ $('#edit').innerHTML=`<h1>Who's online</h1><div class="mut">Members show as online while they have the site open (checked every minute). You get a pop-up message and a beep here whenever someone signs in, signs up or downloads a book, while Backstage is open.</div><div style="margin:10px 0">${typeof Notification==='undefined'?'':ok?'<span class="mut">Desktop alerts are on.</span>':'<button class="btn ghost" id="nt">Turn on desktop alerts</button>'}</div><h3>Recent activity</h3>`+(act.length?act.map(a=>`<div class="tx"><div class="ic ${a.event==='download'?'':'pos'}">${a.event==='download'?'↓':a.event==='signup'?'+':'→'}</div><div style="flex:1"><b>${esc(a.name||a.email)}</b> ${EVT[a.event]||esc(a.event)}${a.event==='download'?' <b>'+esc(a.detail||'')+'</b>':''}<div class="mut" style="font-size:12px">${esc(a.email||'')}</div></div><span class="mut" style="font-size:12px">${ago(a.at)}</span></div>`).join(''):'<p class="mut">No activity recorded yet. It starts from now.</p>');
+ const nt=$('#nt');if(nt)nt.onclick=async()=>{try{const r=await Notification.requestPermission();NOTE=r==='granted';live()}catch(e){}};
+ NOTE=ok;clearTimeout(live._);if(tab==='live')live._=setTimeout(()=>{if(tab==='live')live().catch(()=>{})},20000)}
 /* AFFILIATES: sign-ups that came through member links; admin confirms and sets commission */
 async function affs(){
  const [rf,af,pl]=await Promise.all([q('referrals','select=*&order=created_at.desc&limit=500'),q('affiliates','select=user_id,email,name,code,joined_at&order=joined_at.desc'),q('plans','select=id,name,price')]);
